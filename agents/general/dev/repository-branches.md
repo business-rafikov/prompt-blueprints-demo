@@ -5,7 +5,7 @@ Main branch is "master" or "main". The project file names it, the chosen mode an
 ## Options: mode
 
 ### Solo or demo development
-No long-lived branches. All features go in separate commits to the main branch of the repository. The user makes these commits; a cloud session delivers its work through a short-lived task branch (`dev/git`, *Cloud sessions*).
+No long-lived branches. All features go in separate commits to the main branch of the repository. In a local session the user makes these commits. In a cloud session the agent commits and pushes directly to the main branch, without a task branch or pull request (`dev/git`, *Cloud sessions in solo mode*).
 
 ### Team or production development
 Every change reaches the main branch through a pull request that a person reviews. One of 3 branching models:

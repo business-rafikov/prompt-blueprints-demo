@@ -9,13 +9,13 @@ Text can only ask an agent or a person to follow a rule. A program can enforce i
 | Pre-commit hook | Before every commit | Secrets, format, forbidden files and texts; under about 30 seconds | Must be enabled in every copy of the repository and can be bypassed |
 | Quick check (`main/qa`) | After every change | Static analysis, unit tests, project rules | Depends on somebody running it |
 | CI (`main/build-logic`) | On every pull request | Everything above again, plus slow checks | Finds problems late |
-| Protected branch on the hosting platform | On push and merge | No direct push, required review and passed CI | Set by the user |
+| Protected branch on the hosting platform | On push and merge | No force-push and no deletion; in team mode also no direct push, required review and passed CI | Set by the user |
 
 Put a check at the earliest level that can carry it, and repeat it in CI, because only CI and the protected branch cannot be skipped on a developer's computer.
 
 ## What to check first
 1. No secrets or key files in the repository.
-2. No direct push to the main branch and no rewriting of its history.
+2. No rewriting of the main branch's history; in team mode also no direct push to it.
 3. No dependency with a forbidden or unknown licence (`legal/licenses`).
 4. No known serious vulnerability in dependencies.
 5. Format, types, static analysis, tests.

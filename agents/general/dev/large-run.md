@@ -19,11 +19,11 @@ The approved list is the direct command for every step and phase of the build se
 
 ## Running (unattended)
 - **Substeps end consistent:** after each substep the quick check (`main/qa`) passes, the documentation and translations are updated, and the step status is recorded. A run cut off by the usage limit then leaves finished work and a status the next run can start from.
-- **Commits:** in a local session nothing is committed; all substeps stay in the working tree. In a cloud session each finished substep may be committed and pushed to the run's task branch.
+- **Commits:** in a local session nothing is committed; all substeps stay in the working tree. In a cloud session each finished substep may be committed and pushed, to the main branch in solo mode and to the run's task branch in team mode.
 - **Unexpected questions:** the run does not stop and does not guess. The affected substep is skipped and recorded with its question, and the run continues with the substeps that do not depend on it. It stops early only when no substep can continue. Questions on legal, privacy, money, calculation or data-deletion behaviour are never guessed.
 - **Repeated failure:** after three different unsuccessful attempts at the same problem, treat it like an unexpected question.
 - **Never in a run:** anything that needs an approval not given in the planning: new dependencies, permissions, exceptions from automatic checks, releases, checks on request that the user did not include, or changes of a released database schema.
 
 ## End of the run
 - The run ends when the approved scope is done. The agent never starts the next step, substep or any other work on its own.
-- **Report:** what was done, what was skipped and why, the questions collected during the run, what the user must do manually, the changed files, and a suggested commit message per substep (local session) or the pull request (cloud session).
+- **Report:** what was done, what was skipped and why, the questions collected during the run, what the user must do manually, the changed files, and a suggested commit message per substep (local session), the pushed commits (cloud session in solo mode) or the pull request (cloud session in team mode).
