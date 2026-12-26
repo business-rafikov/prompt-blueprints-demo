@@ -65,6 +65,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `dev/initial-build-sequence` | Building the first version step by step |
 | `dev/large-run` | Long work without the user present; usual in the initial development stages |
 | `dev/automatic-checks` | Hooks, CI and other programs that enforce rules; start of a session that changes files |
+| `dev/skills` | Before proposing or creating a skill (not used at present) |
 | `ai/<section>` | AI models used **by the product**: providers, agents, prompts, cost, evaluation |
 | `i18n-l10n/<section>` | Texts, languages, formats of numbers and dates |
 | `legal/licenses` | Adding a library, tool, model, font, image or foreign code |
