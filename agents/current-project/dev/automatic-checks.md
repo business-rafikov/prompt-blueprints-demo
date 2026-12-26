@@ -1,0 +1,18 @@
+# Automatic checks
+
+- **Pre-commit hook:** <folder of the script, or "none yet">
+- **Protected branches:** <branches and conditions set on the hosting platform, or "none">
+
+| Check | Enforces (topic) | Level | Command | Status |
+|---|---|---|---|---|
+| Secrets and key files | `main/security` | <level> | <command> | <planned> |
+| Licences of dependencies | `legal/licenses` | <level> | <command> | <planned> |
+| Vulnerabilities of dependencies | `main/security` | <level> | <command> | <planned> |
+| Format, types, static analysis | `coding` | <level> | <command> | <planned> |
+| Tests | `main/qa` | <level> | <command> | <planned> |
+| Changes of the general rules | `AGENTS.md` | <level> | <command> | <planned> |
+| Structure of the rules | `AGENTS.md` | <level> | <command> | <planned> |
+
+## Approved exceptions
+| Check | Exception | Row in `main/approvals` |
+|---|---|---|

@@ -11,6 +11,7 @@ The user controls the history. In a **local session** (the user's computer) the 
 ## Allowed commands
 - Read-only: `git status`, `git diff`, `git log`, `git show`, `git blame`, `git branch --show-current`, `git grep`, `git ls-files`, `git check-ignore`.
 - `git rm` for deleting tracked files (*Deleting files*).
+- `git config core.hooksPath <folder>` and `git config --get core.hooksPath`, under the conditions in `dev/automatic-checks`, *Pre-commit hook*.
 - In a cloud session only: the commands listed in *Cloud sessions*.
 - Any other git command only when the user explicitly asks for that command.
 
@@ -28,8 +29,8 @@ The user controls the history. In a **local session** (the user's computer) the 
 
 ## Cloud sessions
 1. **Base branch:** the branch the user names for the task; if none is named, the branch checked out when the session started. If that is already a task branch, the work continues on it (for example after review comments). If the base branch is unclear, ask.
-   - A new task branch is created from another task branch only when the user directly says so for this task.
-2. **Create the task branch** before the first change, unless the environment has already done it: `git fetch origin <base>`, then `git switch -c <task branch> origin/<base>`, named by `dev/repository-branches`, *Names of task branches*. One task, one task branch; a large run is one task.
+   - A new task branch is created from another task branch only when the user directly says so for this task (for example because its pull request is not reviewed yet), never because a task branch happens to be checked out.
+2. **Create the task branch** before the first change, unless the environment has already done it: `git fetch origin <base>`, then `git switch -c <task branch> origin/<base>`, named by `dev/repository-branches`, *Names of task branches*. One task, one task branch; a large run (`dev/large-run`) is one task.
 3. **Commit** only on the task branch: `git add <paths>` with explicit paths of the task's own changes (never `-A`, never local settings or files with secrets), then `git commit` with a message following *Commit messages*. New commits only: never amend, squash, tag or rewrite history.
 4. **Push** only the task branch: `git push -u origin <task branch>`. Never force-push, and never push to the main branch, a long-lived branch or another task branch.
 5. **Pull request** at the end of the task, from the task branch into its base branch. Title: the commit summary line of the task. Description: the report at the end of the task (`AGENTS.md`, section 3). Review comments are handled with new commits on the same task branch.

@@ -17,6 +17,7 @@ How source code becomes a tested and deliverable artifact.
 - Secrets: `main/security`.
 
 ## Continuous integration
+- What is checked at which level: `dev/automatic-checks`.
 - CI runs the same commands as the developer, not a second definition of the checks.
 - Its rights are minimal: read-only by default, and no secrets for code from outside contributors.
 - **NEVER** let a workflow push to the main branch, merge or approve, unless the project file permits it.
