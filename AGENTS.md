@@ -17,9 +17,18 @@ Entry point for every AI agent working in this repository. It is loaded in every
 - A rule about something the project does not have (for example UI in a service without an interface) does not apply. Do not create the missing part because of the rule.
 
 ### Topics
-Each first-level heading in a file of `agents/general/` corresponds to one file in the folder of the same name in `agents/current-project/`: lowercase, words joined by hyphens.
+A **topic** is written as `<area>/<name>`, for example `main/security`, and has a general and a project part. All rule files refer to each other by topic. Read both parts, the general one first.
 
-- The **topic** `main/build-logic` therefore means both the section *Build logic* of `agents/general/main.md` and the file `agents/current-project/main/build-logic.md`. All rule files refer to each other by topic. Read both parts, the general one first.
+- The project part is always a file of its own: `agents/current-project/main/security.md`.
+- The general part is stored in one of two ways, depending on the amount of text:
+
+| Way | Used for | General part of a topic | Example |
+|---|---|---|---|
+| **Folder**, one file per topic | Large areas: `main`, `dev` | The file with the same name | `main/security` → `agents/general/main/security.md` |
+| **Single file**, one first-level heading per topic | All other areas | The section whose heading matches: lowercase, words joined by hyphens | `data/key-value` → *Key-Value* in `agents/general/data.md` |
+
+- **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
+- **When to split:** when a single file grows beyond about 120 lines and its topics are usually needed separately. Move the whole area into a folder, one file per first-level heading, and update the table above. References stay valid because they name topics, not files. An area never exists in both ways at once.
 - `features`, `decisions` and `synthetic-datasets` are collections: the whole general file applies to every file in the folder.
 - Either part may be absent. A missing general part means that only the project's rules exist; a missing project part means that only the general rules apply.
 - A project file is created when there is something to write in it, never in advance.

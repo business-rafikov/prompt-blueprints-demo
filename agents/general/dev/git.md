@@ -1,0 +1,53 @@
+# Git
+
+The user controls the history. In a **local session** (the user's computer) the agent changes files, and the user does staging, committing and pushing. In a **cloud session** (a temporary copy of the repository that is lost at the end) the agent also commits to its own task branch and opens a pull request.
+
+- **Local session:** work only in the **currently checked-out branch**.
+- **Cloud session:** work only in the task branch of the task (*Cloud sessions*).
+- If it is unclear which kind of session this is, treat it as local. The project file says how a cloud session is recognized.
+- **NEVER** merge, rebase or reset branches, delete or rename them, or switch to or create any branch other than the task branch of a cloud session; never use `git stash`, `git worktree`, `git pull` or `git checkout -- <file>`, nor `git fetch` outside *Cloud sessions*.
+- **Before implementing a change, check the branch** (`git branch --show-current`) and `git status`. Uncommitted changes that are not yours belong to the user: do not overwrite or undo them.
+
+## Allowed commands
+- Read-only: `git status`, `git diff`, `git log`, `git show`, `git blame`, `git branch --show-current`, `git grep`, `git ls-files`, `git check-ignore`.
+- `git rm` for deleting tracked files (*Deleting files*).
+- In a cloud session only: the commands listed in *Cloud sessions*.
+- Any other git command only when the user explicitly asks for that command.
+
+## Staging and commits
+- **NEVER** stage (`git add`, `git mv`), commit, amend, tag or push. The user does all of this manually.
+- The only exceptions are the deletion staged by `git rm` (*Deleting files*) and the commits and pushes of a task branch in a cloud session (*Cloud sessions*).
+- To rename or move a tracked file: create the new file, then `git rm` the old path (never `git mv`, which stages).
+- **NEVER** bypass a hook (`--no-verify`) or suggest it.
+
+## Deleting files
+- **Tracked** files: `git rm <path>` (`git rm -r <dir>` for directories), so the deletion is staged together with the removal. Never delete tracked files with plain `rm`.
+- **Untracked** files (never committed, `git status` shows `??`): plain `rm`, only for files the agent created itself. Others only after asking, because git cannot restore them.
+- **`git rm --cached`** (untracks a file but keeps it on disk): never on the agent's own initiative. Propose it and run it only when the user explicitly instructs it for that file.
+- A file with uncommitted changes refuses `git rm`; verify that the content is preserved where it should be (e.g., copied to its new path) before `git rm -f`.
+
+## Cloud sessions
+1. **Base branch:** the branch the user names for the task; if none is named, the branch checked out when the session started. If that is already a task branch, the work continues on it (for example after review comments). If the base branch is unclear, ask.
+   - A new task branch is created from another task branch only when the user directly says so for this task.
+2. **Create the task branch** before the first change, unless the environment has already done it: `git fetch origin <base>`, then `git switch -c <task branch> origin/<base>`, named by `dev/repository-branches`, *Names of task branches*. One task, one task branch; a large run is one task.
+3. **Commit** only on the task branch: `git add <paths>` with explicit paths of the task's own changes (never `-A`, never local settings or files with secrets), then `git commit` with a message following *Commit messages*. New commits only: never amend, squash, tag or rewrite history.
+4. **Push** only the task branch: `git push -u origin <task branch>`. Never force-push, and never push to the main branch, a long-lived branch or another task branch.
+5. **Pull request** at the end of the task, from the task branch into its base branch. Title: the commit summary line of the task. Description: the report at the end of the task (`AGENTS.md`, section 3). Review comments are handled with new commits on the same task branch.
+6. **NEVER** merge, approve, close or enable auto-merge on a pull request, or delete a branch. The user merges.
+
+## Commit messages
+- In a local session, suggest a message at the end of every task, together with the list of changed files. In a cloud session, use the same form for the agent's own commits.
+- Imperative mood, summary line of at most 72 characters, optional body that explains why.
+- The summary line starts with exactly one of these prefixes, without a scope:
+
+  | Prefix | Use for |
+  |---|---|
+  | `feat:` | New or changed functionality (including its tests and docs) |
+  | `fix:` | Bug fixes |
+  | `refactor:` | Code restructuring without a change in behaviour: renames, moves, package or module reorganization |
+  | `docs:` | Documentation only |
+  | `config:` | Build, tooling, configuration and repository setup |
+
+  Use no other prefixes and no scopes (e.g. `docs: describe database ownership`, not `docs(data): …`).
+- When a task mixes kinds, use the prefix of its main purpose. Better: separate commits.
+- End the message with the attribution line the session provides, when there is one.
