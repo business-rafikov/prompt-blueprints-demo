@@ -51,6 +51,8 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/workflow` | The order of events between components, background work, behaviour on failure |
 | `main/build-logic` | Build, dependencies and versions, configuration, CI |
 | `main/containers` | Images, containers, Compose files; before any `podman` or `docker` command that changes something |
+| `main/operating-system` | Servers, Ubuntu packages and repositories, exposed services, Ubuntu Pro, paid support |
+| `main/infrastructure` | Network zones, accounts and rights of people and programs, supply chain, backups, emergencies |
 | `main/security` | Login, rights, secrets, untrusted input, network, files, encryption |
 | `main/privacy` | Personal data, logs, retention, deletion, sending data to third parties |
 | `main/ui` | Anything the user sees or operates |

@@ -19,11 +19,35 @@ Applies when the project, its tools or its tests run in containers. A container 
 - **Start after a reboot** needs a systemd unit and, for an ordinary user, `loginctl enable-linger`.
 - **Health checks in the image** (`HEALTHCHECK`) are not part of the OCI format. Define them in the Compose file or unit.
 
+## Base image
+Choose the smallest image that is maintained reliably and in which the software runs correctly. Fewer packages mean fewer weaknesses, but an image nobody updates becomes insecure at any size.
+
+| Kind | Suitable for | Consider |
+|---|---|---|
+| `scratch` | Programs in one static file (Go, Rust) | Certificates and time zones must be added |
+| **Distroless**, for example `gcr.io/distroless/…:nonroot` | Finished applications in Java, Node, Python, Go, C | No shell or package manager. Based on Debian; the maintainers follow its support periods. Check the signature with `cosign`. The variant `debug` contains a shell: never in production |
+| **Chiselled Ubuntu** | The same, if the software needs Ubuntu packages | Made with Chisel from parts of Ubuntu packages; support as for Ubuntu |
+| **Slim** (`debian:…-slim`, `python:…-slim`) | The usual choice if packages must be installed | Normal C library (`glibc`), high compatibility |
+| **Alpine** | Small images if everything is tested with it | Other C library (`musl`): differences in finished binaries, speed and name resolution. `main` is maintained for about 2 years, `community` only until the next version |
+| **Ubuntu** | Software that is supported only there | `main/operating-system`, and *Delivering images* below |
+| **Hardened images** of a vendor | Requirements on time until correction | Read licence, price and support terms |
+
+- Separate images for building and running: build in a full image, run in a minimal one with the **same** C library.
+- Do not install a shell or tools later "for debugging". Use a temporary container with tools (`podman run --pid=container:<name> …`).
+- Changing the kind of image is a change of behaviour: run the full check.
+- **Updates:** rebuild images at least weekly and after every important weakness, also without a change of our code, with the newest base image and without a cache for the packages. An automatic tool proposes the new digest.
+- **Scanning minimal images:** a scanner finds only what it recognizes. Check that it lists the packages; "0 findings" with 0 packages proves nothing. Create the SBOM while building.
+
+**Delivering images**
+- Handing over an image is a delivery of **every** program in it (`legal/licenses`), including the obligations of GPL packages of the distribution.
+- Canonical's policy requires an agreement for distributing modified versions of Ubuntu under its trademarks, and whether an image with our application is one is not clear. Before images based on Ubuntu are delivered or published, the user clarifies this. Otherwise use Debian, distroless on Debian, or Alpine, or let the customer build the image.
+- Images with packages from Ubuntu Pro: `main/operating-system`, *Ubuntu Pro*.
+
 ## Rules for every container
 The rules apply to Podman and Docker, also in development.
 
 **Images**
-- Only official or verified sources, as small as possible, fixed by version **and** digest, never `latest`. Update them regularly, because a fixed image receives no corrections by itself.
+- Only official or verified sources, fixed by version **and** digest, never `latest`.
 - Build in several stages: compilers, package managers and test tools are not in the final image.
 - **NEVER** put secrets into an image: not through `COPY`, `ARG` or `ENV`, not even if a later layer deletes them. Builds receive them through `--mount=type=secret`.
 - `.containerignore` or `.dockerignore` excludes `.git`, local settings, secrets and test answers.

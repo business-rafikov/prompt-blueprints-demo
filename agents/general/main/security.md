@@ -26,7 +26,7 @@ Applies to every kind of project. The project file names what must be protected,
 
 ## Operation
 - Encrypted connections everywhere outside one computer. **NEVER** switch off certificate checks.
-- Containers: `main/containers`.
+- Containers: `main/containers`. Servers and packages: `main/operating-system`. Network, accounts, backups: `main/infrastructure`.
 - Production has no debug mode, default passwords, sample accounts or detailed error pages.
 - Dependencies are scanned for known vulnerabilities before every release (`main/release`).
 - A weakness found during other work is reported to the user, and is not published in an issue or commit message before it is fixed.
