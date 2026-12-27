@@ -11,7 +11,7 @@ Describes the components, what each is responsible for, how they depend on each 
 
 ## Technology
 - Use current stable versions with long support. Check the real current version instead of relying on memory.
-- First the platform and the framework, then an established library, and own code last.
+- Ready solutions before own code, and no deprecated features: `coding`, *Generated code*.
 - **NEVER** implement own cryptography, password storage or session handling.
 - **NEVER** use pre-release versions in production without approval.
 

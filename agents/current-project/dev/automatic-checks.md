@@ -12,6 +12,7 @@
 | Open ports, foreign packages | `main/operating-system` | <level> | <command> | <planned> |
 | Format, types, static analysis | `coding` | <level> | <command> | <planned> |
 | Tests | `main/qa` | <level> | <command> | <planned> |
+| Deprecated features and packages | `coding` | <level> | <command> | <planned> |
 | Changes of the general rules | `AGENTS.md` | <level> | <command> | <planned> |
 | Structure of the rules | `AGENTS.md` | <level> | <command> | <planned> |
 

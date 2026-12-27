@@ -18,7 +18,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 2. No rewriting of the main branch's history; in team mode also no direct push to it.
 3. No dependency with a forbidden or unknown licence (`legal/licenses`).
 4. No known serious vulnerability in dependencies and container images; no forbidden settings in container files (`main/containers`).
-5. Format, types, static analysis, tests.
+5. Format, types, static analysis, tests, and use of deprecated features.
 6. No change of `AGENTS.md` or `agents/general/` without confirmation: CI marks such pull requests for the user.
 7. **Structure of the rules:** each file in `agents/current-project/` has its general counterpart or a reason to have none; every topic that is referred to exists; no general area exists both as a file and as a folder; every override names an existing rule.
 8. Rules from `coding` and of the project itself, for example depth of nesting, names of booleans or "no floating point for money". Where the linter has no such rule, write one for it or a small test.
@@ -27,6 +27,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 - When the first code is written, propose at least items 1 to 5 to the user. New tools and services need approval.
 - The project file lists every check, the rule it enforces, its level and its command. The rule itself stays in its topic, which names the check.
 - State which rules no program can check. They are checked by reading, in the end-of-task review and in audits (`main/qa`).
+- Checks for deprecated and abandoned dependencies run regularly, not only after changes, because a package can become outdated without a change of ours.
 - The same command runs on every level. A check is not written twice.
 - Messages say what is wrong, where, and which topic holds the rule. They **NEVER** show the value of a secret.
 - **NEVER** bypass, disable or weaken a check, or add to its exceptions, without the user's approval (`main/approvals`). An exception is as narrow as possible and has a reason.
