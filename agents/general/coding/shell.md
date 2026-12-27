@@ -5,7 +5,7 @@ Scripts in Bash and `sh`, on Ubuntu and in containers. **MUST:** follow the [Goo
 ## When to use it
 
 - Only for short scripts that mainly start other programs. More than about 100 lines, data structures, calculations, JSON processing or complicated error handling: Python or the language of the project.
-- Several commands with the same purpose belong into the project's one command interface, not into scattered scripts.
+- Several commands with the same purpose belong in the project's one command interface, not into scattered scripts.
 
 ## Which shell
 
@@ -19,7 +19,7 @@ Scripts in Bash and `sh`, on Ubuntu and in containers. **MUST:** follow the [Goo
 ```bash
 #!/bin/bash
 # Says in one or two sentences what the script does and how it is called.
-set -Eeuo pipefail
+set -euo pipefail
 umask 077
 
 err() { printf '%s\n' "$*" >&2; }
@@ -34,6 +34,7 @@ main() {
     err "Not a folder: ${folder}"
     return 1
   fi
+  folder=$(realpath -- "${folder}") # A leading - can no longer become an option
 
   work_dir=$(mktemp -d)
   trap 'rm -rf -- "${work_dir}"' EXIT

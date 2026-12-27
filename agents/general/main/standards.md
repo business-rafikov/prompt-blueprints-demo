@@ -18,7 +18,7 @@ Which external standards and official guides apply, and how they are followed. T
 
 | Checklist | Applies to | Required |
 |---|---|---|
-| [OWASP ASVS](https://github.com/OWASP/ASVS) 5.0 | Web applications, APIs, services | Level 2. Level 1 only for prototypes without real data. Level 3 for money, health, or where failure endangers people. The user confirms the level |
+| [OWASP ASVS](https://github.com/OWASP/ASVS) 5.0 | Web applications, APIs, services | Level 2. Level 1 only for prototypes without real data. Level 3 for banking, health records, critical infrastructure, or where failure endangers people. The user confirms the level |
 | [OWASP Top 10](https://owasp.org/Top10/2025/) 2025 | The same | All ten risks are examined in every security audit |
 | [OWASP API Security Top 10](https://owasp.org/API-Security/) 2023 | Every API | All ten |
 | [OWASP MASVS](https://mas.owasp.org/) with MASTG | Mobile apps | All eight groups; protection against manipulation (RESILIENCE) only if the threat model needs it |

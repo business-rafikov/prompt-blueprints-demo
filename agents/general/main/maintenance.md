@@ -45,8 +45,10 @@ Follow the order of NIST SP 800-61 Rev. 3 and the instructions in `main/infrastr
 3. Search the cause from outside to inside: DNS and certificate, network, entry, application, database, external service; and compare with the last changes.
 4. Afterwards a report without blame: times, effect, cause, what helped, measures with a responsible person. Each measure is a task, and the same fault gets a test or alarm.
 
-**Data seems lost:** before restoring, check whether it is hidden (interface, rights, filter, soft deletion, version, cache, delayed copy) or really deleted (job, trigger, cascade, deletion for data protection, transaction rolled back).
-**Data is doubled:** check double clicks, repeated requests and events, and joins in queries. Correct the cause; `DISTINCT` only hides it.
+Two frequent cases:
+
+- **Data seems lost:** before restoring, check whether it is hidden (interface, rights, filter, soft deletion, version, cache, delayed copy) or really deleted (job, trigger, cascade, deletion for data protection, transaction rolled back).
+- **Data is doubled:** check double clicks, repeated requests and events, and joins in queries. Correct the cause; `DISTINCT` only hides it.
 
 ## Refactoring
 

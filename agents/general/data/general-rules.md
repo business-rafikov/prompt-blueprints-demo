@@ -24,4 +24,4 @@ Apply to every kind of storage. A project with several databases uses one projec
 ## Protection
 
 - **NEVER** delete, overwrite or change production data without the user's approval for exactly this action and a verified backup.
-- A backup counts only when restoring it was tried.
+- Backups: `main/infrastructure`, *Backups*.

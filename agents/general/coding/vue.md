@@ -1,6 +1,6 @@
 # Vue
 
-The rules in `coding/javascript` and `coding/typescript` apply too. **MUST:** follow the official [style guide](https://vuejs.org/style-guide/) (priorities A and B completely, C as recommended, D with caution) and the documentation on vuejs.org for the installed version. Interface: `main/ui`. Security: `main/security`, *Web*.
+The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` apply too. **MUST:** follow the official [style guide](https://vuejs.org/style-guide/) (priorities A and B completely, C as recommended, D with caution) and the documentation on vuejs.org for the installed version. Interface: `main/ui`. Security: `main/security`, *Web*.
 
 ## Basics
 

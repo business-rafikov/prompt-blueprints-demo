@@ -8,7 +8,7 @@ Not for a few simple services: one server with Podman and systemd, or a managed 
 
 ## Security
 
-- The namespace enforces *Restricted*: `runAsNonRoot`, `allowPrivilegeEscalation: false`, `capabilities.drop: [ALL]`, `seccompProfile: RuntimeDefault`. Also `readOnlyRootFilesystem: true`.
+- The namespace enforces *Restricted*: `runAsNonRoot`, `allowPrivilegeEscalation: false`, `capabilities.drop: [ALL]`, `seccompProfile.type: RuntimeDefault`. Also `readOnlyRootFilesystem: true`.
 - **Network:** without rules every pod reaches every other. Begin with refusing incoming and outgoing traffic in every namespace, then allow single connections, including DNS. Check that the network plugin really enforces the rules.
 - **Secrets** are only encoded, and by default not encrypted in the cluster's store: switch on encryption or use an external secret store. Who may create pods in a namespace can read its secrets.
 - Every application has its own service account with the smallest rights; `automountServiceAccountToken: false` if it does not use the interface of the cluster. No `cluster-admin` for applications or daily work.

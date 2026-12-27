@@ -22,7 +22,7 @@ How to see that the running system is healthy, and who acts if not. Based on the
 - OpenTelemetry for traces, metrics and logs. The header `traceparent` (W3C Trace Context) goes through all components, queues and jobs too.
 - Every log entry is one structured record (JSON) with time in UTC, level, component, event and trace identifier. Foreign text is a field, never part of the message, so that nobody can forge entries.
 - **Always logged:** login and failure, refused rights, invalid input in unusual numbers, actions of administrators, changes of rights and configuration.
-- **Never logged:** `main/privacy` and `main/security`, *Secrets*. Also check what libraries collect by themselves.
+- **Never logged:** secrets and personal data (`main/security`, *Secrets*; `main/privacy`). Also check what libraries collect by themselves.
 - **Audit log separate** from the technical log: unchangeable, own rights, own retention period.
 - Logs go to standard output and from there to one central place. State retention and maximum size; a full disk must not stop the system.
 - If there are very many traces, keep a sample, but all with errors.

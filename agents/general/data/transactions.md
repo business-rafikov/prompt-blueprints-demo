@@ -12,7 +12,10 @@ How data stays correct when many changes happen at the same time: payments, book
 
 - **MUST:** every operation with a lasting effect that can arrive twice (payment, order, message, webhook, background job) has an **idempotency key**.
 - The client creates the key once per intention (UUID) and sends the same one when repeating, in the header `Idempotency-Key`.
-- The server stores the key with a fingerprint of the request and the result, in the **same transaction** as the change, with a unique index. A store in memory may speed this up but is not the only protection, because it can lose data.
+- The server stores the key with a fingerprint of the request and the result, with a unique index:
+  - **Only our database changes:** key, change and result are in **one transaction**.
+  - **A foreign system is called:** first save the key with the state "running", then call it with the same key, then save the result. A process that stopped in between is clarified by asking the foreign system.
+- A store in memory may speed this up but is not the only protection, because it can lose data.
 - Answers: same key and same request → the stored result, not an error; still running → `409`; same key with other content → `422`; key missing where required → `400`. The header is still an IETF draft: check its state.
 - Keys belong to one user and one operation and have a documented lifetime, longer than any repetition.
 - Consumers of events store the processed identifiers with a unique index, because events can arrive twice and in a different order.

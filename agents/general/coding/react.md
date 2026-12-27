@@ -1,6 +1,6 @@
 # React
 
-The rules in `coding/javascript` and `coding/typescript` apply too. **MUST:** follow the official [Rules of React](https://react.dev/reference/rules) and the documentation on react.dev for the installed version. Interface: `main/ui`. Security: `main/security`, *Web*.
+The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` apply too. **MUST:** follow the official [Rules of React](https://react.dev/reference/rules) and the documentation on react.dev for the installed version. Interface: `main/ui`. Security: `main/security`, *Web*.
 
 ## Basics
 
@@ -18,11 +18,11 @@ The rules in `coding/javascript` and `coding/typescript` apply too. **MUST:** fo
 - Update without changing the old object. If the new value depends on the old one: `setCount(c => c + 1)`.
 - Reset a component with a different `key`, not with an effect.
 - `key` in lists is a stable identifier of the data, never the index if the order can change, never a random value.
-- Filters, pages and tabs that a user may want to share belong into the address.
+- Filters, pages and tabs that a user may want to share belong in the address.
 
 ## Effects
 
-- `useEffect` only for connecting with something outside React (browser interface, connection, foreign library). Not for calculating values, not for reactions to a click: that belongs into the event handler.
+- `useEffect` only for connecting with something outside React (browser interface, connection, foreign library). Not for calculating values, not for reactions to a click: that belongs in the event handler.
 - Every effect that opens something closes it in its return function, and can run twice without damage.
 - Own loading of data in an effect needs protection against outdated answers (`AbortController`).
 - External stores: `useSyncExternalStore`.
@@ -58,5 +58,5 @@ The rules in `coding/javascript` and `coding/typescript` apply too. **MUST:** fo
 ## React Native
 
 - Follow the official guides of React Native and Expo; new architecture; OWASP MASVS (`main/standards`).
-- `AsyncStorage` is not encrypted: tokens belong into the Keychain or Keystore through a maintained library. No secrets in the app, none in deep links. Login with OAuth uses PKCE.
+- `AsyncStorage` is not encrypted: tokens belong in the Keychain or Keystore through a maintained library. No secrets in the app, none in deep links. Login with OAuth uses PKCE.
 - Lists with a virtualized component. Test on real devices of both platforms.

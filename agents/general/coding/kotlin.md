@@ -43,7 +43,7 @@
 - Work that must be finished: `WorkManager`. Foreground services only with a permitted type.
 - **Secrets:** keys in the Android Keystore, which cannot be exported, used outside the main thread. `androidx.security:security-crypto` (`EncryptedSharedPreferences`) is deprecated: encrypt with a Keystore key. No API key in the app: everybody can read it there.
 - **Openings to the outside:** `android:exported="false"` unless needed; data from intents and deep links is untrusted; `PendingIntent` is `FLAG_IMMUTABLE`; App Links are verified; `FileProvider` only with narrow paths.
-- **WebView:** JavaScript, file access and `addJavaScriptInterface` off unless needed; only own HTTPS addresses.
+- **WebView:** JavaScript, file access and `addJavascriptInterface` off unless needed; only own HTTPS addresses.
 - No unencrypted connections (`usesCleartextTraffic="false"`). Rules for the backup exclude tokens. Screens with sensitive data set `FLAG_SECURE` if the threat model asks for it.
 - Permissions are requested when they are needed, as few as possible; prefer the photo picker and other system dialogs without permission.
 - Release versions use R8 and a Baseline Profile, and are tested in this form. Keep rules are as narrow as possible.

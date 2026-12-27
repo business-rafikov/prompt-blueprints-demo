@@ -52,10 +52,15 @@ Rules for the network and the organization around the system: who can reach what
 - Published images and artifacts are signed, and have a list of contents (SBOM). Foreign signatures are checked.
 - Developer computers count as part of the system: encrypted disk, updates, screen lock, limited user account, protection against malware, remote deletion where possible, no production data.
 
+## Backups
+
+- 3 copies, on 2 kinds of storage, 1 of them elsewhere and unchangeable. The production account cannot delete them. They are encrypted, with the key kept elsewhere.
+- Restoring is tried automatically and regularly; what was never restored does not count as a backup.
+- Included are databases, files, git repositories, documents, configuration, released artifacts and, separately protected, keys.
+- State how much data may be lost (RPO) and how long restoring may take (RTO).
+
 ## Monitoring and emergencies
 
 - What is measured and how alarms work: `main/monitoring`. Course of an emergency: `main/maintenance`, *Emergencies*.
 - Alarms for failed logins, new administrators, changed firewall rules, unusual outgoing traffic, missing backups and expiring certificates.
-- Backups: 3 copies, on 2 kinds of storage, 1 of them elsewhere and unchangeable. The production account cannot delete them. They are encrypted, with the key kept elsewhere. Restoring is tried automatically and regularly; what was never restored does not count as a backup.
-- Included are databases, files, git repositories, documents, configuration, released artifacts and, separately protected, keys. State how much data may be lost (RPO) and how long restoring may take (RTO).
 - The project file states who is called, how systems are isolated, how keys are replaced, and who informs customers and authorities.

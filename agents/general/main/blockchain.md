@@ -29,7 +29,7 @@ Only for projects that use a blockchain, tokens or smart contracts.
 
 ## Keys
 
-- **NEVER** ask for, display, store or commit private keys or recovery words, not for test networks either if the same key is used elsewhere. Keys of the project are in hardware or a key management service.
+- **NEVER** ask for, display, store or commit private keys or recovery words. Test networks use keys of their own that are used nowhere else. Keys of the project are in hardware or a key management service.
 - Before signing, the user sees in plain words what is signed (EIP-712). No unlimited permissions for tokens.
 
 ## Tests and release
