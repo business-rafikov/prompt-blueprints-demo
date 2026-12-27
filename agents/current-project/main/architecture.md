@@ -15,5 +15,9 @@
 |---|---|---|
 | <name> | <purpose> | <behaviour> |
 
+## Consistency of data
+| Data | Correct at once or delay allowed | What the user sees meanwhile |
+|---|---|---|
+
 ## Expected size
 <users, records, files, requests, response time>

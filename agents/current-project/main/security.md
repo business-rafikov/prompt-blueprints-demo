@@ -5,6 +5,10 @@
 |---|---|---|
 | <data, money, availability> | <attacker or mistake> | <consequence> |
 
+## Threat model
+| Border or feature | Threat | Treatment | Remaining risk accepted by |
+|---|---|---|---|
+
 ## Built
 | Measure | Where | Checked by |
 |---|---|---|

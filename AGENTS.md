@@ -24,8 +24,8 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 
 | Way | Used for | General part of a topic | Example |
 |---|---|---|---|
-| **Folder**, one file per topic | Large areas: `main`, `dev`, `coding` | The file with the same name | `main/security` → `agents/general/main/security.md` |
-| **Single file**, one first-level heading per topic | All other areas | The section whose heading matches: lowercase, words joined by hyphens | `data/key-value` → *Key-Value* in `agents/general/data.md` |
+| **Folder**, one file per topic | Large areas: `main`, `dev`, `coding`, `data` | The file with the same name | `main/security` → `agents/general/main/security.md` |
+| **Single file**, one first-level heading per topic | All other areas | The section whose heading matches: lowercase, words joined by hyphens | `legal/licenses` → *Licenses* in `agents/general/legal.md` |
 
 - **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
 - **When to split:** when a single file grows beyond about 120 lines and its topics are usually needed separately. Move the whole area into a folder, one file per first-level heading, and update the table above. References stay valid because they name topics, not files. An area never exists in both ways at once.
@@ -48,21 +48,28 @@ Always read `main/product`. Read the other topics only when the task touches the
 |---|---|
 | `main/product` | Any task: what the project is, for whom, what is out of scope, which areas apply |
 | `main/architecture` | Components, dependencies between them, technology choices, errors, performance, logging |
+| `main/standards` | Any building or auditing: which official standards and checklists (OWASP, W3C, MDN, IETF, NIST) must be fulfilled |
 | `main/workflow` | The order of events between components, background work, behaviour on failure |
 | `main/build-logic` | Build, dependencies and versions, configuration, CI |
 | `main/containers` | Images, containers, Compose files; before any `podman` or `docker` command that changes something |
+| `main/kubernetes` | Clusters, manifests, Helm charts |
 | `main/operating-system` | Servers, Ubuntu packages and repositories, exposed services, Ubuntu Pro, paid support |
 | `main/infrastructure` | Network zones, accounts and rights of people and programs, supply chain, backups, emergencies |
+| `main/monitoring` | Metrics, traces, logs, alarms, goals for availability and speed |
+| `main/maintenance` | Taking over an existing system, migrations, emergencies, lost or doubled data, refactoring |
 | `main/security` | Login, rights, secrets, untrusted input, network, files, encryption |
 | `main/privacy` | Personal data, logs, retention, deletion, sending data to third parties |
 | `main/ui` | Anything the user sees or operates |
+| `main/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
+| `main/blockchain` | Blockchain, tokens, smart contracts |
 | `main/qa` | Writing or running tests, checks before the end of a task, audit after a major step |
 | `main/release` | Versions, changelog, deployment, rollback |
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |
-| `coding/<language>` | Writing or changing code; always with `coding/general-rules` and `coding/generated-code` |
-| `data/<kind of storage>` | Schemas, queries, migrations, file formats; also *General rules* in `agents/general/data.md` |
+| `coding/<language or framework>` | Writing or changing code, also shell scripts; always with `coding/general-rules` and `coding/generated-code` |
+| `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules` |
+| `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
 | `dev/git` | Before any git command that changes something |
 | `dev/repository-branches` | Creating or choosing a branch |
 | `dev/local-deployment` | Installing, starting, commands of the project |

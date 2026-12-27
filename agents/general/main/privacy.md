@@ -7,5 +7,6 @@ These are technical rules, not legal advice. Which laws apply is decided by the 
 - **NEVER** send personal data to a third party (analytics, crash reports, AI providers, maps, fonts) without the user's approval and an entry in the inventory.
 - **NEVER** write personal data, passwords, tokens or content created by users into logs, file names, addresses (URLs), error reports or notifications.
 - **NEVER** use real personal data for development, tests, screenshots or examples (`synthetic-datasets`).
+- Prefer not to collect, then to shorten or summarize. A hash of an e-mail address or number is still personal data, because it can be guessed.
 - Deleting really deletes, including files, search indexes and caches. Backups follow a documented period.
 - Tell the user when a change affects the privacy policy, consent texts or declarations in an app store. Legal texts are prepared as drafts only and checked by a person.

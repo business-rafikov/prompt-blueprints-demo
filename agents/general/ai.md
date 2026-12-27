@@ -49,6 +49,7 @@ For answers based on documents or records (RAG).
 
 # Safety
 
+- **MUST:** OWASP Top 10 for LLM applications (`main/standards`, *Security checklists*).
 - Assume that a text can deceive the model (prompt injection), and that no filter recognizes every attempt. Limit what a deceived model could do.
 - **NEVER** combine access to private data, foreign text and a way to send data out in one agent without a confirming person or an equivalent barrier.
 - Treat model output as untrusted: escape it, never execute it, never load links or images from it automatically.

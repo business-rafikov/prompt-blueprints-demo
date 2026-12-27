@@ -10,7 +10,10 @@
 | Vulnerabilities of dependencies | `main/security` | <level> | <command> | <planned> |
 | Container images and files | `main/containers` | <level> | <command> | <planned> |
 | Open ports, foreign packages | `main/operating-system` | <level> | <command> | <planned> |
-| Format, types, static analysis | `coding` | <level> | <command> | <planned> |
+| Format, types, static analysis | `coding/general-rules` | <level> | <command> | <planned> |
+| Shell scripts | `coding/shell` | <level> | <command> | <planned> |
+| Security of the running application | `main/standards` | <level> | <command> | <planned> |
+| Accessibility | `main/ui` | <level> | <command> | <planned> |
 | Tests | `main/qa` | <level> | <command> | <planned> |
 | Deprecated features and packages | `coding/generated-code` | <level> | <command> | <planned> |
 | Changes of the general rules | `AGENTS.md` | <level> | <command> | <planned> |
