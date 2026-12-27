@@ -17,7 +17,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 1. No secrets or key files in the repository.
 2. No rewriting of the main branch's history; in team mode also no direct push to it.
 3. No dependency with a forbidden or unknown licence (`legal/licenses`).
-4. No known serious vulnerability in dependencies.
+4. No known serious vulnerability in dependencies and container images; no forbidden settings in container files (`main/containers`).
 5. Format, types, static analysis, tests.
 6. No change of `AGENTS.md` or `agents/general/` without confirmation: CI marks such pull requests for the user.
 7. **Structure of the rules:** each file in `agents/current-project/` has its general counterpart or a reason to have none; every topic that is referred to exists; no general area exists both as a file and as a folder; every override names an existing rule.

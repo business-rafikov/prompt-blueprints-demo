@@ -6,6 +6,7 @@ How source code becomes a tested and deliverable artifact.
 - **Reproducible:** exact versions, lock files committed, base images and CI actions fixed to a version or digest. The same source gives the same result on every computer.
 - Versions are declared in one place. **NEVER** edit generated files or lock files by hand.
 - Shared build settings are written once and reused, not copied between modules.
+- Container images: `main/containers`.
 - Update dependencies deliberately: one logical group per change, tests passing, never mixed with a feature.
 - Before adding a dependency, state its purpose, licence, maintenance state, size and the alternatives, and get approval.
 - Compiler and linter warnings are fixed, not suppressed. A necessary suppression is as narrow as possible and has a comment with the reason.

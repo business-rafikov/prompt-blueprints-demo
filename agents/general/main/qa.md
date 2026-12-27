@@ -22,7 +22,7 @@ The project file lists the exact commands. The **quick check** (format, static a
 | Area | What is examined |
 |---|---|
 | Quality | Every changed file is read again: errors, special cases, coding rules, missing tests, cost and limits. All checks run |
-| Security | `main/security`, `main/privacy` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
+| Security | `main/security`, `main/privacy`, `main/containers` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
 | Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
 
 **The loop**

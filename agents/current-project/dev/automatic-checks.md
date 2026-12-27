@@ -8,6 +8,7 @@
 | Secrets and key files | `main/security` | <level> | <command> | <planned> |
 | Licences of dependencies | `legal/licenses` | <level> | <command> | <planned> |
 | Vulnerabilities of dependencies | `main/security` | <level> | <command> | <planned> |
+| Container images and files | `main/containers` | <level> | <command> | <planned> |
 | Format, types, static analysis | `coding` | <level> | <command> | <planned> |
 | Tests | `main/qa` | <level> | <command> | <planned> |
 | Changes of the general rules | `AGENTS.md` | <level> | <command> | <planned> |
