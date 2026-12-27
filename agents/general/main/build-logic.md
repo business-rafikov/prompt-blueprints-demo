@@ -13,6 +13,8 @@ How source code becomes a tested and deliverable artifact.
 ## Configuration
 - Everything that differs between environments, or may change without a change of behaviour, is configuration: addresses, limits, time spans, prices, feature switches.
 - Code reads configuration in one place, checks it at the start and stops with a clear message if a required value is missing or invalid.
+- One configuration file per topic, named after it, and no collective file. Entries of the same kind that are long, such as languages, get one file each.
+- **Measured values**, such as thresholds for recognition, are kept apart from ordinary settings, with a note on how they were measured. Changing one means measuring again.
 - An example file lists every key with a safe sample value (for example `.env.example`). Update it in the same task as the key.
 - Secrets: `main/security`.
 
