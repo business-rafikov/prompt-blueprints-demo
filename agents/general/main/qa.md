@@ -14,13 +14,28 @@ The project file lists the exact commands. The **quick check** (format, static a
 - The default configuration is tested, not only the one used during development. If that is impossible, for example because it costs money, imitate the outside part and name the gap in the project file.
 
 ## Audits
-An audit reads the whole project instead of one change: before the first release, after a large run, and when the user asks.
+**MUST:** after every major step, run a looped audit of quality, security and documentation. The step is finished only when a complete round finds nothing new.
 
-- **Areas:** security, quality and coding rules, cost and limits, and whether the documents match the code.
-- **Contents:** read every file of the area; run all checks; scan dependencies; search for secrets in the whole git history; try hostile, very large, empty and interrupted input against the running system.
-- It reports first. Corrections begin only when the user has approved them, for all findings or for a selection.
-- After corrections it is repeated until a round finds nothing new, because corrections cause new mistakes.
-- The project file records the date, the scope, and each important finding with its effect. Weaknesses that are not fixed yet: `main/security`, *Operation*.
+- **Major step:** a step of `dev/initial-build-sequence`, a new feature or component, or a large refactoring. Small tasks need only the usual checks.
+- **Scope:** everything the step changed and everything that depends on it. The whole project is audited after the last step of the build sequence, before the first release, and when the user asks.
+
+| Area | What is examined |
+|---|---|
+| Quality | Every changed file is read again: errors, special cases, coding rules, missing tests, cost and limits. All checks run |
+| Security | `main/security`, `main/privacy` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
+| Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
+
+**The loop**
+1. Examine all three areas and list the findings.
+2. Correct them, with a test where possible. The rule itself is the permission for corrections within the scope of the step.
+3. Run the checks and begin again with 1, because corrections cause new mistakes. Each round reads the files anew instead of relying on the round before.
+4. End when a round finds nothing new in any area.
+
+- **Not corrected without asking:** findings whose correction needs approval (`AGENTS.md`, section 3), changes the agreed behaviour, or lies outside the scope. They are collected, reported to the user and listed in `progress/status`; they do not keep the loop running.
+- After 5 rounds that still bring new findings, stop and report: the solution probably has a deeper problem. The step then counts as unfinished.
+- **NEVER** end the loop early, or make a finding seem smaller, to finish the step. If an area could not be examined, say so.
+- The project file records the date, the scope, the number of rounds and each important finding with its effect. Weaknesses that are not fixed yet: `main/security`, *Operation*.
+- When the user asks only for a report, nothing is corrected.
 - An audit by an agent does not replace an external one. Say so when reporting.
 
 ## Results
