@@ -12,9 +12,11 @@ Applies to every kind of project. The project file names what must be protected,
 - Everything from outside is untrusted: users, files, other systems, the database content they wrote, and the output of AI models.
 - Validate type, length, range and format on the server, against what is allowed rather than what is forbidden.
 - Never build SQL, shell commands, HTML, paths or queries by joining text; use parameters, escaping functions and safe APIs.
-- Files: limit size, count and unpacked size, check the real type, generate the stored name, and store outside the public folder. Parsers of untrusted files run with minimal rights.
+- Files: limit size, count and unpacked size, check the real type, generate the stored name, and store outside the public folder. Parsers of untrusted files run with minimal rights, in a process of their own with a time limit and without keys, so that a damaged file stops only itself.
 - Addresses supplied from outside are fetched only if they are on an allowed list; internal addresses are blocked.
 - Cells in exported spreadsheets are protected against formula injection.
+- A backup or import file is untrusted input too: restoring it must not be able to run programs.
+- Libraries in C or C++ called directly from another language have no safety net: only from fixed places, and their declarations are compared after every update.
 
 ## Access
 - Refuse by default. Every request is checked on the server for login **and** for the right to this particular record.

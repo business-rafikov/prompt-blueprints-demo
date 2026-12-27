@@ -9,5 +9,9 @@
 
 - **Required coverage or pass marks:** <none, or numbers>
 
+## Audits
+| Date | Scope | Important finding | Effect | Status |
+|---|---|---|---|---|
+
 ## Not covered
 - <what no check covers>

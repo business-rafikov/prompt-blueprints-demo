@@ -3,6 +3,7 @@
 Applies to web, mobile and desktop interfaces, and as far as it makes sense to command-line tools.
 
 - Every screen has defined states: loading, empty, content, error and, where relevant, offline and no permission.
+- If data is still being processed or a part of the system is unavailable, the screen says that the result can be incomplete.
 - Every action gives feedback at once. An action that takes longer shows progress, cannot be started twice by accident and can be cancelled where possible.
 - Entered data is not lost by an error, going back, rotation or an expired session.
 - Destructive actions ask for confirmation and name what will be lost, or can be undone.
