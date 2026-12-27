@@ -8,7 +8,7 @@ A language or framework without a section here follows *General rules* and its o
 - Follow the style of the surrounding code and the configured formatter. The formatter decides about layout.
 - Names say what something means in the terms of `main/product`. No abbreviations except common ones.
 - One function does one thing. At most 3 nested levels of conditions, loops and `try`; return early and extract functions instead.
-- Comments explain **why**, not what. No commented-out code. A `TODO` names what is missing and is also in `progress/status`.
+- Comments explain **why**, not what. Intentional solutions that look wrong: `main/strange-solutions`. No commented-out code. A `TODO` names what is missing and is also in `progress/status`.
 - Code, comments and identifiers are in English.
 
 ## Values and lists

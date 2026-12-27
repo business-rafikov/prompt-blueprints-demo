@@ -57,6 +57,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/release` | Versions, changelog, deployment, rollback |
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
+| `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |
 | `coding/<language>` | Writing or changing code; also *General rules* in `agents/general/coding.md` |
 | `data/<kind of storage>` | Schemas, queries, migrations, file formats; also *General rules* in `agents/general/data.md` |
 | `dev/git` | Before any git command that changes something |
