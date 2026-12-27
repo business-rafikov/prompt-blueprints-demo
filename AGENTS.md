@@ -24,7 +24,7 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 
 | Way | Used for | General part of a topic | Example |
 |---|---|---|---|
-| **Folder**, one file per topic | Large areas: `main`, `dev` | The file with the same name | `main/security` → `agents/general/main/security.md` |
+| **Folder**, one file per topic | Large areas: `main`, `dev`, `coding` | The file with the same name | `main/security` → `agents/general/main/security.md` |
 | **Single file**, one first-level heading per topic | All other areas | The section whose heading matches: lowercase, words joined by hyphens | `data/key-value` → *Key-Value* in `agents/general/data.md` |
 
 - **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
@@ -61,7 +61,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |
-| `coding/<language>` | Writing or changing code; also *General rules* in `agents/general/coding.md` |
+| `coding/<language>` | Writing or changing code; always with `coding/general-rules` and `coding/generated-code` |
 | `data/<kind of storage>` | Schemas, queries, migrations, file formats; also *General rules* in `agents/general/data.md` |
 | `dev/git` | Before any git command that changes something |
 | `dev/repository-branches` | Creating or choosing a branch |

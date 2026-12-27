@@ -18,7 +18,7 @@ Use AI only where ordinary code cannot do the task reliably. Arithmetic, dates, 
 - Instructions and foreign data are clearly separated. Foreign text is marked as data.
 - Prompts are public: no secrets and no access rule in them.
 - Name forbidden formats explicitly. "Simple text" is understood differently by every model; "no headings, no code blocks" is not.
-- For results processed by code, use structured output and check it against a schema. Invalid output is rejected (`coding`, *Broken results*).
+- For results processed by code, use structured output and check it against a schema. Invalid output is rejected (`coding/general-rules`, *Broken results*).
 - **Text for people with a few machine-readable parts**, such as sources or an outcome, may instead contain simple marks in the text. This suits products that must also work with small or local models, which follow a schema badly, and it keeps a cut-off answer readable. Choose one way deliberately and give the reason in `main/strange-solutions`.
 - In both ways the format proves nothing: code checks the content, for example that a named source was really read.
 - Changes are justified by an evaluation, not by a single good example.
