@@ -1,6 +1,26 @@
 # General rules
 
-Apply to every language. A language or framework without a file here follows these rules and its own official style guide; its project rules go into a new file in `agents/current-project/coding/`. Before writing code, read `coding/generated-code` too.
+Apply to every language and framework. Before writing code, read `coding/generated-code` too.
+
+## Standards
+- **MUST:** every language and framework is used as its official standard, style guide and documentation for the installed version prescribe. The files in this area only add our decisions. General rules on standards: `main/standards`.
+- This also applies to a language or framework **without** a file here: find its official guide first, name it in a new file in `agents/current-project/coding/`, and follow it.
+- **MUST:** a formatter and a linter with the official or widely accepted rule set enforce the standard, in CI too (`dev/automatic-checks`). Deviations are written in the configuration with a reason.
+- Use the structure of folders, names and extension points that the framework intends. Do not work around it or rebuild parts of it.
+- The official security and production checklist of the framework is worked through before the first release.
+- If the existing code deviates from the standard, new code follows the standard as far as both can stand together in one file; report the difference instead of rewriting everything.
+
+| Language or framework | Official source |
+|---|---|
+| Javascript | ECMAScript, MDN |
+| TypeScript | TypeScript Handbook, recommended rules of typescript-eslint |
+| React, Vue, Kotlin, shell | Named in their files |
+| Python, Django | PEP 8, PEP 257, PEP 484; Django coding style and deployment checklist |
+| PHP, Laravel, Symfony | PSR-1, PSR-4, PER Coding Style; documentation and coding standards of the framework |
+| SQL | Documentation of the exact database and version |
+| Swift | Swift API Design Guidelines, Human Interface Guidelines of Apple |
+| Java, Go, Rust, C# | Java language and API documentation; Effective Go; Rust API Guidelines; .NET coding conventions of Microsoft |
+| HTML, CSS | WHATWG and W3C (`main/standards`, *Web*) |
 
 ## Readability
 - Follow the style of the surrounding code and the configured formatter. The formatter decides about layout.
@@ -52,6 +72,17 @@ A new naming rule is applied to existing code in a separate `refactor` commit, n
 - **NEVER** write code that repairs, guesses or partly uses a broken result, such as incomplete JSON or a damaged file. It is an error: reject it with a clear message. Repairs hide the cause and can produce wrong data that looks right.
 - Removing surrounding spaces or accepting several documented formats is not a repair.
 - An exception needs the user's approval, is limited to one place, and is explained in `main/strange-solutions`.
+
+## Commands that change data
+- They have a trial mode that only shows what would happen; it is the default for dangerous ones.
+- They write a log with time, person, parameters and number of changed records, and keep it for a fixed time.
+- They work in transactions or steps that can be undone, stop at the first unexpected result, and can be repeated without damage.
+- They work in portions and can continue after an interruption.
+- All use one shared template, created with the first command.
+
+## Size
+- Agree on a limit of lines per class or file in the project file (starting value: 500). Above it, new code goes into a new unit, and splitting is proposed.
+- Small improvements within the touched functions belong to the task; larger ones are recorded in `progress/status` and proposed (`main/maintenance`, *Refactoring*).
 
 ## Economy
 - No code for imagined future needs, no layer with a single trivial use, no unused parameters.
