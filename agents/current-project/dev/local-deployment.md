@@ -4,13 +4,16 @@
 - **Tried on:** <operating systems, date>
 
 ## After cloning
+
 1. <step>
 
 ## Local files that git does not contain
+
 | File | Example file | Purpose |
 |---|---|---|
 
 ## Commands
+
 | Purpose | Command |
 |---|---|
 | Start | <command> |

@@ -6,6 +6,7 @@
 - Never share a cached personal response between users.
 
 ## Redis
+
 - Set `maxmemory` and an eviction policy that fits the use. Do not mix cache and data that must survive in one instance.
 - `SCAN` instead of `KEYS`. Several connected steps in a transaction or a script.
 - Locks have an expiry time and an owner, and only the owner releases them. They are no guarantee for correct data: `data/transactions`.

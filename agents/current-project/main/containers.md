@@ -12,5 +12,6 @@
 - **Rebuilt automatically:** <how often, by what>
 
 ## Exceptions
+
 | Container | Rule that is not met | Why | Row in `main/approvals` |
 |---|---|---|---|

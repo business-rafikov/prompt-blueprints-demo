@@ -12,6 +12,7 @@
 - Slow queries are recorded and examined regularly.
 
 ## Migrations
+
 - Every change of the schema is a migration in the repository. **NEVER** change a schema by hand, or edit a migration that was already released.
 - Test it on an empty database and on one with realistic existing data.
 - Change in steps that work with the old and the new version of the application: add, copy, switch over, and remove only in a later release.
@@ -19,12 +20,14 @@
 - Every migration states whether it can be undone. If not, the way back is described (`main/maintenance`, *Large changes and migrations*).
 
 ## MySQL/MariaDB
+
 - InnoDB, `utf8mb4` with a deliberately chosen collation, strict SQL mode.
 - `DECIMAL` for money. `DATETIME` in UTC; `TIMESTAMP` has a limited range.
 - Schema changes commit implicitly and cannot be rolled back: one change per migration.
 - MySQL and MariaDB differ (JSON, vectors, sequences, optimizer). Name the exact product and version and check its own documentation.
 
 ## PostgreSQL
+
 - `timestamptz` for points in time, `numeric` for money, `text` instead of `varchar(n)` unless the limit is a rule, identity columns instead of `serial`.
 - `jsonb` only for data with a truly variable structure, not to avoid designing a schema.
 - Create and drop indexes on large live tables with `CONCURRENTLY`, outside a transaction. Set `lock_timeout` for migrations.

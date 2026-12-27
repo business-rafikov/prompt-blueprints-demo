@@ -1,6 +1,11 @@
 # Git
 
-The user controls the history. In a **local session** (the user's computer) the agent changes files, and the user does staging, committing and pushing. In a **cloud session** (a temporary copy of the repository that is lost at the end) the agent also commits and pushes: in solo mode directly to the main branch, in team mode to its own task branch with a pull request (`dev/repository-branches`, *Options: mode*). If no mode is chosen, ask before the first commit.
+The user controls the history. Who commits depends on the kind of session:
+
+- **Local session** (the user's computer): the agent changes files; the user stages, commits and pushes.
+- **Cloud session** (a temporary copy of the repository that is lost at the end): the agent also commits and pushes. In solo mode this goes directly to the main branch, in team mode to its own task branch with a pull request (`dev/repository-branches`, *Options: mode*). If no mode is chosen, ask before the first commit.
+
+**Branches:**
 
 - **Local session:** work only in the **currently checked-out branch**.
 - **Cloud session:** work only in the main branch (*Cloud sessions in solo mode*) or in the task branch of the task (*Cloud sessions in team mode*).
@@ -9,6 +14,7 @@ The user controls the history. In a **local session** (the user's computer) the 
 - **Before implementing a change, check the branch** (`git branch --show-current`) and `git status`. Uncommitted changes that are not yours belong to the user: do not overwrite or undo them.
 
 ## Allowed commands
+
 - Read-only: `git status`, `git diff`, `git log`, `git show`, `git blame`, `git branch --show-current`, `git grep`, `git ls-files`, `git check-ignore`.
 - `git rm` for deleting tracked files (*Deleting files*).
 - `git config core.hooksPath <folder>` and `git config --get core.hooksPath`, under the conditions in `dev/automatic-checks`, *Pre-commit hook*.
@@ -16,18 +22,21 @@ The user controls the history. In a **local session** (the user's computer) the 
 - Any other git command only when the user explicitly asks for that command.
 
 ## Staging and commits
+
 - **NEVER** stage (`git add`, `git mv`), commit, amend, tag or push. The user does all of this manually.
 - The only exceptions are the deletion staged by `git rm` (*Deleting files*) and the commits and pushes of a cloud session.
 - To rename or move a tracked file: create the new file, then `git rm` the old path (never `git mv`, which stages).
 - **NEVER** bypass a hook (`--no-verify`) or suggest it.
 
 ## Deleting files
+
 - **Tracked** files: `git rm <path>` (`git rm -r <dir>` for directories), so the deletion is staged together with the removal. Never delete tracked files with plain `rm`.
 - **Untracked** files (never committed, `git status` shows `??`): plain `rm`, only for files the agent created itself. Others only after asking, because git cannot restore them.
 - **`git rm --cached`** (untracks a file but keeps it on disk): never on the agent's own initiative. Propose it and run it only when the user explicitly instructs it for that file.
 - A file with uncommitted changes refuses `git rm`; verify that the content is preserved where it should be (e.g., copied to its new path) before `git rm -f`.
 
 ## Cloud sessions in solo mode
+
 1. **Start:** if another branch is checked out, `git switch <main branch>`. Then `git fetch origin <main branch>` and `git merge --ff-only origin/<main branch>`. If this fails, ask.
 2. **Commit** in separate commits, one per feature or topic: `git add <paths>` with explicit paths of the task's own changes (never `-A`, never local settings or files with secrets), then `git commit` with a message following *Commit messages*. New commits only: never amend, squash, tag or rewrite history.
 3. **Check before pushing:** the quick check (`main/qa`) passes, because nobody reviews the change before it reaches the main branch. If it fails or cannot run, do not push without asking.
@@ -35,6 +44,7 @@ The user controls the history. In a **local session** (the user's computer) the 
 5. **No branch and no pull request,** unless the user asks for one. If the environment or the hosting platform does not permit pushing to the main branch, tell the user and work as in *Cloud sessions in team mode*.
 
 ## Cloud sessions in team mode
+
 1. **Base branch:** the branch the user names for the task; if none is named, the branch checked out when the session started. If that is already a task branch, the work continues on it (for example after review comments). If the base branch is unclear, ask.
    - A new task branch is created from another task branch only when the user directly says so for this task (for example because its pull request is not reviewed yet), never because a task branch happens to be checked out.
 2. **Create the task branch** before the first change, unless the environment has already done it: `git fetch origin <base>`, then `git switch -c <task branch> origin/<base>`, named by `dev/repository-branches`, *Names of task branches*. One task, one task branch; a large run (`dev/large-run`) is one task.
@@ -44,6 +54,7 @@ The user controls the history. In a **local session** (the user's computer) the 
 6. **NEVER** merge, approve, close or enable auto-merge on a pull request, or delete a branch. The user merges.
 
 ## Commit messages
+
 - In a local session, suggest a message at the end of every task, together with the list of changed files. In a cloud session, use the same form for the agent's own commits.
 - Imperative mood, summary line of at most 72 characters, optional body that explains why.
 - The summary line starts with exactly one of these prefixes, without a scope:

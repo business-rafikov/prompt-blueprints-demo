@@ -6,6 +6,7 @@
 - **Way back:** <steps or command>
 
 ## Checklist
+
 - [ ] Full check passed (`main/qa`)
 - [ ] Dependencies and licences scanned, findings decided
 - [ ] `CHANGELOG.md` complete

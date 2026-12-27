@@ -1,3 +1,5 @@
+# Overrides
+
 Rules for `agents/current-project/overrides/`: the record of every general rule that this project replaces, with the reason. It answers "why is it different here?" in one place, and shows after an update of the general rules what must be compared.
 
 - One file per area, named after it: `overrides/dev.md` for all overrides of `agents/general/dev/`, `overrides/legal.md` for `agents/general/legal.md`. A file is created with the first override of the area.

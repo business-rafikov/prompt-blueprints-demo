@@ -6,6 +6,7 @@
 - Describe where data may be temporarily inconsistent and what the user sees then.
 
 ## MongoDB
+
 - Validate collections with a JSON Schema.
 - Embed what is read together and stays small; reference what grows without limit or is shared.
 - `Decimal128` for money. Write concern `majority` for important data.

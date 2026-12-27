@@ -1,3 +1,5 @@
+# Features
+
 Rules for the descriptions of features in `agents/current-project/features/`. They describe **what** the product does; how it is built belongs to `main/architecture`.
 
 - One file per feature, named after it: `features/export.md`. No numbers in the name.

@@ -5,5 +5,6 @@
 - **Branching model (team or production):** <a | b | c>
 
 ## Long-lived branches (models a and c)
+
 | Branch | Variant | Paths that belong to it |
 |---|---|---|

@@ -12,6 +12,7 @@ How source code becomes a tested and deliverable artifact.
 - Compiler and linter warnings are fixed, not suppressed. A necessary suppression is as narrow as possible and has a comment with the reason.
 
 ## Configuration
+
 - Everything that differs between environments, or may change without a change of behaviour, is configuration: addresses, limits, time spans, prices, feature switches.
 - Code reads configuration in one place, checks it at the start and stops with a clear message if a required value is missing or invalid.
 - One configuration file per topic, named after it, and no collective file. Entries of the same kind that are long, such as languages, get one file each.
@@ -22,6 +23,7 @@ How source code becomes a tested and deliverable artifact.
 - Secrets: `main/security`.
 
 ## Continuous integration
+
 - What is checked at which level: `dev/automatic-checks`.
 - CI runs the same commands as the developer, not a second definition of the checks.
 - Its rights are minimal: read-only by default, and no secrets for code from outside contributors.

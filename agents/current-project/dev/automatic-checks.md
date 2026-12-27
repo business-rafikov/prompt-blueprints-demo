@@ -20,5 +20,6 @@
 | Structure of the rules | `AGENTS.md` | <level> | <command> | <planned> |
 
 ## Approved exceptions
+
 | Check | Exception | Row in `main/approvals` |
 |---|---|---|

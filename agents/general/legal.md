@@ -7,6 +7,7 @@ Rules that keep the owner free of legal problems. They are not legal advice; the
 Applies to everything that is not written for this project: libraries, tools, base images, AI models, datasets, fonts, icons, pictures, sounds, texts and pieces of code.
 
 ## Which section applies
+
 What matters is whether a part is **delivered** to somebody, because most licence conditions begin there.
 
 | Part | Section |
@@ -19,6 +20,7 @@ What matters is whether a part is **delivered** to somebody, because most licenc
 A project with several parts applies the matching section to each. Code used by several parts follows the stricter section.
 
 ## Rules for all projects
+
 - Check the licence **before** adding something, in the original source and for the exact version. "Free" and "on GitHub" are not licences. Without a licence, use is forbidden.
 - Check transitive dependencies too, automatically where possible (`dev/automatic-checks`). Check again with every update, because licences change.
 - Record each item in the project file: name, version, licence, purpose, the part it is used in, and the required notices.
@@ -30,6 +32,7 @@ A project with several parts applies the matching section to each. Code used by 
 - Development tools that are neither delivered nor leave parts of themselves in the product may have any open source licence, also GPL. Check exceptions for generated code.
 
 ## Web projects
+
 The server side normally stays with the owner, so using it does not deliver it. It is still chosen as if it will be delivered: a customer may buy an installation, or the whole product may be sold. Handing over a container image is delivery too. The browser side is delivered to every visitor.
 
 | Licence | Server: library in our code | Server: separate program | Browser |
@@ -45,6 +48,7 @@ The server side normally stays with the owner, so using it does not deliver it. 
 - Fonts, scripts and maps from foreign servers have terms of use and send data about visitors: host them ourselves where the licence allows it (`main/privacy`).
 
 ## Mobile projects
+
 The whole app is delivered to every user as one package, its parts are usually linked firmly together, and the app stores add their own conditions. Therefore the rules are stricter.
 
 | Licence | In the app |
@@ -62,12 +66,14 @@ The whole app is delivered to every user as one package, its parts are usually l
 - Check the current rules of the stores before every release (`main/release`).
 
 ## Origin of code
+
 - **NEVER** copy code from other repositories, articles, answers or books word for word. Write it for this project.
 - When adapting a known source, name it and its licence, ask the user, and note the source next to the code.
 - **NEVER** use leaked, decompiled or reverse-engineered material, not even as a reference.
 - Contributions from people outside the owner's organization need the user's confirmation that the rights are settled.
 
 ## Names
+
 - **NEVER** use foreign logos, brand designs or characters without approval. Names appear only as plain text, spelled as the owner spells them.
 - Before the product or a public feature gets a name, remind the user to have it checked for existing trademarks.
 - **NEVER** change the project's own licence file or copyright notices unless the user asks.

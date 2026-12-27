@@ -1,6 +1,6 @@
 # TypeScript
 
-The rules for *Javascript* apply too.
+The rules in `coding/javascript` apply too. **MUST:** follow the TypeScript Handbook and its *Do's and Don'ts*.
 
 - `strict: true`; also `noUncheckedIndexedAccess` in new projects.
 - `typescript-eslint` with the rule sets `strict-type-checked` and `stylistic-type-checked`.

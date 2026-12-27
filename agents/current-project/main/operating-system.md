@@ -7,9 +7,11 @@
 - **Restart window:** <time>
 
 ## Allowed open services
+
 | Port | Service | Reachable from | Reason |
 |---|---|---|---|
 
 ## Packages not from Ubuntu `main`
+
 | Package | Source | Reason | Updated by |
 |---|---|---|---|

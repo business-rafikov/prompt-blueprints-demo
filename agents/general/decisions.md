@@ -1,3 +1,5 @@
+# Decisions
+
 Records of significant decisions in `agents/current-project/decisions/`, so that people and agents later understand **why** something is the way it is.
 
 Generating decisions documents should not happen often. No more than 1-10 documents per one work week.

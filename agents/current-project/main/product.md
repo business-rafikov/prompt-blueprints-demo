@@ -8,12 +8,15 @@
 - **Owner decides, agent asks:** <who gives approvals, if not the user of the session>
 
 ## Main capabilities
+
 1. <capability, with a link to its file in `features`>
 
 ## Out of scope
+
 - <what is deliberately not built>
 
 ## Areas
+
 "No" means that the rules of the area do not apply.
 
 | Area | Applies | Note |
@@ -32,5 +35,6 @@
 | Synthetic datasets (`synthetic-datasets`) | <yes/no> | |
 
 ## Terms
+
 | Term | Meaning in this project |
 |---|---|

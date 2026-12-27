@@ -3,6 +3,7 @@
 Text can only ask an agent or a person to follow a rule. A program can enforce it. Therefore the most important prohibitions, and every rule that a program can test reliably, get an automatic check.
 
 ## Levels
+
 | Level | Runs | Suitable for | Limit |
 |---|---|---|---|
 | Hook of the agent's tool | Before or after an action of the agent | Forbidden commands, protected files | Works only in that tool; its setup differs between tools |
@@ -14,6 +15,7 @@ Text can only ask an agent or a person to follow a rule. A program can enforce i
 Put a check at the earliest level that can carry it, and repeat it in CI, because only CI and the protected branch cannot be skipped on a developer's computer.
 
 ## What to check first
+
 1. No secrets or key files in the repository.
 2. No rewriting of the main branch's history; in team mode also no direct push to it.
 3. No dependency with a forbidden or unknown licence (`legal/licenses`).
@@ -24,6 +26,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 8. Rules from `coding` and of the project itself, for example depth of nesting, names of booleans or "no floating point for money". Where the linter has no such rule, write one for it or a small test.
 
 ## Rules
+
 - When the first code is written, propose at least items 1 to 5 to the user. New tools and services need approval.
 - The project file lists every check, the rule it enforces, its level and its command. The rule itself stays in its topic, which names the check.
 - State which rules no program can check. They are checked by reading, in the end-of-task review and in audits (`main/qa`).
@@ -35,6 +38,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 - A check that often reports false problems is corrected or removed with the user's agreement, because people learn to ignore it.
 
 ## Pre-commit hook
+
 - The hook is a script in the repository. It is enabled per copy with `git config core.hooksPath <folder>`; this is the only git setting an agent may change.
 - At the start of a session that will change files, check that it is enabled (`git config --get core.hooksPath`). In a local session, propose enabling it and do so on the user's yes. In a cloud session, enable it without asking, at the latest before the first commit.
 - It checks what is about to be committed. If it checks the whole working tree instead, its message says so, because unrelated files can then cause a failure.

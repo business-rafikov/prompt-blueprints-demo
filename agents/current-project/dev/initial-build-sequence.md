@@ -7,5 +7,6 @@ Status of the sequence: <not planned | in progress | completed on date>
 | 1 | <plan without code> | <components> | <result> | <open> |
 
 ## Open points moved to a later step
+
 | Step | Point |
 |---|---|

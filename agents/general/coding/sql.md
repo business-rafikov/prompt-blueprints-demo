@@ -1,6 +1,6 @@
 # SQL
 
-Style of queries. Schemas, indexes and migrations: `data/sql`. Simultaneous changes: `data/transactions`.
+Style of queries. **MUST:** follow the documentation of the exact database and version. Schemas, indexes and migrations: `data/sql`. Simultaneous changes: `data/transactions`.
 
 - Keywords in upper case, names in `snake_case`, one clause per line in longer queries.
 - Values only as parameters. Names of tables and columns that must be variable come from an allowed list.
