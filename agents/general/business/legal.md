@@ -66,7 +66,7 @@ The whole app is delivered to every user as one package, its parts are usually l
 - Audio, video and image formats: `business/legal`, *Media formats*.
 - Included encryption can require export declarations in the stores: tell the user when it is added or changed.
 - Icons, screenshots and texts in the store follow the same rules and show no foreign apps, logos or real personal data.
-- Check the current rules of the stores before every release (`main/release`).
+- Check the current rules of the stores before every release (`workflow/release`).
 
 ### Origin of code
 

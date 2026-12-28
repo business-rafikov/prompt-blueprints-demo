@@ -6,7 +6,7 @@ The automatic way from a change to the running system: checking (*continuous int
 |---|---|
 | Which checks exist, and at which level they run | `dev/automatic-checks`, `main/qa` |
 | Build, versions, dependencies | `main/build-logic` |
-| Permission to release, version numbers, changelog | `main/release` |
+| Permission to release, version numbers, changelog | `workflow/release` |
 | Highest costs | `business/financing` |
 | The three environments in a cloud | `deployment/cloud` |
 | Images, clusters | `environment/containers`, `deployment/kubernetes` |
@@ -106,7 +106,7 @@ The pipeline can read secrets and change production. **It is as valuable a targe
 
 ### Delivery to production
 
-- **MUST:** the user approves exactly this version, at the platform through a protected environment. `main/release` states what must be fulfilled before.
+- **MUST:** the user approves exactly this version, at the platform through a protected environment. `workflow/release` states what must be fulfilled before.
 - **In small steps:** first a small group or part of the requests, compared with goals (`deployment/monitoring`), then extended or taken back (*canary*). For small systems, switching between two installations is sufficient (*blue/green*).
 - **Automatic way back** if errors or response time exceed the limits. This must be switched on: in ECS, for example, the *deployment circuit breaker* is off by default.
 - The way back is one command, takes minutes, and is tried regularly. If the database prevents it, this is known **before** the delivery.
@@ -117,7 +117,7 @@ The pipeline can read secrets and change production. **It is as valuable a targe
 
 | Kind | Difference |
 |---|---|
-| **Mobile apps** | No quick way back: delivery in stages by percentage, switches on the server, lowest supported version. Signing keys and store accounts: `main/release` |
+| **Mobile apps** | No quick way back: delivery in stages by percentage, switches on the server, lowest supported version. Signing keys and store accounts: `workflow/release` |
 | **Several services** | Each has its own pipeline. Contract tests before each delivery (`main/architecture`, *Rules for services*) |
 | **Cluster** | The desired state stands in git, and a program in the cluster applies it (GitOps). The pipeline then needs no access to the cluster |
 | **Infrastructure** | First show the plan, then approval, then apply exactly this plan (`environment/infrastructure`, *Described in files*) |

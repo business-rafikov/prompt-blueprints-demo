@@ -34,10 +34,10 @@ A **topic** is written as `<area>/<name>`, for example `security/security`, and 
 | Area | Content |
 |---|---|
 | `business` | What the product is, law, money |
-| `main` | Structure, interfaces, standards, quality, release |
+| `main` | Structure, interfaces, standards, quality |
 | `environment` | Where the product runs: variables, containers, servers, network |
 | `security` | Protection of the system and of personal data |
-| `workflow` | Order of events in the product, state of the work, decisions, approvals, rejections, replaced and unusual rules |
+| `workflow` | Order of events in the product, state of the work, decisions, approvals, rejections, releases, replaced and unusual rules |
 | `features` | Special subjects and regulated areas |
 | `coding`, `data` | Languages, frameworks, libraries; storage systems |
 | `deployment` | Pipelines, cloud, clusters, monitoring |
@@ -84,7 +84,6 @@ Always read `business/product`. Read the other topics only when the task touches
 | `main/mobile` | Mobile apps: demo profile with separate storage (`_demo`), switching, where other rules for apps are |
 | `main/ai` | AI models used **by the product**: providers, formats (JSON, Markdown, text and others), prompts, agents and tools, retrieval, security, costs, evaluation |
 | `main/qa` | Writing or running tests, checks before the end of a task |
-| `main/release` | Permission to release, version numbers, changelog |
 | `environment/environment` | `.env` and properties files, environment variables, build variants, differences between development, testing and production |
 | `environment/containers` | Images, containers, Compose files; before any `podman` or `docker` command that changes something |
 | `environment/operating-system` | Servers, Ubuntu packages and repositories, exposed services, Ubuntu Pro, paid support |
@@ -98,6 +97,7 @@ Always read `business/product`. Read the other topics only when the task touches
 | `workflow/decisions` | Changing a decided approach, making a significant decision |
 | `workflow/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `workflow/rejections` | Before proposing an alternative to a documented approach |
+| `workflow/release` | Permission to release, version numbers, changelog |
 | `features/general-rules` | The behaviour of one feature; describing a new or changed feature |
 | `features/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
 | `features/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
