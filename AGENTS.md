@@ -90,6 +90,13 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `features/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
 | `features/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
 | `features/blockchain` | Blockchain, tokens, smart contracts |
+| `features/accounting` | Bookkeeping, invoices, taxes, electronic invoices |
+| `features/medical` | Health data, diagnosis, treatment, care, wellness |
+| `features/gis` | Maps with own geodata, layers, routes, surveying; with `data/spatial` |
+| `features/gambling` | Games with stake and prize, bets, lotteries, loot boxes |
+| `features/personal-data` | Account, profile, consent dialog, export and deletion by the user, access of employees to data of people |
+| `features/payment-gateways-integration` | Payments by card, wallet or local method, subscriptions, refunds |
+| `features/bank-api-integration` | Reading bank accounts, transfers, statements, open banking |
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |

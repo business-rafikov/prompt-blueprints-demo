@@ -31,6 +31,13 @@
 | Money, bookings or stock (`data/transactions`) | <yes/no> | |
 | Charts and maps (`features/data-visualization`) | <yes/no> | |
 | Blockchain (`features/blockchain`) | <yes/no> | |
+| Accounting, invoices (`features/accounting`) | <yes/no> | <countries> |
+| Health (`features/medical`) | <yes/no> | <countries> |
+| Geographic information (`features/gis`) | <yes/no> | <countries> |
+| Gambling, loot boxes (`features/gambling`) | <yes/no> | <countries> |
+| Accounts of users (`features/personal-data`) | <yes/no> | |
+| Payments (`features/payment-gateways-integration`) | <yes/no> | <countries> |
+| Bank accounts and transfers (`features/bank-api-integration`) | <yes/no> | <countries> |
 | AI models in the product (`main/ai`) | <yes/no> | |
 | Several languages (`main/i18n-l10n`) | <yes/no> | |
 | Audio and video (`legal/media-formats`) | <yes/no> | |
