@@ -29,7 +29,7 @@ Products with health data, or that support diagnosis, treatment, care or a healt
 
 ## Data and formats
 
-- **Special category of personal data:** `data/data-protection`. Security: ASVS level 3 (`main/standards`).
+- **Special category of personal data:** `data/data-protection`. Security: ASVS level 3 (`qa/standards`).
 - Exchange with **HL7 FHIR** and the profiles of the country (usually R4; state the version), pictures with DICOM, older systems with HL7 v2. Use ready libraries and official checking tools.
 - Codes with system **and version**: ICD-10/ICD-11, SNOMED CT, LOINC, ATC. Check the licence: SNOMED CT depends on the membership of the country.
 - Records are corrected by addition: the former version, author and reason remain visible.

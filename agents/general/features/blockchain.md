@@ -18,7 +18,7 @@ Only for projects that use a blockchain, tokens or smart contracts.
 
 ## Smart contracts
 
-- **MUST:** OWASP Smart Contract Top 10 (`main/standards`), the [security guide of Ethereum](https://ethereum.org/developers/docs/smart-contracts/security/) and the [security considerations of Solidity](https://docs.soliditylang.org/en/latest/security-considerations.html), or the equivalents of the network.
+- **MUST:** OWASP Smart Contract Top 10 (`qa/standards`), the [security guide of Ethereum](https://ethereum.org/developers/docs/smart-contracts/security/) and the [security considerations of Solidity](https://docs.soliditylang.org/en/latest/security-considerations.html), or the equivalents of the network.
 - Audited standard components (OpenZeppelin) from published versions, not copied or changed. Newest suitable compiler, fixed version, warnings are errors.
 - First check, then change own state, then call others. Protection against re-entry. Payments are collected by the receiver. Check results of calls.
 - Never `tx.origin` for rights. No secrets and no randomness from the chain itself: everything is visible and can be influenced.

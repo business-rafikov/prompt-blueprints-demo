@@ -35,7 +35,7 @@ New projects take **OpenSearch** or **Solr** (both Apache-2.0), unless a functio
 - Exact conditions belong in the filter (without ranking, can be cached), only words into the ranking.
 - Limits: time, number of results, depth. Deep pages with a mark of the last result, not with a large offset.
 - Return only the needed fields. Text with highlighted matches is escaped before showing it.
-- Quality is measured with a list of real searches and expected results (`main/qa`), and every change of the ranking is compared with it. Searches without a result are evaluated, without personal data.
+- Quality is measured with a list of real searches and expected results (`qa/qa`), and every change of the ranking is compared with it. Searches without a result are evaluated, without personal data.
 
 ### Operation and security
 

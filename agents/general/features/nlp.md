@@ -318,7 +318,7 @@ Separation needs a dictionary or a model; as a simple alternative, pairs of char
 
 ## Tests
 
-For each supported language, with texts checked by a native speaker (`main/qa`):
+For each supported language, with texts checked by a native speaker (`qa/qa`):
 
 - Separation of words, search with different word forms, with and without accents or vowel signs, in every script used, with typing errors.
 - The same text in different encodings (NFC, NFD) gives the same result; index and query give the same parts.

@@ -5,7 +5,7 @@
 
 ## Checklist
 
-- [ ] Full check passed (`main/qa`)
+- [ ] Full check passed (`qa/qa`)
 - [ ] Dependencies and licences scanned, findings decided
 - [ ] `CHANGELOG.md` complete
 - [ ] <project-specific point>

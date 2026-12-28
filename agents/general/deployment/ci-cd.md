@@ -4,7 +4,7 @@ The automatic way from a change to the running system: checking (*continuous int
 
 | Subject | Topic |
 |---|---|
-| Which checks exist, and at which level they run | `dev/automatic-checks`, `main/qa` |
+| Which checks exist, and at which level they run | `dev/automatic-checks`, `qa/qa` |
 | Build, versions, dependencies | `main/build-logic` |
 | Permission to release, version numbers, changelog | `workflow/release` |
 | Highest costs | `business/financing` |
@@ -18,7 +18,7 @@ The automatic way from a change to the running system: checking (*continuous int
 - **The same commands as on the developer's computer.** The pipeline calls the documented commands (`dev/local-deployment`) and contains no second definition of the checks and no hidden logic. This also makes a change of the platform possible.
 - **Build once, deliver many times:** the tested artifact goes unchanged through all environments. Only the configuration differs (`environment/environment`).
 - A red main branch is repaired or taken back before anything else.
-- **NEVER** make a pipeline green by skipping, repeating until it passes, `continue-on-error` or deleting checks (`dev/automatic-checks`, `main/qa`).
+- **NEVER** make a pipeline green by skipping, repeating until it passes, `continue-on-error` or deleting checks (`dev/automatic-checks`, `qa/qa`).
 
 ## Stages
 
@@ -35,12 +35,12 @@ The automatic way from a change to the running system: checking (*continuous int
 - In a repository with several parts, only the affected ones run, but before a release all.
 - Tests use the same container tool, the same database and the same main versions as production.
 - **Every job has a time limit.** A newer run of the same branch cancels the older one, but **never a running delivery**. Only one delivery per environment at a time.
-- An unstable test is a defect (`main/qa`), not a reason for automatic repetition.
+- An unstable test is a defect (`qa/qa`), not a reason for automatic repetition.
 - Results are readable: which check, which file, which topic holds the rule. Reports of tests are kept as artifacts for a short period.
 
 ## Security
 
-The pipeline can read secrets and change production. **It is as valuable a target as production itself.** All ten points of the OWASP Top 10 CI/CD Security Risks apply (`main/standards`).
+The pipeline can read secrets and change production. **It is as valuable a target as production itself.** All ten points of the OWASP Top 10 CI/CD Security Risks apply (`qa/standards`).
 
 ### Rights
 

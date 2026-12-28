@@ -2,7 +2,7 @@
 
 Rules for running a project in a cloud such as AWS, in three environments: **development**, **testing** and **production**. AWS names are examples; in other clouds the comparable service is used.
 
-**MUST:** follow the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) or the comparable guide of the provider, and the CIS Benchmark for the cloud account (`main/standards`).
+**MUST:** follow the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) or the comparable guide of the provider, and the CIS Benchmark for the cloud account (`qa/standards`).
 
 This topic contains only what is special in a cloud. Always read with it:
 
@@ -175,7 +175,7 @@ Starting values; after some weeks, replace them with values from the real use. "
 ### Before the first start
 
 - [ ] The three environments are separate, and rights were tested, including what must be refused.
-- [ ] The security checklists are complete (`main/standards`), and nothing is public that is not in the list of the project file.
+- [ ] The security checklists are complete (`qa/standards`), and nothing is public that is not in the list of the project file.
 - [ ] Alarms reach a real person, and instructions exist.
 - [ ] Restoring and the way back were tried, with measured time.
 - [ ] All four levels of *Alerts against overuse of resources* are set up, and every alert has arrived in a trial.

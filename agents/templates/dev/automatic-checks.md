@@ -16,9 +16,9 @@
 | Open ports, foreign packages | `environment/operating-system` | <level> | <command> | <planned> |
 | Format, types, static analysis | `coding/general-rules` | <level> | <command> | <planned> |
 | Shell scripts | `coding/shell` | <level> | <command> | <planned> |
-| Security of the running application | `main/standards` | <level> | <command> | <planned> |
+| Security of the running application | `qa/standards` | <level> | <command> | <planned> |
 | Accessibility | `main/ui` | <level> | <command> | <planned> |
-| Tests | `main/qa` | <level> | <command> | <planned> |
+| Tests | `qa/qa` | <level> | <command> | <planned> |
 | Deprecated features and packages | `coding/generated-code` | <level> | <command> | <planned> |
 | Changes of the general rules | `AGENTS.md` | <level> | <command> | <planned> |
 | Structure of the rules, no placeholders in `agents/current/` | `AGENTS.md` | <level> | <command> | <planned> |

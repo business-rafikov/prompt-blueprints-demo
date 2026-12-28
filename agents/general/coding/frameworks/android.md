@@ -1,6 +1,6 @@
 # Android
 
-The rules in `coding/kotlin` apply too. **MUST:** follow the [architecture recommendations](https://developer.android.com/topic/architecture/recommendations), the [Compose guides](https://developer.android.com/develop/ui/compose/documentation), the [API guidelines for Compose](https://github.com/androidx/androidx/blob/androidx-main/compose/docs/compose-api-guidelines.md) for own components, and OWASP MASVS for security (`main/standards`). Mobile apps in general: `main/mobile`.
+The rules in `coding/kotlin` apply too. **MUST:** follow the [architecture recommendations](https://developer.android.com/topic/architecture/recommendations), the [Compose guides](https://developer.android.com/develop/ui/compose/documentation), the [API guidelines for Compose](https://github.com/androidx/androidx/blob/androidx-main/compose/docs/compose-api-guidelines.md) for own components, and OWASP MASVS for security (`qa/standards`). Mobile apps in general: `main/mobile`.
 
 ## Architecture and components
 

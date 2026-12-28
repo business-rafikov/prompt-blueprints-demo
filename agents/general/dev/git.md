@@ -73,7 +73,7 @@ The user controls the history. Who commits depends on the kind of session:
 
 1. **Start:** if another branch is checked out, `git switch <main branch>`. Then `git fetch origin <main branch>` and `git merge --ff-only origin/<main branch>`. If this fails, ask.
 2. **Commit** in separate commits, one per feature or topic: `git add <paths>` with explicit paths of the task's own changes (never `-A`, never local settings or files with secrets), then `git commit` with a message following *Commit messages*. New commits only: never amend, squash, tag or rewrite history.
-3. **Check before pushing:** the quick check (`main/qa`) passes, because nobody reviews the change before it reaches the main branch. If it fails or cannot run, do not push without asking.
+3. **Check before pushing:** the quick check (`qa/qa`) passes, because nobody reviews the change before it reaches the main branch. If it fails or cannot run, do not push without asking.
 4. **Push:** `git push origin <main branch>`. Never force-push. If the push is rejected because the main branch has new commits, run `git fetch origin <main branch>` and `git merge --no-edit origin/<main branch>`, repeat the check and push again. If the merge has conflicts, run `git merge --abort` and ask.
 5. **No branch and no pull request,** unless the user asks for one. If the environment or the hosting platform does not permit pushing to the main branch, tell the user and work as in *Cloud sessions in team mode*.
 

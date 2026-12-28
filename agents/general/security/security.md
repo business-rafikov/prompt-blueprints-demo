@@ -2,7 +2,7 @@
 
 Applies to every kind of project. The project file names what must be protected, from whom, and which measures exist. Keep "built" and "desired" clearly apart.
 
-**MUST:** fulfil all requirements that apply from the checklists in `main/standards`, *Security checklists*. The rules below are our decisions and the points most often forgotten; they do not replace the checklists.
+**MUST:** fulfil all requirements that apply from the checklists in `qa/standards`, *Security checklists*. The rules below are our decisions and the points most often forgotten; they do not replace the checklists.
 
 ## Threat model
 
@@ -58,7 +58,7 @@ Sources: NIST SP 800-63B-4, OWASP sheets on authentication and sessions.
 
 ## Web
 
-Follow MDN and OWASP (`main/standards`, *Web*). Send on every response:
+Follow MDN and OWASP (`qa/standards`, *Web*). Send on every response:
 
 | Header | Value |
 |---|---|

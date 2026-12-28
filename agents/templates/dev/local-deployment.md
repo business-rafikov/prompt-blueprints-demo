@@ -20,4 +20,4 @@
 | Stop | <command> |
 | Reset the data | <command> |
 
-Commands for tests: `main/qa`.
+Commands for tests: `qa/qa`.

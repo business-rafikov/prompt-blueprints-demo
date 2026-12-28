@@ -1,6 +1,6 @@
 # Auditing
 
-The only home of all rules for audits. An audit searches for problems in finished work, in addition to the tests and checks of `main/qa`.
+The only home of all rules for audits. An audit searches for problems in finished work, in addition to the tests and checks of `qa/qa`.
 
 | Kind | When | Scope |
 |---|---|---|
@@ -30,7 +30,7 @@ The only home of all rules for audits. An audit searches for problems in finishe
 | Area | What is examined |
 |---|---|
 | Quality | Every changed file is read again: errors, special cases, coding rules, duplicates of ready solutions, deprecated features, missing tests, cost and limits. All checks run |
-| Standards | Requirements of the checklists in `main/standards` that the step touches; official guides of the languages and frameworks used |
+| Standards | Requirements of the checklists in `qa/standards` that the step touches; official guides of the languages and frameworks used |
 | Security | `security/security`, `security/privacy`, `environment/containers`, `deployment/kubernetes`, `environment/operating-system`, `environment/infrastructure`, `main/ai`, `deployment/cloud` and `business/legal`, *Licenses*; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
 | Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
 
@@ -49,7 +49,7 @@ Each is carried out before the first release, then at least as often as the tabl
 
 | Audit | At least | Main questions |
 |---|---|---|
-| Security | Every year | *Security checklists* of `main/standards`; is the threat model still correct? Open services and rights in all environments, also testing |
+| Security | Every year | *Security checklists* of `qa/standards`; is the threat model still correct? Open services and rights in all environments, also testing |
 | **Legal** | Every year, and see *Legal audit* | Does the product meet its legal obligations, and is this proven? |
 | **Bill of materials** | Every quarter, and before every release | What does the product consist of and depend on, under which licences and at what cost? See *Bill of materials audit* |
 | Data | Every year | Lost, doubled or contradictory records; repairs by hand; where is delay allowed? |
@@ -76,7 +76,7 @@ First the user names countries, groups of users, business model and applicable l
 | Consent | Does anything unnecessary start before consent? Is refusing as easy as agreeing? Is consent recorded and can it be withdrawn? |
 | Legal texts | Are the privacy policy, terms of use, information about the provider and contact present, reachable, dated, and do they describe the real behaviour? In all languages offered? |
 | Sales to consumers | Are total price, subscription, extension, withdrawal and cancellation shown clearly? No misleading design (`main/ui`, *Transactions*) |
-| Accessibility | Which obligations apply, and what does the last check show (`main/standards`, *Web*)? |
+| Accessibility | Which obligations apply, and what does the last check show (`qa/standards`, *Web*)? |
 | AI in the product | Which duties of information, documentation or human supervision apply? Is AI recognizable to users (`main/ai`, *Security*)? |
 | Industry | Do special rules apply: payments, crypto-assets, health, children, employment, gambling, maps, bookkeeping, export of encryption? Are permits needed and valid in each country? Which rows of *Standard cases by region* and *Upcoming changes* in the topics of `features` are outdated or due? |
 | Names | Has the name been checked for trademarks? Are foreign names and logos used correctly (`business/legal`, *Licenses*)? |
@@ -278,7 +278,7 @@ For an app also MobSF.
 | Scanner | Finds | Effect | Licence and remarks |
 |---|---|---|---|
 | **Lighthouse** | Speed, basic accessibility, errors | Looks only | Apache-2.0. Median of several runs |
-| **axe** (browser extension or `axe-core`) | Violations of WCAG | Looks only | Library MPL-2.0. Finds only a part: keyboard and screen reader are tested by hand (`main/standards`, *Web*) |
+| **axe** (browser extension or `axe-core`) | Violations of WCAG | Looks only | Library MPL-2.0. Finds only a part: keyboard and screen reader are tested by hand (`qa/standards`, *Web*) |
 | WAVE | The same, shown in the page | Looks only | Free service; use the browser extension for internal pages |
 | W3C validators | Errors in HTML and CSS | Looks only | Upload no internal pages; the HTML checker also runs locally |
 | k6 | Behaviour under load | **Attacks**, because it creates real load | AGPL-3.0. Agree on the highest load and a stop condition first; costs in the cloud (`business/financing`) |

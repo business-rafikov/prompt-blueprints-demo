@@ -2,7 +2,7 @@
 
 How source code becomes a tested and deliverable artifact.
 
-- One documented command builds the project from a clean copy, and one runs all checks (`dev/local-deployment`, `main/qa`).
+- One documented command builds the project from a clean copy, and one runs all checks (`dev/local-deployment`, `qa/qa`).
 - **Reproducible:** exact versions, lock files committed, base images fixed to a version or digest. The same source gives the same result on every computer.
 - Which versions are allowed: *Versions* below. They are declared in one place. **NEVER** edit generated files or lock files by hand.
 - Shared build settings are written once and reused, not copied between modules.

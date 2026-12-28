@@ -9,7 +9,7 @@
 
 ## Before a release
 
-- The applicable checklists of `main/standards` are complete. Before the first release, all regular audits are done, and before every release the bill of materials audit (`dev/auditing`).
+- The applicable checklists of `qa/standards` are complete. Before the first release, all regular audits are done, and before every release the bill of materials audit (`dev/auditing`).
 - Before a release: all checks pass on exactly the released commit, dependencies and licences are scanned, and every finding is decided by the user.
 - Every release has a written and tried way back (`deployment/ci-cd`, *Delivery to production*).
 

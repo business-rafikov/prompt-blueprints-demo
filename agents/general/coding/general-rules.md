@@ -4,7 +4,7 @@ Apply to every language and framework. Before writing code, read `coding/generat
 
 ## Standards
 
-- **MUST:** every language and framework is used as its official standard, style guide and documentation for the installed version prescribe. The files in this area only add our decisions. General rules on standards: `main/standards`.
+- **MUST:** every language and framework is used as its official standard, style guide and documentation for the installed version prescribe. The files in this area only add our decisions. General rules on standards: `qa/standards`.
 - This also applies to a language, framework or library **without** a file here: find its official guide first, name it in a new project file of the same kind (*Where the rules are*), and follow it.
 - **MUST:** a formatter and a linter with the official or widely accepted rule set enforce the standard, in CI too (`dev/automatic-checks`). Deviations are written in the configuration with a reason.
 - Use the structure of folders, names and extension points that the framework intends. Do not work around it or rebuild parts of it.
@@ -19,7 +19,7 @@ Apply to every language and framework. Before writing code, read `coding/generat
 | SQL | Documentation of the exact database and version |
 | Swift | Swift API Design Guidelines, Human Interface Guidelines of Apple |
 | Java, Rust, C# | Java language and API documentation; Rust API Guidelines; .NET coding conventions of Microsoft |
-| HTML, CSS | WHATWG, W3C (`main/standards`, *Web*) |
+| HTML, CSS | WHATWG, W3C (`qa/standards`, *Web*) |
 
 ## Where the rules are
 

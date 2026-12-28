@@ -8,7 +8,7 @@ Text can only ask an agent or a person to follow a rule. A program can enforce i
 |---|---|---|---|
 | Hook of the agent's tool | Before or after an action of the agent | Forbidden commands, protected files | Works only in that tool; its setup differs between tools |
 | Pre-commit hook | Before every commit | Secrets, format, forbidden files and texts; under about 30 seconds | Must be enabled in every copy of the repository and can be bypassed |
-| Quick check (`main/qa`) | After every change | Static analysis, unit tests, project rules | Depends on somebody running it |
+| Quick check (`qa/qa`) | After every change | Static analysis, unit tests, project rules | Depends on somebody running it |
 | CI (`deployment/ci-cd`) | On every pull request | Everything above again, plus slow checks | Finds problems late |
 | Protected branch on the hosting platform | On push and merge | No force-push and no deletion; in team mode also no direct push, required review and passed CI | Set by the user |
 

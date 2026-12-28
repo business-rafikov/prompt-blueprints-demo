@@ -1,6 +1,6 @@
 # JavaScript
 
-**MUST:** follow ECMAScript and MDN, and for a framework or Node.js the official documentation. Feature choice: `main/standards`, *Web*.
+**MUST:** follow ECMAScript and MDN, and for a framework or Node.js the official documentation. Feature choice: `qa/standards`, *Web*.
 
 ## Basics
 

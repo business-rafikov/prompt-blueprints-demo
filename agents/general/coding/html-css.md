@@ -1,6 +1,6 @@
 # HTML/CSS
 
-**MUST:** follow the HTML standard of WHATWG, the CSS Recommendations of the W3C and WCAG 2.2 (`main/standards`, *Web*). Interface: `main/ui`.
+**MUST:** follow the HTML standard of WHATWG, the CSS Recommendations of the W3C and WCAG 2.2 (`qa/standards`, *Web*). Interface: `main/ui`.
 
 ## HTML
 

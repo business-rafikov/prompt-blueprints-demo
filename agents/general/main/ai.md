@@ -2,7 +2,7 @@
 
 All rules for AI models used **by the product**, for example chat, search by meaning, extraction or agents. They do not concern the AI agents that develop the product.
 
-**MUST:** follow the OWASP Top 10 for LLM applications (`main/standards`, *Security checklists*), the OWASP cheat sheets on [prompt injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) and, if used, on [MCP](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), and the documentation of the provider for the exact model.
+**MUST:** follow the OWASP Top 10 for LLM applications (`qa/standards`, *Security checklists*), the OWASP cheat sheets on [prompt injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) and, if used, on [MCP](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), and the documentation of the provider for the exact model.
 
 | Section | Content |
 |---|---|

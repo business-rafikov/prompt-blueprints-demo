@@ -5,7 +5,7 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 | Subject | Topic |
 |---|---|
 | Environments, identifiers, values and keys in the app | `environment/environment`, *Mobile apps* |
-| Security (OWASP MASVS) | `main/standards`, *Security checklists*; `security/security` |
+| Security (OWASP MASVS) | `qa/standards`, *Security checklists*; `security/security` |
 | Code | `coding/frameworks/android`, `coding/frameworks/react-native`, for other languages `coding/general-rules` |
 | Interface, accessibility | `main/ui` |
 | Audio, video, pictures | `business/legal`, *Media formats* |
@@ -122,6 +122,6 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 - "Reset demo data" and removing the demo profile leave the normal profile byte for byte unchanged.
 - An update of the app migrates both databases, also the one that is not active.
 - In the demo profile, the test records all connections: none goes to production.
-- Automatic tests of the interface run through every function in the demo profile (`main/qa`).
+- Automatic tests of the interface run through every function in the demo profile (`qa/qa`).
 - Choosing the language: import of each one, cancelling, interruption, no network, change with own records, restart. The normal profile remains unchanged each time.
 - **In every language of the demo content:** pictures of the most important screens, searched for cut-off text, empty squares instead of characters, wrong direction and wrong line breaks. At least Arabic, Urdu, Thai, Tamil, Amharic and Japanese are also looked at by a person.

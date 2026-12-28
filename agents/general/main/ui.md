@@ -21,7 +21,7 @@ Applies to web, mobile and desktop interfaces, and as far as it makes sense to c
 
 ## Accessibility
 
-- **MUST:** WCAG 2.2 level AA for the web (`main/standards`, *Web*) and the equivalent platform guidelines elsewhere: keyboard and screen reader, visible focus, contrast, text enlargement, no information by colour alone.
+- **MUST:** WCAG 2.2 level AA for the web (`qa/standards`, *Web*) and the equivalent platform guidelines elsewhere: keyboard and screen reader, visible focus, contrast, text enlargement, no information by colour alone.
 - Use the native element (`button`, `a`, `label`, `dialog`) before building one with ARIA. Targets are at least 24 × 24 CSS pixels, dragging has an alternative, and login works without memory tests.
 - Automatic checks find only a part of the problems: also test by keyboard and with a screen reader.
 
