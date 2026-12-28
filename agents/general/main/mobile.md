@@ -8,7 +8,7 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 | Security (OWASP MASVS) | `main/standards`, *Security checklists*; `main/security` |
 | Code | `coding/kotlin`, `coding/react`, for other languages `coding/general-rules` |
 | Interface, accessibility | `main/ui` |
-| Texts in many languages | `i18n-l10n`, `main/nlp` |
+| Texts in many languages | `main/i18n-l10n`, `features/nlp` |
 
 ## Demo profile
 

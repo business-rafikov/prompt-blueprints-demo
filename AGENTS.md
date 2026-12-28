@@ -32,12 +32,12 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 
 | Way | Used for | General part of a topic | Example |
 |---|---|---|---|
-| **Folder**, one file per topic | Large areas, and areas that grow by separate topics: `main`, `dev`, `coding`, `data`, `deployment` | The file with the same name | `main/security` → `agents/general/main/security.md` |
+| **Folder**, one file per topic | Large areas, and areas that grow by separate topics: `main`, `dev`, `coding`, `data`, `deployment`, `features` | The file with the same name | `main/security` → `agents/general/main/security.md` |
 | **Single file**, one first-level heading per topic | All other areas | The section whose heading matches: lowercase, words joined by hyphens | `legal/licenses` → *Licenses* in `agents/general/legal.md` |
 
 - **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
 - **When to split:** when a single file grows beyond about 120 lines and its topics are usually needed separately. Move the whole area into a folder, one file per first-level heading, and update the table above. References stay valid because they name topics, not files. An area never exists in both ways at once.
-- `features`, `decisions`, `overrides` and `data/synthetic-datasets` are collections: the whole general file applies to every file in the project folder of the same name, for example `agents/current/data/synthetic-datasets/`.
+- `decisions`, `overrides` and `data/synthetic-datasets` are collections: the whole general file applies to every file in the project folder of the same name, for example `agents/current/data/synthetic-datasets/`. In the same way, `features/general-rules` applies to every description of a feature in `agents/current/features/`.
 - Either part may be absent. A missing general part means that only the project's rules exist; a missing project part means that only the general rules apply.
 - A project file is created when there is something to write in it, never in advance.
 - `agents/current/README.md` is not a topic but the overview with links to the latest audits and reports (`dev/auditing`, *Overview*).
@@ -64,23 +64,25 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/build-logic` | Build, dependencies and versions, configuration, CI |
 | `main/environment` | `.env` and properties files, environment variables, build variants, differences between development, testing and production |
 | `main/containers` | Images, containers, Compose files; before any `podman` or `docker` command that changes something |
-| `main/kubernetes` | Clusters, manifests, Helm charts |
 | `main/operating-system` | Servers, Ubuntu packages and repositories, exposed services, Ubuntu Pro, paid support |
 | `main/infrastructure` | Network zones, accounts and rights of people and programs, supply chain, backups, emergencies |
-| `main/monitoring` | Metrics, traces, logs, alarms, goals for availability and speed |
 | `main/maintenance` | Taking over an existing system, migrations, emergencies, lost or doubled data, refactoring |
 | `main/security` | Login, rights, secrets, untrusted input, network, files, encryption |
 | `main/privacy` | Personal data, logs, retention, deletion, sending data to third parties |
 | `main/ui` | Anything the user sees or operates |
+| `main/i18n-l10n` | Texts, languages, formats of numbers and dates |
 | `main/mobile` | Mobile apps: demo profile with separate storage (`_demo`), switching, where other rules for apps are |
-| `main/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
-| `main/blockchain` | Blockchain, tokens, smart contracts |
 | `main/ai` | AI models used **by the product**: providers, formats (JSON, Markdown, text and others), prompts, agents and tools, retrieval, security, costs, evaluation |
-| `main/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
 | `main/qa` | Writing or running tests, checks before the end of a task |
 | `main/financing` | Before any test with a paid AI system and any paid use of CI during development: limits that are never exceeded |
 | `main/release` | Versions, changelog, deployment, rollback |
 | `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; creating or deleting cloud resources |
+| `deployment/kubernetes` | Clusters, manifests, Helm charts |
+| `deployment/monitoring` | Metrics, traces, logs, alarms, goals for availability and speed |
+| `features/general-rules` | The behaviour of one feature; describing a new or changed feature |
+| `features/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
+| `features/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
+| `features/blockchain` | Blockchain, tokens, smart contracts |
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |
@@ -97,10 +99,8 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `dev/automatic-checks` | Hooks, CI and other programs that enforce rules; start of a session that changes files |
 | `dev/auditing` | After every major step; regular audits of security, law, components with licences and costs, data, stability, legacy and documentation; before the first release; writing any report on audits or progress |
 | `dev/skills` | Before proposing or creating a skill (not used at present) |
-| `i18n-l10n/<section>` | Texts, languages, formats of numbers and dates |
 | `legal/licenses` | Adding a library, tool, model, font, image or foreign code |
 | `overrides` | Any topic of an area that has a file there; before replacing a general rule |
-| `features` | The behaviour of one feature |
 | `decisions` | Changing a decided approach, making a significant decision |
 | `progress/status`, `agents/current/README.md` | Start and end of a multi-step task |
 

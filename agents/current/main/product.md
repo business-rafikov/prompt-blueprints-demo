@@ -9,7 +9,7 @@
 
 ## Main capabilities
 
-1. <capability, with a link to its file in `features`>
+1. <capability, with a link to its file in `agents/current/features/`>
 
 ## Out of scope
 
@@ -25,14 +25,14 @@
 | Personal data (`main/privacy`) | <yes/no> | |
 | Database or other storage (`data`) | <yes/no> | |
 | Containers (`main/containers`) | <yes/no> | |
-| Kubernetes (`main/kubernetes`) | <yes/no> | |
+| Kubernetes (`deployment/kubernetes`) | <yes/no> | |
 | Own servers (`main/operating-system`, `main/infrastructure`) | <yes/no> | |
 | Cloud (`deployment/cloud`) | <yes/no> | |
 | Money, bookings or stock (`data/transactions`) | <yes/no> | |
-| Charts and maps (`main/data-visualization`) | <yes/no> | |
-| Blockchain (`main/blockchain`) | <yes/no> | |
+| Charts and maps (`features/data-visualization`) | <yes/no> | |
+| Blockchain (`features/blockchain`) | <yes/no> | |
 | AI models in the product (`main/ai`) | <yes/no> | |
-| Several languages (`i18n-l10n`) | <yes/no> | |
+| Several languages (`main/i18n-l10n`) | <yes/no> | |
 | Synthetic datasets (`data/synthetic-datasets`) | <yes/no> | |
 
 ## Terms

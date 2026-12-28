@@ -1,6 +1,6 @@
 # AI
 
-- **Term for AI in the whole product:** <"agent" or "assistant">; translations: `i18n-l10n/localization`
+- **Term for AI in the whole product:** <"agent" or "assistant">; translations: `main/i18n-l10n`, *Localization*
 
 ## Models
 

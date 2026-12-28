@@ -17,7 +17,7 @@
 
 ## Delivery
 
-- **In small steps:** a new version goes first to a small group (region, customer group, percentage), is compared with goals (`main/monitoring`), and is then extended or taken back. For small systems, switching between two installations is sufficient.
+- **In small steps:** a new version goes first to a small group (region, customer group, percentage), is compared with goals (`deployment/monitoring`), and is then extended or taken back. For small systems, switching between two installations is sufficient.
 - **Feature switches** separate delivery from activation. Each has an owner, an end date and a safe value if the service fails. They are decided on the server.
 - After a deployment, check that the system works and report the result.
 

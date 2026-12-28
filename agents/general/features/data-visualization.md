@@ -22,7 +22,7 @@ Use the simplest technology that shows the real amount of data smoothly on the w
 
 - The form fits the question. Bars start at zero. Axes, units, period, source and missing values are shown. No 3D effect without a third dimension of the data.
 - If data is reduced or grouped for display, say so. Extreme values do not disappear.
-- Numbers and dates follow `i18n-l10n`.
+- Numbers and dates follow `main/i18n-l10n`.
 
 ## Accessible
 

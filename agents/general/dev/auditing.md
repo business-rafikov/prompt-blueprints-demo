@@ -30,7 +30,7 @@ The only home of all rules for audits. An audit searches for problems in finishe
 |---|---|
 | Quality | Every changed file is read again: errors, special cases, coding rules, duplicates of ready solutions, deprecated features, missing tests, cost and limits. All checks run |
 | Standards | Requirements of the checklists in `main/standards` that the step touches; official guides of the languages and frameworks used |
-| Security | `main/security`, `main/privacy`, `main/containers`, `main/kubernetes`, `main/operating-system`, `main/infrastructure`, `main/ai`, `deployment/cloud` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
+| Security | `main/security`, `main/privacy`, `main/containers`, `deployment/kubernetes`, `main/operating-system`, `main/infrastructure`, `main/ai`, `deployment/cloud` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
 | Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
 
 **The loop**
@@ -153,5 +153,5 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 ## External audit
 
 - Recommended to the user before the first processing of real money, health data or large amounts of personal data, when a customer or law demands it, and for doubtful legal questions.
-- **MUST** for smart contracts before real money, and again after changes (`main/blockchain`).
+- **MUST** for smart contracts before real money, and again after changes (`features/blockchain`).
 - The agent prepares it: scope, access to a test system, documents, known weaknesses. Attack tests need written permission of the owner and follow the rules of the providers.

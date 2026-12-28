@@ -15,7 +15,7 @@ Applies to web, mobile and desktop interfaces, and as far as it makes sense to c
 
 - Colours, spacing, fonts and components come from one shared definition. Use an existing component before creating a new one.
 - Layouts work from the smallest supported screen up, with long translations and, if the project needs it, from right to left.
-- All texts follow `i18n-l10n`.
+- All texts follow `main/i18n-l10n`.
 - Third-party names appear only as plain text and never suggest a partnership. Logos need approval.
 - A visible change is checked by looking at the result, not only by tests.
 

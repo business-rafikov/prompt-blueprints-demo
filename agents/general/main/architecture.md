@@ -51,7 +51,7 @@ Describes the components, what each is responsible for, how they depend on each 
 
 ## Observability
 
-- Every component delivers structured logs, metrics and traces, and has a health check. Details: `main/monitoring`.
+- Every component delivers structured logs, metrics and traces, and has a health check. Details: `deployment/monitoring`.
 
 ## Diagrams
 

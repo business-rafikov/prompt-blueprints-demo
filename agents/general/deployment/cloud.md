@@ -10,9 +10,9 @@ This topic contains only what is special in a cloud. Always read with it:
 |---|---|
 | Networks, certificates, accounts of people, backups | `main/infrastructure` |
 | Versions, way back, delivery in small steps | `main/release` |
-| Images and containers | `main/containers`, `main/kubernetes` |
+| Images and containers | `main/containers`, `deployment/kubernetes` |
 | Secrets, web, APIs | `main/security` |
-| Alarms and goals | `main/monitoring` |
+| Alarms and goals | `deployment/monitoring` |
 
 ## The three environments
 

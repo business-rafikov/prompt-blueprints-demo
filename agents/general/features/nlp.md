@@ -1,6 +1,6 @@
 # NLP
 
-Natural language processing: how human language is handled **by the product**: separating words, search, word forms, sorting, recognizing languages, spelling. Texts and formats of the interface: `i18n-l10n`. AI models: `main/ai`.
+Natural language processing: how human language is handled **by the product**: separating words, search, word forms, sorting, recognizing languages, spelling. Texts and formats of the interface: `main/i18n-l10n`. AI models: `main/ai`.
 
 | Section | Content |
 |---|---|
@@ -11,7 +11,7 @@ Natural language processing: how human language is handled **by the product**: s
 | *Languages* | 116 languages with tools and special features |
 | *Tests* | What must be proven for each language |
 
-Read only the parts for the languages of the project (`i18n-l10n/languages`). State of the libraries: December 2026. Check version, maintenance and licence before use (`main/build-logic`, *Versions*; `legal/licenses`).
+Read only the parts for the languages of the project (`main/i18n-l10n`, *Languages*). State of the libraries: December 2026. Check version, maintenance and licence before use (`main/build-logic`, *Versions*; `legal/licenses`).
 
 ## Principles
 
@@ -20,7 +20,7 @@ Read only the parts for the languages of the project (`i18n-l10n/languages`). St
 - **Index and query use exactly the same steps** in the same version. After a change of library, dictionary or rules, the index is built again.
 - The language is a property of each text, not of the application. Take it from the user or the data first; recognition is only a guess, unreliable below about 20 characters and for related languages. Mixed texts are normal.
 - Ready solution first (`coding/generated-code`): platform (ICU), then established library, then own rules.
-- **Own rules for a language are in its own file** (`i18n-l10n/languages`, *Adding a language*).
+- **Own rules for a language are in its own file** (`main/i18n-l10n`, *Adding a language*).
 - Choose the simplest sufficient way: normalizing and separating are often enough for search. Lemmas, models and vectors only if a measurement shows a benefit.
 
 ## Standards

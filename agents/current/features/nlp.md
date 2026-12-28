@@ -1,6 +1,6 @@
 # NLP
 
-Languages of the project: `i18n-l10n/languages`.
+Languages of the project: `main/i18n-l10n`, *Languages*.
 
 | Language | Task (search, recognition, sorting, other) | Library and version, licence | Own rules (file) | Checked by a native speaker on | Measured quality |
 |---|---|---|---|---|---|

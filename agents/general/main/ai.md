@@ -27,7 +27,7 @@ All rules for AI models used **by the product**, for example chat, search by mea
 **MUST:** the whole product uses **one** term for the AI that speaks or acts for the user: **"agent"** (preferred) or "assistant". The choice is in the project file.
 
 - It applies everywhere: interface, help, messages, API, names in code and database, logs, prompts and documents. No mixture with "bot", "copilot", "AI helper" or the name of a model.
-- Each language of the interface has one fixed translation in the glossary (`i18n-l10n/localization`).
+- Each language of the interface has one fixed translation in the glossary (`main/i18n-l10n`, *Localization*).
 - **Foreign terms stay at the border.** Many providers and libraries call the role of the answers `assistant`. Only the connector (*Providers and models*) knows this word: it translates `agent` ↔ `assistant` in both directions. Types, functions and events of a library are wrapped in own ones with our term. Values that the foreign interface requires are not changed on the way out.
 - Data is stored with our term, so that a change of provider changes nothing.
 - Different things keep different names: the *model* is the technical part that creates the text. A person in customer service is not called "agent" in a product with AI, but for example "support employee".
@@ -95,7 +95,7 @@ One place in the product uses one format. The choice is written in the project f
 ### Rules for simple text
 
 - List what is forbidden: no headings, no asterisks, no code fences, no tables, no emojis, no introduction such as "Here is the answer".
-- State length, language, form of address and the format of numbers and dates (`i18n-l10n/internationalization`). Code checks what can be checked.
+- State length, language, form of address and the format of numbers and dates (`main/i18n-l10n`, *Internationalization*). Code checks what can be checked.
 
 ### Checking every answer
 
