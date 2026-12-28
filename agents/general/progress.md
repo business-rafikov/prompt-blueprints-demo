@@ -1,4 +1,4 @@
-Rules for `agents/current-project/progress/`. It lets a new session continue the work without the memory of the previous one. Small independent tasks do not need it. A team that uses an issue tracker names it in the project file and does not keep a second list here.
+Rules for `agents/current/progress/`. It lets a new session continue the work without the memory of the previous one. Small independent tasks do not need it. A team that uses an issue tracker names it in the project file and does not keep a second list here.
 
 # Status
 

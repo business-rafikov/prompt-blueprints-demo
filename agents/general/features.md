@@ -1,6 +1,6 @@
 # Features
 
-Rules for the descriptions of features in `agents/current-project/features/`. They describe **what** the product does; how it is built belongs to `main/architecture`.
+Rules for the descriptions of features in `agents/current/features/`. They describe **what** the product does; how it is built belongs to `main/architecture`.
 
 - One file per feature, named after it: `features/export.md`. No numbers in the name.
 - Write or change the description **before** the code, and agree on it with the user when the behaviour is new. After the task it describes the real behaviour.

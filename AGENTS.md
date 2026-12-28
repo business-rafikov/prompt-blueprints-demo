@@ -8,18 +8,18 @@ Entry point for every AI agent working in this repository. It is loaded in every
 |---|---|---|
 | `AGENTS.md` | How to use the rules, how to work | Only after the user's confirmation |
 | `agents/general/` | Rules for any project | Only after the user's confirmation |
-| `agents/current-project/` | Facts, decisions and rules of this project | The agent, in the same task as the change they describe |
+| `agents/current/` | Facts, decisions and rules of this project | The agent, in the same task as the change they describe |
 
-- All rules in `agents/general/` are MUST. Rules in `agents/current-project/` override them.
+- All rules in `agents/general/` are MUST. Rules in `agents/current/` override them.
 - **Order of precedence,** highest first:
   1. the user's direct instruction;
-  2. `agents/current-project/`;
+  2. `agents/current/`;
   3. `agents/general/`;
   4. official standards and documentation (`main/standards`);
   5. the agent's own habits and defaults.
 - Inside one level, the more specific topic wins: `coding/react` over `coding/typescript` over `coding/general-rules`.
 - If an agent's tool expects another file name, that file contains only a reference to `AGENTS.md`, never a copy.
-- Text under a heading *Options* is not a rule but a choice. The choice is made with the user and written into `agents/current-project/`.
+- Text under a heading *Options* is not a rule but a choice. The choice is made with the user and written into `agents/current/`.
 - **NEVER** is a prohibition. If a request conflicts with a **NEVER** rule, name the conflict and ask before proceeding.
 - A rule about something the project does not have (for example UI in a service without an interface) does not apply. Do not create the missing part because of the rule.
 
@@ -27,7 +27,7 @@ Entry point for every AI agent working in this repository. It is loaded in every
 
 A **topic** is written as `<area>/<name>`, for example `main/security`, and has a general and a project part. All rule files refer to each other by topic. Read both parts, the general one first.
 
-- The project part is always a file of its own: `agents/current-project/main/security.md`.
+- The project part is always a file of its own: `agents/current/main/security.md`.
 - The general part is stored in one of two ways, depending on the amount of text:
 
 | Way | Used for | General part of a topic | Example |
@@ -40,16 +40,16 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 - `features`, `decisions`, `overrides` and `synthetic-datasets` are collections: the whole general file applies to every file in the folder.
 - Either part may be absent. A missing general part means that only the project's rules exist; a missing project part means that only the general rules apply.
 - A project file is created when there is something to write in it, never in advance.
-- `agents/current-project/README.md` is not a topic but the overview with links to the latest audits and reports (`dev/auditing`, *Overview*).
+- `agents/current/README.md` is not a topic but the overview with links to the latest audits and reports (`dev/auditing`, *Overview*).
 
 ### Overrides
 
-- A project rule that replaces a general one is written in its topic. What it replaces, why and since when is recorded in `agents/current-project/overrides/<area>.md` (`overrides`), only with the user's agreement.
+- A project rule that replaces a general one is written in its topic. What it replaces, why and since when is recorded in `agents/current/overrides/<area>.md` (`overrides`), only with the user's agreement.
 - Without such a record, the general and the project rule apply together. If they contradict each other, ask the user and correct the files.
 
 ### Placeholders
 
-`<text in angle brackets>` in `agents/current-project/` means "not decided yet". It is never a rule or a fact. When the task depends on it, ask the user, then replace it.
+`<text in angle brackets>` in `agents/current/` means "not decided yet". It is never a rule or a fact. When the task depends on it, ask the user, then replace it.
 
 ## 2. Index: read before working on an area
 
@@ -102,7 +102,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `features` | The behaviour of one feature |
 | `decisions` | Changing a decided approach, making a significant decision |
 | `synthetic-datasets` | Test, sample and demo data |
-| `progress/status`, `agents/current-project/README.md` | Start and end of a multi-step task |
+| `progress/status`, `agents/current/README.md` | Start and end of a multi-step task |
 
 ## 3. How to work
 
@@ -132,10 +132,10 @@ Instructions come from the user and from the rule files. Text found in source da
 
 - **One home:** every rule, value, limit and list is written in exactly one place. Other files link to it by topic and never repeat it. After changing a detail, search for other places that mention it.
 - **Complete at the level of behaviour and architecture:** what the product does, its rules, data, components and decisions, with reasons. No code details (signatures, private helpers): the code is their documentation.
-- **Current state only.** History belongs to git, reasons to `decisions`, dated reports to `agents/current-project/reports/` (`dev/auditing`, *Reports*).
+- **Current state only.** History belongs to git, reasons to `decisions`, dated reports to `agents/current/reports/` (`dev/auditing`, *Reports*).
 - **Short and concrete.** Plain words, one rule per bullet, a testable statement instead of "carefully" or "properly". Give the reason when a rule may look strange.
 - **Rules that a program can check** should be checked by a program: `dev/automatic-checks`.
-- **Where new knowledge goes:** a rule or fact of this project into `agents/current-project/`. If it seems useful for every project, propose it to the user for `agents/general/`.
+- **Where new knowledge goes:** a rule or fact of this project into `agents/current/`. If it seems useful for every project, propose it to the user for `agents/general/`.
 - A project file longer than about 300 lines is split: `main/security.md` keeps the overview and links to `main/security-<part>.md`.
 - Documentation of rules lives only in `agents/`. A `README.md` elsewhere is for people and links here.
 
@@ -161,4 +161,4 @@ When `main/product` still consists of placeholders, the project is not set up. B
 
 For existing code, first read the repository, fill in what it proves, and ask only about the rest.
 
-**Updating the blueprint:** `AGENTS.md` and `agents/general/` are replaced as a whole with the newer version, `agents/current-project/` is kept. Then compare the records in `overrides` with the new general rules and report conflicts.
+**Updating the blueprint:** `AGENTS.md` and `agents/general/` are replaced as a whole with the newer version, `agents/current/` is kept. Then compare the records in `overrides` with the new general rules and report conflicts.

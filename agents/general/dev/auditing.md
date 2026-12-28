@@ -124,7 +124,7 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 
 ## Reports
 
-**MUST:** all regular reports, from audits and about progress, are files in subfolders of `agents/current-project/reports/`. They are not only shown in the conversation, where they would be lost.
+**MUST:** all regular reports, from audits and about progress, are files in subfolders of `agents/current/reports/`. They are not only shown in the conversation, where they would be lost.
 
 | Subfolder | Content | File name |
 |---|---|---|
@@ -141,7 +141,7 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 
 ## Overview
 
-`agents/current-project/README.md` is the permanent entry point: its place and name never change, so that people and other documents can link to it.
+`agents/current/README.md` is the permanent entry point: its place and name never change, so that people and other documents can link to it.
 
 - It has one row for each kind of audit, with a link to the **latest** report, date, result, number of open critical and high findings, and the next date. It also links to the latest progress report and to `progress/status`.
 - **Update it** in the same task as every report: replace the link, never add a second row for the same kind. Earlier reports stay in their folders.

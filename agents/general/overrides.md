@@ -1,6 +1,6 @@
 # Overrides
 
-Rules for `agents/current-project/overrides/`: the record of every general rule that this project replaces, with the reason. It answers "why is it different here?" in one place, and shows after an update of the general rules what must be compared.
+Rules for `agents/current/overrides/`: the record of every general rule that this project replaces, with the reason. It answers "why is it different here?" in one place, and shows after an update of the general rules what must be compared.
 
 - One file per area, named after it: `overrides/dev.md` for all overrides of `agents/general/dev/`, `overrides/legal.md` for `agents/general/legal.md`. A file is created with the first override of the area.
 - **The rule that applies** is in its normal topic, for example `dev/git`. The record contains only what is replaced, where the new rule is, why, and when. Neither repeats the other.
@@ -26,8 +26,8 @@ Rules for `agents/current-project/overrides/`: the record of every general rule 
 The general rule in `coding/general-rules`, *Size*, proposes 500 lines per file. This project permits 1000 for its older part.
 
 1. The user agrees.
-2. The new rule is written in `agents/current-project/coding/general-rules.md`: "Files in `legacy/` may have up to 1000 lines."
-3. The record in `agents/current-project/overrides/coding.md`:
+2. The new rule is written in `agents/current/coding/general-rules.md`: "Files in `legacy/` may have up to 1000 lines."
+3. The record in `agents/current/overrides/coding.md`:
 
 ```markdown
 | 2026-03-02 | `coding/general-rules`, *Size*: 500 lines per file | `coding/general-rules` | The older part is divided step by step | |

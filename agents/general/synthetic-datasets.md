@@ -1,6 +1,6 @@
 # Synthetic datasets
 
-Rules for invented data for tests, demos, screenshots and evaluation. Each dataset is described by one file in `agents/current-project/synthetic-datasets/`; the data itself is stored elsewhere in the repository or generated.
+Rules for invented data for tests, demos, screenshots and evaluation. Each dataset is described by one file in `agents/current/synthetic-datasets/`; the data itself is stored elsewhere in the repository or generated.
 
 ## Content
 

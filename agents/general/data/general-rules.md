@@ -1,6 +1,6 @@
 # General rules
 
-Apply to every kind of storage. A project with several databases uses one project file per database, for example `sql-billing.md` in `agents/current-project/data/`, which belongs to `data/sql`.
+Apply to every kind of storage. A project with several databases uses one project file per database, for example `sql-billing.md` in `agents/current/data/`, which belongs to `data/sql`.
 
 ## Structure
 

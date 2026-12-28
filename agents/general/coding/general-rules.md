@@ -5,7 +5,7 @@ Apply to every language and framework. Before writing code, read `coding/generat
 ## Standards
 
 - **MUST:** every language and framework is used as its official standard, style guide and documentation for the installed version prescribe. The files in this area only add our decisions. General rules on standards: `main/standards`.
-- This also applies to a language or framework **without** a file here: find its official guide first, name it in a new file in `agents/current-project/coding/`, and follow it.
+- This also applies to a language or framework **without** a file here: find its official guide first, name it in a new file in `agents/current/coding/`, and follow it.
 - **MUST:** a formatter and a linter with the official or widely accepted rule set enforce the standard, in CI too (`dev/automatic-checks`). Deviations are written in the configuration with a reason.
 - Use the structure of folders, names and extension points that the framework intends. Do not work around it or rebuild parts of it.
 - The official security and production checklist of the framework is worked through before the first release.
