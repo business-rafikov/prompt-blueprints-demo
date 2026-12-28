@@ -8,7 +8,7 @@ Rules for `agents/current/workflow/overrides/`: the record of every general rule
 - **Add** a row in the same task as the new rule, and only with the user's agreement.
 - **Change or end** an override: do not delete the row, but fill in the column *Ended* with the date and the reason, and correct the topic.
 - Choosing one of the *Options*, filling in a template or adding a rule on a subject without a general rule is not an override.
-- Overrides that weaken `security/security`, `security/privacy`, `business/legal`, *Licenses* or `dev/git` are also recorded in `main/approvals`.
+- Overrides that weaken `security/security`, `security/privacy`, `business/legal`, *Licenses* or `dev/git` are also recorded in `workflow/approvals`.
 - Read the file of an area together with its topics. If a project rule contradicts a general one and there is no row for it, ask the user.
 
 ## Example

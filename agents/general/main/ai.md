@@ -223,7 +223,7 @@ With the real account, without the model: read a table directly, write, two stat
 
 ### Tools from others (for example MCP)
 
-- Only from known suppliers, with a fixed version, after approval (`main/approvals`). Their descriptions are instructions to the model: read them, and check again after every change.
+- Only from known suppliers, with a fixed version, after approval (`workflow/approvals`). Their descriptions are instructions to the model: read them, and check again after every change.
 - Smallest rights, separate keys, isolated from each other and from the files of the computer. Our login tokens are never passed on.
 - Record which tool was called with which arguments, without secrets.
 

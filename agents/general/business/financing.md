@@ -71,4 +71,4 @@ Not included are the product in operation (`main/ai`, *Costs and limits*) and th
 
 **Changing the budget**
 
-- Only the user changes to another budget, with a row in `main/approvals`. An agent may propose it with reasons and an estimate, but never assumes it.
+- Only the user changes to another budget, with a row in `workflow/approvals`. An agent may propose it with reasons and an estimate, but never assumes it.

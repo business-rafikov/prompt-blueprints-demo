@@ -61,7 +61,7 @@ The project has not been set up. The first file to create is `business/product.m
 | What do I do in an emergency? | `main/maintenance`: not created yet |
 | How are data structured and protected? | `data/`, `security/security`, `security/privacy`: not created yet |
 | What does it cost, and which limits apply? | `business/financing`: not created yet |
-| What was decided, approved, rejected? | `workflow/decisions`, `main/approvals`, `main/rejections`: not created yet |
+| What was decided, approved, rejected? | `workflow/decisions`, `workflow/approvals`, `workflow/rejections`: not created yet |
 | What is being worked on? | `workflow/progress`: not created yet |
 | Latest progress report | None yet |
 

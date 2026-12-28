@@ -5,7 +5,7 @@ Which external standards and official guides apply, and how they are followed. T
 ## Rules
 
 - **MUST:** follow the official standard, style guide and documentation of every language, framework, platform, protocol and tool used. Habit, blog articles and the memory of an agent do not replace them.
-- **MUST:** fulfil **every requirement that applies** in the checklists of the table *Security checklists*. A requirement may be left out only if it concerns something the product does not have, or with the user's approval (`main/approvals`). Both are recorded with the reason.
+- **MUST:** fulfil **every requirement that applies** in the checklists of the table *Security checklists*. A requirement may be left out only if it concerns something the product does not have, or with the user's approval (`workflow/approvals`). Both are recorded with the reason.
 - Use the current stable edition. The editions named here were checked in December 2026; look for a newer one when a major step begins. Drafts and working versions are not binding.
 - Before writing code in an area, open the standard or official guide for it. If it cannot be reached, say so and do not claim conformity.
 - **Order of sources:** the normative standard (W3C, WHATWG, IETF, ISO), then the official documentation of the maker, then MDN and OWASP, then established books and guides. Articles and answers in forums are only hints.

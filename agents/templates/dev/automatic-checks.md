@@ -26,5 +26,5 @@
 
 ## Approved exceptions
 
-| Check | Exception | Row in `main/approvals` |
+| Check | Exception | Row in `workflow/approvals` |
 |---|---|---|

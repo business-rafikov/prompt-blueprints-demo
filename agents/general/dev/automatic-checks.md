@@ -33,7 +33,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 - Checks for deprecated and abandoned dependencies run regularly, not only after changes, because a package can become outdated without a change of ours.
 - The same command runs on every level. A check is not written twice.
 - Messages say what is wrong, where, and which topic holds the rule. They **NEVER** show the value of a secret.
-- **NEVER** bypass, disable or weaken a check, or add to its exceptions, without the user's approval (`main/approvals`). An exception is as narrow as possible and has a reason.
+- **NEVER** bypass, disable or weaken a check, or add to its exceptions, without the user's approval (`workflow/approvals`). An exception is as narrow as possible and has a reason.
 - A new check is tried once with a deliberate violation, so that it is known to work.
 - A check that often reports false problems is corrected or removed with the user's agreement, because people learn to ignore it.
 

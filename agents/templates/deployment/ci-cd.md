@@ -3,7 +3,7 @@
 - **Platform, runners:** <service; runners of the provider or own ones, reason>
 - **Definition:** <files>
 - **Settings outside of files:** <protected branches, environments, approvals; set by the user on date>
-- **Automatic delivery permitted for:** <none | development, testing; row in `main/approvals`>
+- **Automatic delivery permitted for:** <none | development, testing; row in `workflow/approvals`>
 - **Who approves production:** <role>
 
 ## Runs

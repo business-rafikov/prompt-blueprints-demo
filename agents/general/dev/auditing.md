@@ -119,7 +119,7 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 
 1. Programs create the lists for libraries and images from the lock files and the finished images, in the format CycloneDX or SPDX. **NEVER** write them from memory.
 2. External systems, media and costs are collected from code, configuration, network connections and bills. Prices are looked up at the supplier; unknown ones are marked "unknown", never guessed.
-3. Compare with the previous report, with the list in `business/legal`, *Licenses*, with `security/privacy` and with `main/approvals`. Correct lists that are incomplete.
+3. Compare with the previous report, with the list in `business/legal`, *Licenses*, with `security/privacy` and with `workflow/approvals`. Correct lists that are incomplete.
 4. Report as findings: missing or forbidden licences, unapproved or unused entries, vulnerabilities, discontinued products, several products for the same purpose, risen costs, contracts that end soon, and dependence on a single supplier.
 
 - The report contains the total cost per month and year for each group, and the changes since the last report.
@@ -297,7 +297,7 @@ For an app also MobSF.
 - The warning names the fitting scanners from the table for the parts the project really has, what each would find in addition, its effect (*local*, *looks only*, *attacks*), the prepared command, the target, and the expected duration.
 - It says when each of them last ran, or "never". Scans that already ran on the present state are left out.
 - It also stands in the report, under *Scans by the user*, and in the overview as an open point until the user reports the result or declines with a reason. The next audit of the same kind reminds of it again.
-- The audit counts as finished without the scans, **but a first release does not:** there the user decides expressly whether to release without them (`main/approvals`).
+- The audit counts as finished without the scans, **but a first release does not:** there the user decides expressly whether to release without them (`workflow/approvals`).
 - In a looped audit, warn only if the step changed login, rights, a public interface, the network, servers or dependencies. Otherwise no warning, because repeated ones are ignored.
 
 | Finished audit or occasion | Scans to recommend |

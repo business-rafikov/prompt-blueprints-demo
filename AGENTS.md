@@ -37,7 +37,7 @@ A **topic** is written as `<area>/<name>`, for example `security/security`, and 
 | `main` | Structure, interfaces, standards, quality, release |
 | `environment` | Where the product runs: variables, servers, network |
 | `security` | Protection of the system and of personal data |
-| `workflow` | Order of events in the product, state of the work, decisions, replaced and unusual rules |
+| `workflow` | Order of events in the product, state of the work, decisions, approvals, rejections, replaced and unusual rules |
 | `features` | Special subjects and regulated areas |
 | `coding`, `data` | Languages, frameworks, libraries; storage systems |
 | `deployment` | Pipelines, cloud, clusters, monitoring |
@@ -86,8 +86,6 @@ Always read `business/product`. Read the other topics only when the task touches
 | `main/ai` | AI models used **by the product**: providers, formats (JSON, Markdown, text and others), prompts, agents and tools, retrieval, security, costs, evaluation |
 | `main/qa` | Writing or running tests, checks before the end of a task |
 | `main/release` | Permission to release, version numbers, changelog |
-| `main/approvals` | Anything that needs the user's approval; check whether it was already given |
-| `main/rejections` | Before proposing an alternative to a documented approach |
 | `environment/environment` | `.env` and properties files, environment variables, build variants, differences between development, testing and production |
 | `environment/operating-system` | Servers, Ubuntu packages and repositories, exposed services, Ubuntu Pro, paid support |
 | `environment/infrastructure` | Network zones, accounts and rights of people and programs, supply chain, backups, emergencies |
@@ -98,6 +96,8 @@ Always read `business/product`. Read the other topics only when the task touches
 | `workflow/overrides` | Any topic of an area that has a file there; before replacing a general rule |
 | `workflow/progress`, `agents/current/README.md` | Start and end of a multi-step task; a critical problem appears or is solved |
 | `workflow/decisions` | Changing a decided approach, making a significant decision |
+| `workflow/approvals` | Anything that needs the user's approval; check whether it was already given |
+| `workflow/rejections` | Before proposing an alternative to a documented approach |
 | `features/general-rules` | The behaviour of one feature; describing a new or changed feature |
 | `features/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
 | `features/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
@@ -143,7 +143,7 @@ Always read `business/product`. Read the other topics only when the task touches
 
 ### Needs the user's approval every time
 
-Unless `main/approvals` already covers exactly this case:
+Unless `workflow/approvals` already covers exactly this case:
 
 - a new dependency, tool, external service or anything that costs money;
 - sending the project's data or code to a third party;

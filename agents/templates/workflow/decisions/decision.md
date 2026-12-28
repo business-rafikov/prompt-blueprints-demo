@@ -13,7 +13,7 @@
 
 ## Alternatives
 
-<The other options, each linked to its row in `main/rejections`>
+<The other options, each linked to its row in `workflow/rejections`>
 
 ## Consequences
 
