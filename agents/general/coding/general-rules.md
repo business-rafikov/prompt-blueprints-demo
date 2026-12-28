@@ -5,7 +5,7 @@ Apply to every language and framework. Before writing code, read `coding/generat
 ## Standards
 
 - **MUST:** every language and framework is used as its official standard, style guide and documentation for the installed version prescribe. The files in this area only add our decisions. General rules on standards: `main/standards`.
-- This also applies to a language or framework **without** a file here: find its official guide first, name it in a new file in `agents/current/coding/`, and follow it.
+- This also applies to a language, framework or library **without** a file here: find its official guide first, name it in a new project file of the same kind (*Where the rules are*), and follow it.
 - **MUST:** a formatter and a linter with the official or widely accepted rule set enforce the standard, in CI too (`dev/automatic-checks`). Deviations are written in the configuration with a reason.
 - Use the structure of folders, names and extension points that the framework intends. Do not work around it or rebuild parts of it.
 - The official security and production checklist of the framework is worked through before the first release.
@@ -15,17 +15,28 @@ Apply to every language and framework. Before writing code, read `coding/generat
 |---|---|
 | JavaScript | ECMAScript, MDN |
 | TypeScript | TypeScript Handbook, recommended rules of typescript-eslint |
-| Every language with a file in this area, and its frameworks | Named in that file |
+| Every language and framework with a file in this area | Named in that file |
 | SQL | Documentation of the exact database and version |
 | Swift | Swift API Design Guidelines, Human Interface Guidelines of Apple |
 | Java, Go, Rust, C# | Java language and API documentation; Effective Go; Rust API Guidelines; .NET coding conventions of Microsoft |
 | HTML, CSS | WHATWG, W3C (`main/standards`, *Web*) |
 
+## Where the rules are
+
+| Topic | Content |
+|---|---|
+| `coding/<language>` | The language itself, its security, build and checks. Its last section names the frameworks and libraries |
+| `coding/frameworks/<name>` | One framework per file. It determines the structure of the application |
+| `coding/libs/<language>` | The usual libraries of one language in one table; for `react` and `vue` those that belong to them |
+
+- **Read** the language, then the framework used, then the libraries the task touches. Do not open files of other frameworks.
+- A library that needs more than its row gets a file of its own, `coding/libs/<name>`, and the row links to it.
+
 ## Frameworks and libraries
 
 **MUST: code that uses a framework or library keeps the standards of that framework or library**, not only those of the language. A developer who knows the framework must find everything where they expect it.
 
-- The files of the languages list the usual frameworks and libraries with their standards. A list is not a permission: each new one still needs approval (`AGENTS.md`), and nobody has to use one from the list.
+- The files list usual frameworks and libraries. This is not a permission: each new one still needs approval (`AGENTS.md`), and nobody has to use one from the list.
 - **Before writing,** read the official guide of the installed major version. Examples for older versions, which are frequent in the memory of an agent, are not used.
 - **Structure and names:** folders, classes, files, tables and routes as the framework expects them. New parts are created with its own generator where one exists.
 - **Its own means first** for routing, validation, database, login, rights, templates, configuration, queues, cache, translation and tests. No second library for the same purpose.

@@ -83,7 +83,7 @@ Public identifiers (for example of a map or push service) may be included, if th
 - Values in JavaScript (`EXPO_PUBLIC_`), in `--dart-define` or in common code are in the app too: the same prohibition applies.
 - Native parts and common code receive the environment from the same place, so that they cannot differ.
 
-Secrets that arise in the app, such as a login, are in the Keychain or Keystore (`coding/kotlin`, `coding/react`).
+Secrets that arise in the app, such as a login, are in the Keychain or Keystore (`coding/frameworks/android`, `coding/frameworks/react-native`).
 
 ## CI
 

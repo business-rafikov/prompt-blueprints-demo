@@ -18,7 +18,7 @@ Entry point for every AI agent working in this repository. It is loaded in every
   3. `agents/general/`;
   4. official standards and documentation (`main/standards`);
   5. the agent's own habits and defaults.
-- Inside one level, the more specific topic wins: `coding/react` over `coding/typescript` over `coding/general-rules`.
+- Inside one level, the more specific topic wins: `coding/frameworks/next-js` over `coding/frameworks/react` over `coding/typescript` over `coding/general-rules`.
 - If an agent's tool expects another file name, that file contains only a reference to `AGENTS.md`, never a copy.
 - Text under a heading *Options* is not a rule but a choice. The choice is made with the user and written into `agents/current/`.
 - **NEVER** is a prohibition. If a request conflicts with a **NEVER** rule, name the conflict and ask before proceeding.
@@ -38,6 +38,7 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 
 - **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
 - **When to split:** when a single file grows beyond about 120 lines and its topics are usually needed separately. Move the whole area into a folder, one file per first-level heading, and update the table above. References stay valid because they name topics, not files. An area never exists in both ways at once.
+- `coding` has two subfolders, `frameworks` and `libs`. Their topics have three parts: `coding/frameworks/laravel` → `agents/general/coding/frameworks/laravel.md`, project part in `agents/current/coding/frameworks/laravel.md`.
 - `decisions`, `overrides` and `data/synthetic-datasets` are collections: the whole general file applies to every file in the project folder of the same name, for example `agents/current/data/synthetic-datasets/`. In the same way, `features/general-rules` applies to every description of a feature in `agents/current/features/`.
 - Either part may be absent. A missing general part means that only the project's rules exist; a missing project part means that only the general rules apply.
 - A project file is created when there is something to write in it, never in advance.
@@ -92,7 +93,9 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |
-| `coding/<language or framework>` | Writing or changing code, also shell scripts, with the standards of its frameworks and libraries; always with `coding/general-rules` and `coding/generated-code` |
+| `coding/<language>` | Writing or changing code, also shell scripts; always with `coding/general-rules` and `coding/generated-code` |
+| `coding/frameworks/<name>` | Code that uses this framework, for example `laravel`, `django`, `react`, `android` |
+| `coding/libs/<language>` | Code that uses or adds a library |
 | `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules` |
 | `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
 | `data/synthetic-datasets` | Test, sample and demo data |

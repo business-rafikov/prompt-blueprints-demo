@@ -6,7 +6,9 @@ A template has the same path as the file that is created from it: `agents/templa
 
 | Template | File in `agents/current/` | Used |
 |---|---|---|
-| `coding/language.md` | `coding/<language or framework>.md` | Once per language or framework with rules of the project |
+| `coding/language.md` | `coding/<language>.md` | Once per language with rules of the project |
+| `coding/frameworks/framework.md` | `coding/frameworks/<name>.md` | Once per framework with rules of the project |
+| `coding/libs/libraries.md` | `coding/libs/<language>.md` | Once per language whose libraries have rules of the project |
 | `data/synthetic-datasets/dataset.md` | `data/synthetic-datasets/<name>.md` | Once per dataset |
 | `data/sql.md`, `data/nosql.md`, `data/key-value.md` | The same name, or `data/<kind>-<name>.md` if there are several | Once per database |
 | `decisions/decision.md` | `decisions/NNNN-short-title.md` | Once per decision |

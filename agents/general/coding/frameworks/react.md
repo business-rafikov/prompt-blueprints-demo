@@ -51,26 +51,10 @@ The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` appl
 
 `propTypes` and `defaultProps` of functions, `forwardRef` (pass `ref` as a prop since React 19), string refs, legacy context, `ReactDOM.render`, `findDOMNode`, class components except for error boundaries, `react-test-renderer`, `react-dom/test-utils`, enzyme.
 
-## Frameworks and standard libraries
-
-The rule for all of them: `coding/general-rules`, *Frameworks and libraries*.
-
-| Name | Used for | Standard to keep |
-|---|---|---|
-| Next.js | Applications with a server | [Documentation](https://nextjs.org/docs) with the *App Router*, guides *Production checklist* and *Data security*: Server Components first, `"use client"` as far down as possible, rights checked at every data access and in every Server Function |
-| React Router | Routing, applications | [Documentation](https://reactrouter.com/) of the chosen mode: loaders and actions for data |
-| TanStack Query | Data from a server | [Documentation](https://tanstack.com/query/latest): keys in one place, invalidation after changes; no copy into other state |
-| Zustand, Redux Toolkit | Shared state | Redux only with the Toolkit and its [style guide](https://redux.js.org/style-guide/) |
-| React Hook Form | Forms | Documentation, together with a validation schema |
-| Testing Library | Tests | [Guiding principles](https://testing-library.com/docs/guiding-principles): test what the user sees |
-| React Native, Expo | Mobile apps | Section *React Native*, `main/mobile` |
-
 ## Tests
 
 - Testing Library: find elements as a user does (role, label), act with `user-event`, test visible behaviour. Network with an imitation at the boundary (for example MSW).
 
-## React Native
+## Libraries
 
-- Follow the official guides of React Native and Expo; new architecture; OWASP MASVS (`main/standards`).
-- `AsyncStorage` is not encrypted: tokens belong in the Keychain or Keystore through a maintained library. No secrets in the app, none in deep links. Login with OAuth uses PKCE.
-- Lists with a virtualized component. Test on real devices of both platforms.
+Routing, data, state, forms, tests: `coding/libs/react`. Applications with a server: `coding/frameworks/next-js`. Mobile apps: `coding/frameworks/react-native`.
