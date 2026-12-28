@@ -14,7 +14,7 @@ It is the usual way to work in the initial development stages of every project, 
 1. **State:** read the current state: `dev/initial-build-sequence` (step status and open points) when the run continues the build sequence, `progress/status`, and `git status`.
 2. **Scope:** propose what fits into one usage window (5 hours, unless the project file says otherwise): the steps and their numbered substeps in order, each with a short goal, the optional substeps done only if time allows, and what remains for a later run. The scope is always called an estimate: the agent cannot see the user's usage. When the user says that part of the window is already used, the scope is reduced accordingly.
 3. **Questions, all at once:** ask in one batch everything the run will need: unclear requirements, the plans that `AGENTS.md` requires, new dependencies, permissions or tools, costs, and every expected conflict with a MUST or NEVER rule. Checks that run only on request (`main/qa`), such as tests on a device or with a paid service, are not asked about; they run only when the user includes them in the request.
-4. **Approval:** ask the user to approve the whole list.
+4. **Approval:** send the whole list as the plan and ask for approval, in the form of `dev/planning`.
 
 ## The approval
 

@@ -85,6 +85,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
 | `dev/git` | Before any git command that changes something |
 | `dev/repository-branches` | Creating or choosing a branch |
+| `dev/planning` | Before every large block of work: plan and confirmation questions to the project owner |
 | `dev/local-deployment` | Installing, starting, commands of the project |
 | `dev/initial-build-sequence` | Building the first version step by step |
 | `dev/large-run` | Long work without the user present; usual in the initial development stages |
@@ -104,7 +105,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 
 1. **Understand.** Read the topics of the task and the code it touches. Check facts in the repository instead of assuming them.
 2. **Ask** when a requirement is ambiguous and the answer changes the result, always for legal, privacy, money, calculation and data deletion questions. Ask everything at once. For small matters choose the usual solution and mention it.
-3. **Plan first** and wait for approval when a change touches several components, a database schema, a public interface, a file format, security, or cannot be undone. Give the files, the approach and the risks. Smaller changes proceed directly.
+3. **Plan first. MUST:** before every large block of work, send the project owner a plan with confirmation questions interactively, and wait for the approval (`dev/planning`). This is always necessary when a change touches several components, a database schema, a public interface, a file format, security, or cannot be undone. Smaller changes proceed directly.
 4. **Change only what the task needs.** No refactoring or reformatting of unrelated code; suggest it separately.
 5. **Verify** with the checks in `main/qa`. Report what ran and its real result. Never say that something works if it was not tried. **MUST:** after every major step, run the looped audit (`dev/auditing`, *Looped audit*).
 6. **Document** in the same task (section 4).
