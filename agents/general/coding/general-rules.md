@@ -15,13 +15,26 @@ Apply to every language and framework. Before writing code, read `coding/generat
 |---|---|
 | JavaScript | ECMAScript, MDN |
 | TypeScript | TypeScript Handbook, recommended rules of typescript-eslint |
-| React, Vue, Kotlin, shell | Named in their files in this area |
-| Python, Django | PEP 8, PEP 257, PEP 484; Django coding style and deployment checklist |
-| PHP, Laravel, Symfony | PSR-1, PSR-4, PER Coding Style; documentation and coding standards of the framework |
+| Every language with a file in this area, and its frameworks | Named in that file |
 | SQL | Documentation of the exact database and version |
 | Swift | Swift API Design Guidelines, Human Interface Guidelines of Apple |
 | Java, Go, Rust, C# | Java language and API documentation; Effective Go; Rust API Guidelines; .NET coding conventions of Microsoft |
 | HTML, CSS | WHATWG, W3C (`main/standards`, *Web*) |
+
+## Frameworks and libraries
+
+**MUST: code that uses a framework or library keeps the standards of that framework or library**, not only those of the language. A developer who knows the framework must find everything where they expect it.
+
+- The files of the languages list the usual frameworks and libraries with their standards. A list is not a permission: each new one still needs approval (`AGENTS.md`), and nobody has to use one from the list.
+- **Before writing,** read the official guide of the installed major version. Examples for older versions, which are frequent in the memory of an agent, are not used.
+- **Structure and names:** folders, classes, files, tables and routes as the framework expects them. New parts are created with its own generator where one exists.
+- **Its own means first** for routing, validation, database, login, rights, templates, configuration, queues, cache, translation and tests. No second library for the same purpose.
+- **Extend only at the intended points:** events, middleware, plugins, services, hooks. **NEVER** change files of the framework or in `vendor/`, `node_modules/` or `site-packages/`.
+- **Its formatter, linter and rule set** run in CI: for example Pint, Larastan, `eslint-plugin-vue`, `eslint-plugin-react-hooks`, `angular-eslint`.
+- **Order when they differ:** the project's decision, the framework, the language. Example: Yii 2, Laravel and Django have rules of their own that add to PSR and PEP 8.
+- Do not carry habits from one framework to another, for example patterns of React into Vue or of Laravel into Symfony.
+- A framework without an entry is treated the same way: find its guide and write it into the project file.
+- **Check at the end:** would a maintainer of the framework accept this code in an example application?
 
 ## Readability
 

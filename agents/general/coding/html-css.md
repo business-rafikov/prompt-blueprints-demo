@@ -23,3 +23,14 @@
 - Animate only `transform` and `opacity` if possible.
 - Fonts: own server, WOFF2, few variants, `font-display: swap`.
 - Stylelint with its standard rules.
+
+## Frameworks and standard libraries
+
+The rule for all of them: `coding/general-rules`, *Frameworks and libraries*.
+
+| Name | Used for | Standard to keep |
+|---|---|---|
+| Tailwind CSS | Styles | [Documentation](https://tailwindcss.com/docs): own values in the theme, repeated groups as components, complete class names, never put together from parts |
+| Bootstrap | Styles, components | [Documentation](https://getbootstrap.com/docs/): adapted by its variables, not by overwriting |
+| Sass | Styles | [Documentation](https://sass-lang.com/documentation/): `@use`, not the old `@import`; first check whether CSS alone is sufficient |
+| Web Components, Lit | Independent components | [Documentation](https://lit.dev/docs/) and the standards of WHATWG |

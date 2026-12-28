@@ -59,6 +59,22 @@
 - Common code contains rules and data access. `expect`/`actual` only for small differences; otherwise an interface with implementations.
 - Test every target platform. Check that each library supports all targets.
 
+## Frameworks and standard libraries
+
+The rule for all of them: `coding/general-rules`, *Frameworks and libraries*.
+
+| Name | Used for | Standard to keep |
+|---|---|---|
+| Jetpack Compose, Navigation, Lifecycle | Interface on Android | Section *Android*; [API guidelines for Compose](https://github.com/androidx/androidx/blob/androidx-main/compose/docs/compose-api-guidelines.md) for own components |
+| Room, DataStore, WorkManager | Storage, background work | Official guides; Room: exported schemas and tested migrations |
+| Hilt, Koin | Dependencies | Official guide; one of them |
+| Coroutines, Flow, kotlinx.serialization, kotlinx-datetime | Base | Section *Coroutines*; before libraries of Java for the same purpose |
+| Ktor | Server and client | [Documentation](https://ktor.io/docs/): plugins, routes in groups by subject |
+| Spring Boot | Server | [Documentation](https://docs.spring.io/spring-boot/), *Structuring Your Code*: injection through the constructor, `@ConfigurationProperties`, Spring Security with everything forbidden by default |
+| Retrofit, OkHttp, Coil | Network, pictures | One reused client with time limits |
+| Exposed, jOOQ, Hibernate | Database on the server | Documentation of the library; Hibernate: no lazy loading outside the transaction |
+| JUnit, Kotest, MockK, Turbine | Tests | Official guide; time and dispatchers controlled by `kotlinx-coroutines-test` |
+
 ## Build and checks
 
 - Gradle with Kotlin DSL, wrapper with checksum, version catalog (`libs.versions.toml`), locked or verified dependencies.
