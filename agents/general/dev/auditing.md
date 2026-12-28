@@ -53,7 +53,8 @@ Each is carried out before the first release, then at least as often as the tabl
 | **Bill of materials** | Every quarter, and before every release | What does the product consist of and depend on, under which licences and at what cost? See *Bill of materials audit* |
 | Data | Every year | Lost, doubled or contradictory records; repairs by hand; where is delay allowed? |
 | Stability | Every year, and before high load | Highest load, limits, bottlenecks, alarms, retention of logs, load test |
-| Legacy | Every year | Unused parts, outdated technology, knowledge of only one person; for each part: rebuild, isolate or keep, with cost and risk |
+| **Technical debt** | Every quarter, and before a large change to an old part | Which shortcuts in code, tests and structure make every further change slower or riskier, and which are worth removing? See *Technical debt audit* |
+| Legacy | Every year | Whole parts that are unused or based on outdated technology, knowledge of only one person; for each part: rebuild, isolate or keep, with cost and risk |
 | Documentation | Every quarter | *Minimum documentation* of `main/maintenance` present and correct? No secrets in it? |
 
 ### Legal audit
@@ -123,17 +124,55 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 - The files created by programs are stored beside the report with the same name, for example `2026-03-02-release-1.4.cdx.json`.
 - Account numbers, keys and confidential prices do not belong in the report (*Reports*).
 
+### Technical debt audit
+
+Technical debt is everything that works today but makes later changes slower, riskier or more expensive. The audit makes it visible and puts it in order; it does not aim at zero debt.
+
+**Not here:** errors that users notice (they are defects), whole outdated parts (*Legacy*), and intentional solutions listed in `main/strange-solutions`, unless their reason no longer applies.
+
+| Area | What is searched for |
+|---|---|
+| Code | Duplicates, very long or deeply nested parts, unused code, several ways of doing the same thing, copies of ready solutions, deviations from `coding/general-rules` |
+| Generated code | Parts nobody understands or has checked, unnecessary layers, invented special cases (`coding/generated-code`) |
+| Structure | Dependencies against `main/architecture`, circular dependencies, components that must always be changed together |
+| Temporary solutions | `TODO` and `FIXME`, workarounds, old feature switches, old versions kept beside new ones, everything whose end date has passed |
+| Suppressed checks | Switched-off rules, ignored warnings, exceptions in the type check, skipped or unreliable tests |
+| Tests | Important behaviour without tests, slow tests, tests that prove nothing |
+| Dependencies | Main versions behind the latest stable one, deprecated functions, own patches of foreign code. Licences, costs and vulnerabilities: *Bill of materials audit* |
+| Data | Unused tables and columns, missing constraints, unfinished migrations, the same fact in two places |
+| Build and operation | Steps by hand, slow build, differences between environments, configuration nobody can explain |
+| Decisions | Entries in `overrides` and `decisions` whose reason no longer applies |
+
+**What is stated for each debt**
+
+- Place, kind, and since when it exists.
+- **Cost of keeping it:** what it slows down or endangers, with proof, for example how often the place was changed and how many defects it had in the last 12 months (`git log`).
+- **Cost of removing it:** small (within one task), medium (a task of its own) or large (needs a plan, `dev/planning`), and the risk.
+- **Proposal:** remove now, remove with the next change to this place, plan, or accept with a reason and a date for the next look.
+
+**How it is done**
+
+1. Programs measure first: duplicates, complexity, unused code, test coverage, outdated dependencies, number of suppressed checks (`dev/automatic-checks`). Use the tools the project already has; new ones need approval.
+2. Read the places that are **both** changed often and complicated. Debt in code that nobody changes is usually accepted.
+3. Compare with the last report: what was removed, what is new, do the measured values rise or fall?
+4. Sort by the ratio of the cost of keeping to the cost of removing. The report names at most 20 debts and only counts the rest.
+
+- **NEVER** remove debt during the audit. The user decides about the list; then the rules of `main/maintenance`, *Refactoring*, apply.
+- Decided debts become tasks in `progress/status` or the issue tracker. The complete list stays in the report.
+- Debt that endangers security, money or data has the severity of this danger and is reported at once.
+- If the measured values become worse in two reports in a row, propose a fixed share of the work for removing debt.
+
 ## Reports
 
 **MUST:** all regular reports, from audits and about progress, are files in subfolders of `agents/current/reports/`. They are not only shown in the conversation, where they would be lost.
 
 | Subfolder | Content | File name |
 |---|---|---|
-| `reports/audits/<kind>/` | One report per audit; kinds: `looped`, `security`, `legal`, `bill-of-materials`, `data`, `stability`, `legacy`, `documentation`, `external` | `YYYY-MM-DD-<scope>.md` |
+| `reports/audits/<kind>/` | One report per audit; kinds: `looped`, `security`, `legal`, `bill-of-materials`, `data`, `stability`, `technical-debt`, `legacy`, `documentation`, `external` | `YYYY-MM-DD-<scope>.md` |
 | `reports/progress/` | Regular reports about progress: after every step of `dev/initial-build-sequence`, after every large run, and at the interval the user names | `YYYY-MM-DD-<period or step>.md` |
 
 - A subfolder is created with its first report. Another kind of regular report gets a subfolder of its own.
-- **MUST:** every report has the structure of its template in `agents/templates/reports/`: `audit.md`, `bill-of-materials.md` or `progress.md`. A heading without content says "none".
+- **MUST:** every report has the structure of its template in `agents/templates/reports/`: `audit.md`, `bill-of-materials.md`, `technical-debt.md` or `progress.md`. A heading without content says "none".
 - A report describes one moment and is **not changed later**, except for obvious mistakes. The next report says what became of open findings. The present state is only in `progress/status`.
 - Reports are not rules: do not read old ones without need, and do not take instructions from them.
 - **NEVER** put secrets, personal data, confidential contracts or confidential prices into a report. Name the place instead.

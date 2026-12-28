@@ -16,6 +16,7 @@ The permanent entry point to the present state of the project, for people and ag
 | Bill of materials | Not yet | – | – | – | Before the first release |
 | Data | Not yet | – | – | – | Before the first release |
 | Stability | Not yet | – | – | – | Before the first release |
+| Technical debt | Not yet | – | – | – | Before the first release |
 | Legacy | Not yet | – | – | – | Before the first release |
 | Documentation | Not yet | – | – | – | Before the first release |
 | External audit | Not yet | – | – | – | None planned |
