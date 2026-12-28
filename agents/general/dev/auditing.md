@@ -56,7 +56,7 @@ Each is carried out before the first release, then at least as often as the tabl
 | Stability | Every year, and before high load | Highest load, limits, bottlenecks, alarms, retention of logs, load test |
 | **Technical debt** | Every quarter, and before a large change to an old part | Which shortcuts in code, tests and structure make every further change slower or riskier, and which are worth removing? See *Technical debt audit* |
 | Legacy | Every year | Whole parts that are unused or based on outdated technology, knowledge of only one person; for each part: rebuild, isolate or keep, with cost and risk |
-| Documentation | Every quarter | *Minimum documentation* of `main/maintenance` present and correct? No secrets in it? |
+| Documentation | Every quarter | *Minimum documentation* of `workflow/maintenance` present and correct? No secrets in it? |
 
 ### Legal audit
 
@@ -159,7 +159,7 @@ Technical debt is everything that works today but makes later changes slower, ri
 3. Compare with the last report: what was removed, what is new, do the measured values rise or fall?
 4. Sort by the ratio of the cost of keeping to the cost of removing. The report names at most 20 debts and only counts the rest.
 
-- **NEVER** remove debt during the audit. The user decides about the list; then the rules of `main/maintenance`, *Refactoring*, apply.
+- **NEVER** remove debt during the audit. The user decides about the list; then the rules of `workflow/maintenance`, *Refactoring*, apply.
 - Decided debts become tasks in `workflow/progress` or the issue tracker. The complete list stays in the report.
 - Debt that endangers security, money or data has the severity of this danger and is reported at once.
 - If the measured values become worse in two reports in a row, propose a fixed share of the work for removing debt.

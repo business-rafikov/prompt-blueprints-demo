@@ -19,7 +19,7 @@
 - Test it on an empty database and on one with realistic existing data.
 - Change in steps that work with the old and the new version of the application: add, copy, switch over, and remove only in a later release.
 - On large tables avoid long locks and copy data in portions.
-- Every migration states whether it can be undone. If not, the way back is described (`main/maintenance`, *Large changes and migrations*).
+- Every migration states whether it can be undone. If not, the way back is described (`workflow/maintenance`, *Large changes and migrations*).
 
 ## PostgreSQL
 

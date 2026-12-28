@@ -116,7 +116,7 @@ A new naming rule is applied to existing code in a separate `refactor` commit, n
 ## Size
 
 - Agree on a limit of lines per class or file in the project file (starting value: 500). Above it, new code goes into a new unit, and splitting is proposed.
-- Small improvements within the touched functions belong to the task; larger ones are recorded in `workflow/progress` and proposed (`main/maintenance`, *Refactoring*).
+- Small improvements within the touched functions belong to the task; larger ones are recorded in `workflow/progress` and proposed (`workflow/maintenance`, *Refactoring*).
 
 ## Economy
 

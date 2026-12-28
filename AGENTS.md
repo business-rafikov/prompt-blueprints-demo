@@ -37,7 +37,7 @@ A **topic** is written as `<area>/<name>`, for example `security/security`, and 
 | `main` | Structure, interfaces, standards, quality |
 | `environment` | Where the product runs: variables, containers, servers, network |
 | `security` | Protection of the system and of personal data |
-| `workflow` | Order of events in the product, state of the work, decisions, approvals, rejections, releases, replaced and unusual rules |
+| `workflow` | Order of events in the product, state of the work, decisions, approvals, rejections, releases, maintenance, replaced and unusual rules |
 | `features` | Special subjects and regulated areas |
 | `coding`, `data` | Languages, frameworks, libraries; storage systems |
 | `deployment` | Pipelines, cloud, clusters, monitoring |
@@ -78,7 +78,6 @@ Always read `business/product`. Read the other topics only when the task touches
 | `main/api` | Interfaces between components or systems: REST, RPC (gRPC, JSON-RPC), GraphQL, webhooks, events, live connections, files, versions of interfaces, using foreign ones |
 | `main/standards` | Any building or auditing: which official standards and checklists (OWASP, W3C, MDN, IETF, NIST) must be fulfilled |
 | `main/build-logic` | Build, dependencies and versions, configuration |
-| `main/maintenance` | Taking over an existing system, migrations, emergencies, lost or doubled data, refactoring |
 | `main/ui` | Anything the user sees or operates |
 | `main/i18n-l10n` | Texts, languages, formats of numbers and dates |
 | `main/mobile` | Mobile apps: demo profile with separate storage (`_demo`), switching, where other rules for apps are |
@@ -98,6 +97,7 @@ Always read `business/product`. Read the other topics only when the task touches
 | `workflow/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `workflow/rejections` | Before proposing an alternative to a documented approach |
 | `workflow/release` | Permission to release, version numbers, changelog |
+| `workflow/maintenance` | Taking over an existing system, migrations, emergencies, lost or doubled data, refactoring |
 | `features/general-rules` | The behaviour of one feature; describing a new or changed feature |
 | `features/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
 | `features/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |

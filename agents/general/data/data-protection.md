@@ -144,7 +144,7 @@ Answer **within one month** of receiving the request; it can be extended by two 
 A breach is not only theft: also a lost backup, a wrong recipient, data that was deleted or could not be reached.
 
 - **Within 72 hours** (other countries: *Regions and countries*) after becoming aware, the controller reports to the supervisory authority, unless a risk to people is unlikely. With a high risk the people concerned are told without delay. A processor tells its customer without delay.
-- **The agent never decides that something is harmless and never reports by itself:** it tells the user at once, with time, place, kinds and approximate number of data and people, and measures taken. Secure traces first (`main/maintenance`, *Emergencies*).
+- **The agent never decides that something is harmless and never reports by itself:** it tells the user at once, with time, place, kinds and approximate number of data and people, and measures taken. Secure traces first (`workflow/maintenance`, *Emergencies*).
 - Every breach is recorded, also if it was not reported.
 - **Prepared in advance:** who decides, address of the authority, text for the people concerned, and logs that show **which** records were read.
 

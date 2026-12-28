@@ -62,6 +62,6 @@ Rules for the network and the organization around the system: who can reach what
 
 ## Monitoring and emergencies
 
-- What is measured and how alarms work: `deployment/monitoring`. Course of an emergency: `main/maintenance`, *Emergencies*.
+- What is measured and how alarms work: `deployment/monitoring`. Course of an emergency: `workflow/maintenance`, *Emergencies*.
 - Alarms for failed logins, new administrators, changed firewall rules, unusual outgoing traffic, missing backups and expiring certificates.
 - The project file states who is called, how systems are isolated, how keys are replaced, and who informs customers and authorities.

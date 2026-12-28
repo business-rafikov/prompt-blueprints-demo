@@ -74,7 +74,7 @@ One module at a time, and each step can be undone:
 
 1. Measure the present state: load, response time, errors, calls between the modules.
 2. Start the module as a service from the same code, with the contract unchanged. No new functions during the move.
-3. Move the data: copy, keep in step by events or replication, compare automatically (`main/maintenance`, *Large changes and migrations*). **At every moment exactly one place is written to.**
+3. Move the data: copy, keep in step by events or replication, compare automatically (`workflow/maintenance`, *Large changes and migrations*). **At every moment exactly one place is written to.**
 4. Switch the proxy to remote for reading: first compare both answers without using the new one, then for a small share of users, then for all.
 5. Switch writing. The way back stays ready and tested for an agreed time.
 6. Remove the local implementation, old tables, the account and the switch. **A half-finished separation is worse than either state.**

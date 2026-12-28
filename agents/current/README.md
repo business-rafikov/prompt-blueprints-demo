@@ -58,7 +58,7 @@ The project has not been set up. The first file to create is `business/product.m
 | How is it tested? | `main/qa`: not created yet |
 | How is it released and undone? | `workflow/release`: not created yet |
 | Where does it run, and how is it watched? | `deployment/cloud`, `environment/infrastructure`, `deployment/monitoring`: not created yet |
-| What do I do in an emergency? | `main/maintenance`: not created yet |
+| What do I do in an emergency? | `workflow/maintenance`: not created yet |
 | How are data structured and protected? | `data/`, `security/security`, `security/privacy`: not created yet |
 | What does it cost, and which limits apply? | `business/financing`: not created yet |
 | What was decided, approved, rejected? | `workflow/decisions`, `workflow/approvals`, `workflow/rejections`: not created yet |
