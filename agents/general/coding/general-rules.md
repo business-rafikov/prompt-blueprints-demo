@@ -18,7 +18,7 @@ Apply to every language and framework. Before writing code, read `coding/generat
 | Every language and framework with a file in this area | Named in that file |
 | SQL | Documentation of the exact database and version |
 | Swift | Swift API Design Guidelines, Human Interface Guidelines of Apple |
-| Java, Go, Rust, C# | Java language and API documentation; Effective Go; Rust API Guidelines; .NET coding conventions of Microsoft |
+| Java, Rust, C# | Java language and API documentation; Rust API Guidelines; .NET coding conventions of Microsoft |
 | HTML, CSS | WHATWG, W3C (`main/standards`, *Web*) |
 
 ## Where the rules are
@@ -28,7 +28,7 @@ Apply to every language and framework. Before writing code, read `coding/generat
 | `coding/<language>` | The language itself, its security, build and checks. Its last section names the frameworks and libraries |
 | `coding/frameworks/<name>` | One framework per file, with the libraries made only for it. A framework determines the structure of the application |
 | `coding/cms/<name>` | One content management system per file. The site is built inside a finished product, with its extensions |
-| `coding/libs/<language>` | The usual libraries of one language that do not depend on a framework, in one table |
+| `coding/libs/<language>` | The usual libraries of one language that do not depend on a framework, in one table. `python-data-science` is a file of its own because of its many rules |
 
 - **Read** the language, then the framework or content management system used, then the libraries the task touches. Do not open files of other frameworks.
 - **Nothing is in two of the subfolders.** React and Vue count as frameworks here, although React calls itself a library.

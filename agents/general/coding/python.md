@@ -21,4 +21,4 @@
 ## Frameworks and libraries
 
 - **Frameworks:** `coding/frameworks/django`, `coding/frameworks/fastapi`, `coding/frameworks/flask`
-- **Libraries:** `coding/libs/python`
+- **Libraries:** `coding/libs/python`; for analysis, statistics and machine learning `coding/libs/python-data-science`
