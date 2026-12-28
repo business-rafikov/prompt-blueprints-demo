@@ -6,6 +6,7 @@
 | Check | Enforces (topic) | Level | Command | Status |
 |---|---|---|---|---|
 | Secrets and key files | `main/security` | <level> | <command> | <planned> |
+| Secrets and test addresses in the built page or app | `main/environment` | <level> | <command> | <planned> |
 | Licences of dependencies | `legal/licenses` | <level> | <command> | <planned> |
 | Vulnerabilities of dependencies | `main/security` | <level> | <command> | <planned> |
 | Container images and files | `main/containers` | <level> | <command> | <planned> |

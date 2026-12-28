@@ -62,6 +62,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/standards` | Any building or auditing: which official standards and checklists (OWASP, W3C, MDN, IETF, NIST) must be fulfilled |
 | `main/workflow` | The order of events between components, background work, behaviour on failure |
 | `main/build-logic` | Build, dependencies and versions, configuration, CI |
+| `main/environment` | `.env` and properties files, environment variables, build variants, differences between development, testing and production |
 | `main/containers` | Images, containers, Compose files; before any `podman` or `docker` command that changes something |
 | `main/kubernetes` | Clusters, manifests, Helm charts |
 | `main/operating-system` | Servers, Ubuntu packages and repositories, exposed services, Ubuntu Pro, paid support |

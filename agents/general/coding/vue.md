@@ -37,7 +37,7 @@ The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` appl
 
 - **NEVER** use foreign text as a component template, and never mount Vue on page parts that contain foreign content from the server: templates are executed.
 - `v-html` only with a maintained sanitizer in one place of the project. Foreign addresses in `:href` and `:src` are checked (never `javascript:`), foreign `:style` only as an object with permitted properties, no foreign object in `v-bind="data"`.
-- Variables with the prefix `VITE_` or in Nuxt's `runtimeConfig.public` are visible to everyone.
+- Variables with the prefix `VITE_` or in Nuxt's `runtimeConfig.public` are visible to everyone: `main/environment`, *Web applications*.
 
 ## Outdated, not for new code
 
