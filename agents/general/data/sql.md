@@ -9,7 +9,7 @@
 - Simultaneous changes, locks, repetition: `data/transactions`.
 - The application's account cannot change the schema; migrations use a separate one. Read-only parts use a read-only account. Queries written by an AI model: `main/ai`, *Database queries by the model*.
 - Query style: `coding/sql`.
-- Reports and analyses do not load the main database: read-only copy, prepared views, or a database for analysis (for example ClickHouse). State how old the data may be.
+- Reports and analyses do not load the main database: read-only copy, prepared views, or a database for analysis (`data/analytical`). State how old the data may be.
 - A read-only copy lags behind: what a user has just saved is read from the main database.
 - Slow queries are recorded and examined regularly.
 

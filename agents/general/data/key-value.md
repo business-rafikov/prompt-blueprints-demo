@@ -42,7 +42,7 @@ Continuation of Redis 7.2.4 by its community. **MUST:** follow the [documentatio
 | Short notice to connected programs | Pub/Sub | Who is not connected at that moment never receives it: not for tasks |
 | Counting different values roughly | HyperLogLog | An estimate, not for invoices |
 
-- A queue on which money or orders depend needs persistence and a comparison with the main database, or a real message system.
+- A queue on which money or orders depend needs persistence and a comparison with the main database, or a real message system (`data/messaging`).
 - Avoid very large keys: from about 1 MB for a value or 10 000 elements, divide them. Delete with `UNLINK`, not `DEL`, where the version does not already do this in the background.
 
 ### Memory

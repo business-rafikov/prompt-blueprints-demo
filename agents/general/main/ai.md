@@ -132,7 +132,7 @@ One place in the product uses one format. The choice is written in the project f
 
 ## Retrieval
 
-For answers based on documents or records (RAG).
+For answers based on documents or records (RAG). Storage and indexes: `data/vector`, `data/search`.
 
 - Use queries for records and totals; search by meaning and by keyword for text. Combine both.
 - Keyword search is tested for every language separately: word endings, languages without spaces between words, words that change form.
