@@ -5,6 +5,13 @@
 - **Server in the demo profile:** <imitation in the app | address of the demo server>
 - **Size of the demo data:** <MB at most>
 
+## Languages of the demo content
+
+All languages of the list in `agents/general/main/mobile.md`. Other choice of the user: <none, or row in `overrides`>
+
+| Language | Complete | Checked by a native speaker on | Delivered with the app or loaded |
+|---|---|---|---|
+
 ## Storages
 
 | Storage | Normal | Demo |

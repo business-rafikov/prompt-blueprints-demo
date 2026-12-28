@@ -49,11 +49,49 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 
 ### Content
 
-- From `data/synthetic-datasets`: invented, with a fixed seed, delivered with the app or generated at the first switch, in all languages of the app.
+- From `data/synthetic-datasets`: invented, with a fixed seed, delivered with the app or generated at the first switch, in all languages of *Languages of the demo content*.
 - **Complete:** a list in the project file connects each function and each important state with a demo record: empty, normal, very many, very long, error, expired, without rights, offline, every role and every paid level.
 - Dates are relative to today, so that "yesterday" and "next week" remain true.
 - **Everything may be changed and deleted.** "Reset demo data" restores the initial state and deletes only storage with `_demo`. The code refuses to delete a storage without the suffix here.
 - A new or changed function includes its demo data in the same task.
+
+### Languages of the demo content
+
+**MUST:** the demo content is generated in **all** of these languages, also if the interface of the app is offered in fewer:
+
+| Language | Tag | Direction | Watch out for |
+|---|---|---|---|
+| English | `en` | Left to right | Source for comparing completeness |
+| French | `fr` | Left to right | Long texts; narrow space before `:`, `;`, `!` and `?` |
+| Spanish | `es` | Left to right | `¿` and `¡`; two family names |
+| Portuguese (Brazil) | `pt-BR` | Left to right | Not the wording of Portugal |
+| Russian | `ru` | Left to right | Cyrillic; several plural forms and cases; long words |
+| Chinese | `zh-Hans` | Left to right | Simplified script; no spaces; family name first |
+| Hindi | `hi` | Left to right | Devanagari with joined characters; groups of digits such as `12,34,567` |
+| Tamil | `ta` | Left to right | Very long words; tall characters |
+| Indonesian | `id` | Left to right | Many people have only one name. Older parts of Android use the tag `in` |
+| Arabic | `ar` | **Right to left** | Joined letters; six plural forms; numbers and Latin names within the text |
+| Persian | `fa` | **Right to left** | Own letters and digits; zero-width non-joiner; Solar Hijri calendar |
+| Amharic | `am` | Left to right | Ethiopic script needs a font; own calendar; name of the father instead of a family name |
+| Turkish | `tr` | Left to right | `i`/`İ` and `ı`/`I` when changing upper and lower case; long words |
+| Urdu | `ur` | **Right to left** | Nastaliq style needs much more line height |
+| Thai | `th` | Left to right | No spaces between words; marks above and below; Buddhist calendar |
+| Vietnamese | `vi` | Left to right | Two marks on one letter; family name first |
+| Swahili | `sw` | Left to right | Long words; plural by prefix |
+| Lingala | `ln` | Left to right | Letters `ɛ` and `ɔ`, tone marks; little support by libraries |
+| Malagasy | `mg` | Left to right | Very long names and words; little support by libraries |
+| Japanese | `ja` | Left to right | Three scripts mixed; no spaces; family name first, with its reading |
+
+- **Everything a user reads is included:** names, titles, descriptions, messages, comments, categories, search examples, prepared answers of AI, text in pictures and documents, subtitles.
+- **Written for the language, not translated word by word:** names of people and places, addresses, currency, units, food, holidays and everyday situations fit a region where it is spoken. All values stay invented (`data/synthetic-datasets`).
+- **The same basis for all:** each record has the same identifier, amounts, relative dates and states in every language, so that each function and state can be examined in each language. Only texts and regional details differ. Numbers and dates come from code.
+- The demo profile starts in the language of the app, and **the language of the demo content can be chosen separately.** Changing it replaces the texts of prepared records; records created or changed by the user remain as they are.
+- Some records mix languages on purpose: Latin names in Arabic text, English terms in Japanese, emoji.
+- **Quality:** texts from a model are marked as unchecked until a native speaker has read them (`main/i18n-l10n`, *Localization*). Lingala, Malagasy and Amharic are checked first, because models make more mistakes there. No text goes into pictures for the store unchecked.
+- **Size:** texts are stored for each language separately. If all together exceed the limit in the project file, English and the language of the device are delivered with the app, and the others are loaded when chosen.
+- Fonts: if the device has none for a script, the app brings a permitted one (`legal/licenses`).
+- **An automatic check** compares all languages with English: same records and fields, nothing empty, nothing left in English by mistake, correct script, placeholders complete.
+- Fewer or other languages only by the user's decision, recorded in `overrides`.
 
 ### Effects outside the app
 
@@ -75,3 +113,4 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 - An update of the app migrates both databases, also the one that is not active.
 - In the demo profile, the test records all connections: none goes to production.
 - Automatic tests of the interface run through every function in the demo profile (`main/qa`).
+- **In every language of the demo content:** pictures of the most important screens, searched for cut-off text, empty squares instead of characters, wrong direction and wrong line breaks. At least Arabic, Urdu, Thai, Tamil, Amharic and Japanese are also looked at by a person.
