@@ -4,7 +4,7 @@ Bookkeeping, invoices, taxes, and exports for tax advisers and authorities. Shar
 
 ## Is it needed?
 
-- **Usually not as an own ledger.** Most products only need invoices and an export to an accounting program. Take a ready program or service for the books (licence: `legal/licenses`).
+- **Usually not as an own ledger.** Most products only need invoices and an export to an accounting program. Take a ready program or service for the books (licence: `business/legal`, *Licenses*).
 - An own ledger is justified if the product is an accounting program, or keeps balances of customers.
 - Clarify first: countries, legal form, accounting standard, currency of the books, financial year, kinds of tax, who is responsible for the content (tax adviser).
 

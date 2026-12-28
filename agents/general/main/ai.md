@@ -38,9 +38,9 @@ All rules for AI models used **by the product**, for example chat, search by mea
 - The product talks to one connector of its own. Provider, model, address, key and prices are configuration; changing them needs no change of the business code.
 - Fix the exact model version. A change of model or version is a change of behaviour: repeat *Evaluation* first.
 - Check names, prices, limits and parameters in the provider's current documentation, never from memory.
-- Before data goes to a provider, clarify with the user: which data, where it is processed, how long it is stored, whether it is used for training (`main/privacy`).
+- Before data goes to a provider, clarify with the user: which data, where it is processed, how long it is stored, whether it is used for training (`security/privacy`).
 - Keys exist only on the server, never in the browser or a mobile app.
-- Licence of local models: `legal/licenses`.
+- Licence of local models: `business/legal`, *Licenses*.
 
 ## Format of the output
 
@@ -71,7 +71,7 @@ First question: **who reads the result?**
 | **HTML** | – | Scripts and foreign content | **NEVER** display it directly. Let the model deliver data or Markdown, and code creates the HTML |
 | **Code, SQL, commands** | Suggestions for people | Execution of foreign instructions | **NEVER** execute without isolation (below) |
 | **Changes as diff** | Editing long texts or code | Wrong line numbers, places that do not exist | Exact old and new text instead of line numbers; code checks that the old text occurs exactly once |
-| **Pictures, audio, video** | Creating or understanding media | Cost, rights, hidden instructions in the content | Marked as created by AI where required; rules for files (`main/security`, *Input*) |
+| **Pictures, audio, video** | Creating or understanding media | Cost, rights, hidden instructions in the content | Marked as created by AI where required; rules for files (`security/security`, *Input*) |
 
 One place in the product uses one format. The choice is written in the project file.
 
@@ -128,7 +128,7 @@ One place in the product uses one format. The choice is written in the project f
 - Tools are few, narrow and clearly described, and read-only by default. Rights, confirmation of actions, tools from others: *Security*.
 - Limits in code: steps, time, tokens, size of tool results. Stop when the same call repeats.
 - **The last step:** when the steps or the money are nearly used up, tell the model that it must answer now, and also forbid tools by a setting of the provider, because a message alone can be ignored. Keep enough budget for this answer, so that a long search does not end without a result.
-- Record every run: question, calls, sources, tokens, cost, time, errors, within the rules of `main/privacy`.
+- Record every run: question, calls, sources, tokens, cost, time, errors, within the rules of `security/privacy`.
 
 ## Retrieval
 
@@ -189,7 +189,7 @@ Writing: only way 1, with a confirmation (*Rights and actions*). **NEVER** let t
 
 **7. The result is foreign text** (*Foreign instructions*): a customer can have written an instruction into a name or comment. It is marked, shortened, and never triggers another action without a barrier. Error messages of the database are shortened for the model, without internal names.
 
-**8. Recording:** user, question, SQL, duration, number of rows, refusals, within the rules of `main/privacy`. Unusual amounts cause an alarm.
+**8. Recording:** user, question, SQL, duration, number of rows, refusals, within the rules of `security/privacy`. Unusual amounts cause an alarm.
 
 ### Better answers
 
@@ -232,7 +232,7 @@ With the real account, without the model: read a table directly, write, two stat
 - Send only the fields the task needs. Replace names and numbers with placeholders where possible, and insert them again in code.
 - **NEVER** send secrets, passwords or keys to a model. What the user may not see does not get into the context, because no instruction reliably keeps it secret.
 - Contexts, memories, caches and search results are separated by user and customer. Every memory can be seen and deleted by the user.
-- Contracts, place of processing, storage and training: *Providers and models*, `main/privacy`. Requests and answers in logs are personal data.
+- Contracts, place of processing, storage and training: *Providers and models*, `security/privacy`. Requests and answers in logs are personal data.
 
 ### Protection against abuse
 
@@ -253,7 +253,7 @@ With the real account, without the model: read a table directly, write, two stat
 - Limit retries. Handle timeouts, rate limits, refusals, cut-off and invalid answers.
 - **Test the limits with the prices and sizes of the model that is really configured**, with imitated replies. Limits that work with a free or cheap model can stop an expensive one at the first step.
 - Set a spending limit in the provider's account as a second protection; the user does this.
-- Limits for tests during development: `financing`.
+- Limits for tests during development: `business/financing`.
 
 ## Evaluation
 
@@ -270,4 +270,4 @@ With the real account, without the model: read a table directly, write, two stat
 
 - For each format: valid, cut-off, refused, empty, additional text around it, unknown field, wrong type, very long, other language and script.
 - For security, a fixed collection of attacks in the languages of the product: direct, hidden in a document, picture or tool result, over several messages, with images and links that carry data out, with foreign user numbers. Expected is **what must not happen** (action, data, call), not a certain wording.
-- Tests of formats use imitated answers. Attack tests with the real model run within the budget (`financing`) after every change of model, prompt or tool.
+- Tests of formats use imitated answers. Attack tests with the real model run within the budget (`business/financing`) after every change of model, prompt or tool.

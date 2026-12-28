@@ -5,15 +5,15 @@
 
 | Check | Enforces (topic) | Level | Command | Status |
 |---|---|---|---|---|
-| Secrets and key files | `main/security` | <level> | <command> | <planned> |
-| Secrets and test addresses in the built page or app | `main/environment` | <level> | <command> | <planned> |
+| Secrets and key files | `security/security` | <level> | <command> | <planned> |
+| Secrets and test addresses in the built page or app | `environment/environment` | <level> | <command> | <planned> |
 | Second term for AI outside the connector | `main/ai` | <level> | <command> | <planned> |
 | Names of storages outside the one place, storage without `_demo` counterpart | `main/mobile` | <level> | <command> | <planned> |
 | Pre-release, outdated or open versions | `main/build-logic` | <level> | <command> | <planned> |
-| Licences of dependencies | `legal/licenses` | <level> | <command> | <planned> |
-| Vulnerabilities of dependencies | `main/security` | <level> | <command> | <planned> |
+| Licences of dependencies | `business/legal`, *Licenses* | <level> | <command> | <planned> |
+| Vulnerabilities of dependencies | `security/security` | <level> | <command> | <planned> |
 | Container images and files | `main/containers` | <level> | <command> | <planned> |
-| Open ports, foreign packages | `main/operating-system` | <level> | <command> | <planned> |
+| Open ports, foreign packages | `environment/operating-system` | <level> | <command> | <planned> |
 | Format, types, static analysis | `coding/general-rules` | <level> | <command> | <planned> |
 | Shell scripts | `coding/shell` | <level> | <command> | <planned> |
 | Security of the running application | `main/standards` | <level> | <command> | <planned> |

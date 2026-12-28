@@ -13,7 +13,7 @@
 |---|---|---|
 | **Valkey** | BSD-3-Clause, under the Linux Foundation | **First choice** for new projects |
 | **Redis** up to 7.2 | BSD-3-Clause | Outdated: move to Valkey |
-| **Redis** 7.4 and later | RSALv2 or SSPLv1; from version 8 also AGPLv3 | Conflicts with `legal/licenses`: only with the user's approval |
+| **Redis** 7.4 and later | RSALv2 or SSPLv1; from version 8 also AGPLv3 | Conflicts with `business/legal`, *Licenses*: only with the user's approval |
 | Service of a cloud | Contract with the provider | Allowed; prefer the variant with Valkey |
 
 For a small project, first check whether a table in the main database or a cache inside the process is sufficient.
@@ -99,7 +99,7 @@ Continuation of Redis 7.2.4 by its community. **MUST:** follow the [documentatio
 - TLS for every connection that leaves the machine, also between replicas and in the cluster (`tls-replication yes`, `tls-cluster yes`), and port 0 for unencrypted ones. Certificates are reloaded automatically if `tls-auto-reload-interval` is set (since 9.1).
 - `enable-debug-command`, `enable-module-command` and `enable-protected-configs` stay `no`. Administration has its own user.
 - Runs without `root`, in the container with a read-only file system except for the data folder (`main/containers`). Official image `valkey/valkey` with a fixed version.
-- Password in the secret store (`main/security`), not in the command line. Data on the disk is not encrypted by Valkey: encrypt the volume. Snapshots contain everything and are protected like the main database.
+- Password in the secret store (`security/security`), not in the command line. Data on the disk is not encrypted by Valkey: encrypt the volume. Snapshots contain everything and are protected like the main database.
 
 ### Observation
 

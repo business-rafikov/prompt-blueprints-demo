@@ -48,7 +48,7 @@ New projects take **OpenSearch** or **Solr** (both Apache-2.0), unless a functio
 
 ## Elasticsearch
 
-- **Licence:** AGPL-3.0, SSPL or Elastic License 2.0 by choice; parts only under the last one. Ask the user (`legal/licenses`), and record the chosen one and which paid functions are used. The clients are Apache-2.0.
+- **Licence:** AGPL-3.0, SSPL or Elastic License 2.0 by choice; parts only under the last one. Ask the user (`business/legal`, *Licenses*), and record the chosen one and which paid functions are used. The clients are Apache-2.0.
 - State in December 2026: version 9 is current, maintenance for 8 ends in January 2027, 7 receives no corrections.
 - Security is on by default since version 8: never switch it off, not even "for development" with real data.
 - `dynamic: strict`; `match`, `multi_match` or `simple_query_string` for input of users, not `query_string`. Deep pages with `search_after` and a *point in time*, not `scroll` or `from` over 10,000.

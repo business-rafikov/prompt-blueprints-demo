@@ -1,12 +1,14 @@
+# Legal
+
 Rules that keep the owner free of legal problems. They are not legal advice; the owner decides doubtful cases.
 
-# Licenses
+## Licenses
 
 **Every project is treated as commercial software with closed source code**, also a demo, a prototype or an internal tool, because it may be sold or delivered later. Nothing may get into it that would force the owner to publish the code, pay unexpectedly, or stop selling it. If in doubt, leave it out and ask.
 
 Applies to everything that is not written for this project: libraries, tools, base images, AI models, datasets, fonts, icons, pictures, sounds, texts and pieces of code.
 
-## Which section applies
+### Which section applies
 
 What matters is whether a part is **delivered** to somebody, because most licence conditions begin there.
 
@@ -19,7 +21,7 @@ What matters is whether a part is **delivered** to somebody, because most licenc
 
 A project with several parts applies the matching section to each. Code used by several parts follows the stricter section.
 
-## Rules for all projects
+### Rules for all projects
 
 - Check the licence **before** adding something, in the original source and for the exact version. "Free" and "on GitHub" are not licences. Without a licence, use is forbidden.
 - Check transitive dependencies too, automatically where possible (`dev/automatic-checks`). Check again with every update, because licences change.
@@ -31,7 +33,7 @@ A project with several parts applies the matching section to each. Code used by 
 - **Ask the user:** every licence that neither this list nor the matching section mentions; AI models and datasets with their own terms; proprietary software, services and SDKs, even free ones.
 - Development tools that are neither delivered nor leave parts of themselves in the product may have any open source licence, also GPL. Check exceptions for generated code.
 
-## Web projects
+### Web projects
 
 The server side normally stays with the owner, so using it does not deliver it. It is still chosen as if it will be delivered: a customer may buy an installation, or the whole product may be sold. Handing over a container image is delivery too. The browser side is delivered to every visitor.
 
@@ -46,9 +48,9 @@ The server side normally stays with the owner, so using it does not deliver it. 
 - **Content management systems under GPL** (WordPress, Drupal): own extensions and themes run in the same process and are usually regarded as derived from them. On the owner's server nothing has to be published, but when delivered they come under the GPL too. Therefore choose such a system only with the user's approval, and keep valuable own logic in a separate service.
 - Before a product with separate GPL or AGPL programs is delivered to a customer, tell the user which conditions then have to be fulfilled.
 - Bundling and minifying must keep required copyright notices, for example in a file with third-party licences.
-- Fonts, scripts and maps from foreign servers have terms of use and send data about visitors: host them ourselves where the licence allows it (`main/privacy`).
+- Fonts, scripts and maps from foreign servers have terms of use and send data about visitors: host them ourselves where the licence allows it (`security/privacy`).
 
-## Mobile projects
+### Mobile projects
 
 The whole app is delivered to every user as one package, its parts are usually linked firmly together, and the app stores add their own conditions. Therefore the rules are stricter.
 
@@ -60,30 +62,30 @@ The whole app is delivered to every user as one package, its parts are usually l
 | SDKs of the platform (Apple, Google) | Ask once per SDK; record the terms |
 
 - The app has a screen with the licence texts of all included libraries, fonts and assets, generated from the real dependencies.
-- An SDK that sends data needs approval, and changes the privacy declarations in the store (`main/privacy`).
-- Audio, video and image formats: `legal/media-formats`.
+- An SDK that sends data needs approval, and changes the privacy declarations in the store (`security/privacy`).
+- Audio, video and image formats: `business/legal`, *Media formats*.
 - Included encryption can require export declarations in the stores: tell the user when it is added or changed.
 - Icons, screenshots and texts in the store follow the same rules and show no foreign apps, logos or real personal data.
 - Check the current rules of the stores before every release (`main/release`).
 
-## Origin of code
+### Origin of code
 
 - **NEVER** copy code from other repositories, articles, answers or books word for word. Write it for this project.
 - When adapting a known source, name it and its licence, ask the user, and note the source next to the code.
 - **NEVER** use leaked, decompiled or reverse-engineered material, not even as a reference.
 - Contributions from people outside the owner's organization need the user's confirmation that the rights are settled.
 
-## Names
+### Names
 
 - **NEVER** use foreign logos, brand designs or characters without approval. Names appear only as plain text, spelled as the owner spells them.
 - Before the product or a public feature gets a name, remind the user to have it checked for existing trademarks.
 - **NEVER** change the project's own licence file or copyright notices unless the user asks.
 
-# Media formats
+## Media formats
 
 Which formats for audio, video and images are permitted on the web and in mobile apps. State: December 2026. The situation changes: before the first release with media and in every legal audit (`dev/auditing`), check the current terms at the sources below.
 
-## Two different rights
+### Two different rights
 
 - **Copyright** of the program that encodes or decodes: *Licenses*.
 - **Patents** on the format itself. A free licence such as MIT or Apache-2.0 for the program does **not** settle the patents of others. "Royalty-free" means that the makers of the format demand nothing; others may still claim something.
@@ -98,7 +100,7 @@ What the product does with the format decides:
 | **Own encoder or decoder** in app, page or device | **NEVER** for formats marked "platform only", also not compiled to WebAssembly |
 | **Convert on the server** | Prefer AV1, VP9, Opus. For others use a cloud service whose contract states who pays patent fees, otherwise ask |
 
-## Video
+### Video
 
 | Format | Web | Mobile | Notes |
 |---|---|---|---|
@@ -110,7 +112,7 @@ What the product does with the format decides:
 | **MPEG-1, MPEG-2, MPEG-4 Part 2** | Only as input, to be converted | Only as input | Patents have expired or nearly so, but outdated |
 | **ProRes, DNxHD, VC-1 (WMV)** | Only as input, ask | Only as input, ask | Terms of the makers |
 
-## Audio
+### Audio
 
 | Format | Web | Mobile | Notes |
 |---|---|---|---|
@@ -122,7 +124,7 @@ What the product does with the format decides:
 | **AC-4, Dolby Atmos, DTS, MPEG-H** | **NEVER** without contract | **NEVER** without contract | Fees and trademarks |
 | **AMR** | Only as input | Only as input, platform only | Recordings of older phones |
 
-## Images
+### Images
 
 | Format | Rule |
 |---|---|
@@ -130,14 +132,14 @@ What the product does with the format decides:
 | **JPEG XL** | Allowed with a fallback, because not every browser shows it |
 | **HEIC, HEIF with HEVC** | Only as input from the camera, converted with the platform. **NEVER** deliver on the web |
 
-## Containers, streaming, protection
+### Containers, streaming, protection
 
 - **Allowed:** MP4, WebM, Ogg, Matroska, WAV, CMAF, HLS. MPEG-DASH: ask, because fees were demanded for it too.
 - **Only as input:** MOV, AVI, WMV, FLV, 3GP.
 - A container says nothing about the content: check the format of picture **and** sound inside, not the file extension.
 - **Copy protection** (Widevine, FairPlay, PlayReady) needs contracts with the makers: ask.
 
-## Usual combinations
+### Usual combinations
 
 | Purpose | First | Fallback |
 |---|---|---|
@@ -151,7 +153,7 @@ What the product does with the format decides:
 - Recordings of iPhones are often HEVC and HEIC: request the compatible form when choosing, or convert on the device before uploading.
 - Keep the original only if it is needed, and deliver only converted files.
 
-## Programs
+### Programs
 
 - **FFmpeg** is LGPL by default. With `--enable-gpl` (needed for x264 and x265) the whole program becomes GPL, and with `--enable-nonfree` it must not be passed on. Check with `ffmpeg -L` and `ffmpeg -buildconf` which version is really installed; ready packages are often GPL.
 - **Server:** FFmpeg as a separate program: LGPL version allowed, GPL version ask (*Web projects*).
@@ -161,11 +163,11 @@ What the product does with the format decides:
 - **OpenH264:** the patent fees are paid by the maker only for its own finished file, downloaded from its server, not for self-compiled code: ask.
 - For every library that plays, records or converts media, find out which formats it contains and switch off those that are not needed.
 
-## Before release
+### Before release
 
 - [ ] All formats that the product accepts, creates and delivers are in the project file, with activity and program.
 - [ ] No encoder or decoder for a "platform only" format is in the app, page or image that is delivered.
 - [ ] The user has decided all cases marked "ask", with a lawyer if users pay for video or the product is a device.
-- [ ] Rights to the content itself (music, pictures, recordings of people) are settled: *Licenses*, `main/privacy`.
+- [ ] Rights to the content itself (music, pictures, recordings of people) are settled: *Licenses*, `security/privacy`.
 
 **Sources:** [Via LA](https://www.via-la.com/) (H.264, AAC), [Access Advance](https://accessadvance.com/) (HEVC, VVC, video services), [AOMedia](https://aomedia.org/license/) (AV1), [Opus](https://opus-codec.org/license/), [MDN on media formats](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats), [formats of Android](https://developer.android.com/media/platform/supported-formats), [FFmpeg](https://ffmpeg.org/legal.html).

@@ -1,4 +1,4 @@
-# Status
+# Progress
 
 State on <date>. Status of the steps of the first version: `dev/initial-build-sequence`.
 

@@ -6,7 +6,7 @@ For systems in operation: taking over, examining, changing and repairing them. N
 
 1. Collect: addresses, access, repositories, documents, issue tracker, contacts, known problems from users, management and technicians.
 2. Start it locally and document each step (`dev/local-deployment`).
-3. Read before changing. Unusual solutions can have a reason: ask, then `main/strange-solutions`.
+3. Read before changing. Unusual solutions can have a reason: ask, then `workflow/strange-solutions`.
 4. Carry out the regular audits (`dev/auditing`, *Regular audits*), and propose stages for improvement.
 
 ## Minimum documentation
@@ -26,7 +26,7 @@ Moving data or servers, a new main version, scaling, connecting a large external
 
 ## Emergencies
 
-Follow the order of NIST SP 800-61 Rev. 3 and the instructions in `main/infrastructure`:
+Follow the order of NIST SP 800-61 Rev. 3 and the instructions in `environment/infrastructure`:
 
 1. Limit the damage first (switch off the feature, go back, isolate). Secure traces before restarting or deleting.
 2. **NEVER** experiment on production data. Repairs of data are a tested script with a trial mode (`coding/general-rules`, *Commands that change data*), after a backup and with approval.

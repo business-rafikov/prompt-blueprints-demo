@@ -43,7 +43,7 @@ Geographic information systems and products with maps as a main function: layers
 | Mapbox GL JS from version 2 | Proprietary | Account and fee |
 | **GDAL**, PROJ, GEOS | MIT; GEOS: LGPL | Convert and calculate. Optional parts of GDAL have other licences |
 | PostGIS | GPL | `data/spatial` |
-| GeoServer, QGIS Server | GPL | As a separate program, ask (`legal/licenses`) |
+| GeoServer, QGIS Server | GPL | As a separate program, ask (`business/legal`, *Licenses*) |
 | MapServer, pg_tileserv, Martin | Permissive | Check the exact version |
 | Valhalla, OSRM | MIT, BSD-2 | Routes on the own server |
 
@@ -55,7 +55,7 @@ Geographic information systems and products with maps as a main function: layers
 
 | Subject | What matters |
 |---|---|
-| **Rights to data** | Maps, databases, aerial pictures and addresses are protected. **Tracing from a foreign map is copying.** Every source has its licence in `legal/licenses` |
+| **Rights to data** | Maps, databases, aerial pictures and addresses are protected. **Tracing from a foreign map is copying.** Every source has its licence in `business/legal`, *Licenses* |
 | **OpenStreetMap (ODbL)** | Name the source visibly. A changed or mixed **database** that is made public comes under the same licence: keep own data in separate layers, and ask before mixing |
 | **Commercial map services** | Conditions often forbid storing, tracing, own databases from results, use with other maps, and use in vehicles. Coordinates from geocoding are often included |
 | **Personal data** | Position, movement, plots with owners, house fronts and high-resolution pictures can be personal (`data/data-protection`; `data/spatial`, *Geolocation*) |

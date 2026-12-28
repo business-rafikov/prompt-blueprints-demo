@@ -16,7 +16,7 @@ Files and other large contents (pictures, documents, videos, backups, exports) u
 
 - **Large files go directly** between user and storage with a signed address (*presigned URL*) that the server creates **after checking the right**: valid for minutes, for one key and one method. It works for everybody who knows it: do not log it.
 - Uploads: limit size and type **in the signature** (POST policy or signed headers), because the browser can claim anything.
-- **States:** requested → uploaded → checked → available. Files arrive in a separate area; only after checking real type, size, malware and pictures (`main/security`, *Input*) do they get into the final one.
+- **States:** requested → uploaded → checked → available. Files arrive in a separate area; only after checking real type, size, malware and pictures (`security/security`, *Input*) do they get into the final one.
 - Large files in parts (*multipart*), which can continue after an interruption. Verify with a checksum.
 - Foreign files are delivered from a **separate domain** with `Content-Disposition: attachment`, the stored type and `X-Content-Type-Options: nosniff`, because HTML and SVG would otherwise run as part of our page.
 - Public files through a distribution network with long caching, because their key changes with the content.
@@ -61,7 +61,7 @@ Files and other large contents (pictures, documents, videos, backups, exports) u
 | **SeaweedFS** | Apache-2.0 | Many small files, one to several servers |
 | **RustFS** | Apache-2.0 | Similar to MinIO; still young: test thoroughly |
 | **Ceph** (RADOS Gateway) | LGPL | Large installations with own staff |
-| **Garage** | AGPL-3.0 | Small, distributed installations; only with approval (`legal/licenses`) |
+| **Garage** | AGPL-3.0 | Small, distributed installations; only with approval (`business/legal`, *Licenses*) |
 
 - For one server without the need for this interface, a folder outside the web root is sufficient, behind an own class with the same functions, so that a change remains possible.
 - The administration page and the interface are not reachable from the internet; standard passwords are changed before the first start.

@@ -31,7 +31,7 @@ Choose the smallest image that is maintained reliably and in which the software 
 | **Chiselled Ubuntu** | The same, if the software needs Ubuntu packages | Made with Chisel from parts of Ubuntu packages; support as for Ubuntu |
 | **Slim** (`debian:…-slim`, `python:…-slim`) | The usual choice if packages must be installed | Normal C library (`glibc`), high compatibility |
 | **Alpine** | Small images if everything is tested with it | Other C library (`musl`): differences in finished binaries, speed and name resolution. `main` is maintained for about 2 years, `community` only until the next version |
-| **Ubuntu** | Software that is supported only there | `main/operating-system`, and *Delivering images* below |
+| **Ubuntu** | Software that is supported only there | `environment/operating-system`, and *Delivering images* below |
 | **Hardened images** of a vendor | Requirements on time until correction | Read licence, price and support terms |
 
 - Separate images for building and running: build in a full image, run in a minimal one with the **same** C library.
@@ -42,9 +42,9 @@ Choose the smallest image that is maintained reliably and in which the software 
 
 **Delivering images**
 
-- Handing over an image is a delivery of **every** program in it (`legal/licenses`), including the obligations of GPL packages of the distribution.
+- Handing over an image is a delivery of **every** program in it (`business/legal`, *Licenses*), including the obligations of GPL packages of the distribution.
 - Canonical's policy requires an agreement for distributing modified versions of Ubuntu under its trademarks, and whether an image with our application is one is not clear. Before images based on Ubuntu are delivered or published, the user clarifies this. Otherwise use Debian, distroless on Debian, or Alpine, or let the customer build the image.
-- Images with packages from Ubuntu Pro: `main/operating-system`, *Ubuntu Pro*.
+- Images with packages from Ubuntu Pro: `environment/operating-system`, *Ubuntu Pro*.
 
 ## Rules for every container
 
@@ -84,5 +84,5 @@ The rules apply to Podman and Docker, also in development.
 - The socket is **NEVER** opened over a network without TLS and client certificates, and never given to a container. Membership in the group `docker` equals `root`: only for accounts that may have it.
 - Published ports go past the usual firewall rules of the host (`ufw`, `firewalld`). Bind them to a certain address and test from outside which ports are open.
 - Keep the engine and `runc` or `containerd` up to date, because known break-outs concern them.
-- Docker Desktop has its own licence terms and is paid for larger companies: ask the user first (`legal/licenses`). Podman Desktop is a free alternative.
+- Docker Desktop has its own licence terms and is paid for larger companies: ask the user first (`business/legal`, *Licenses*). Podman Desktop is a free alternative.
 - Record in the project file which part needs Docker, why, and when this is examined again.

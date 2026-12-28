@@ -31,7 +31,7 @@
 ## Security
 
 - **HTTP server:** never `http.ListenAndServe` directly. Own `http.Server` with `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`, `IdleTimeout`; `http.MaxBytesReader` for the body; clean stopping with `Shutdown`.
-- **HTTP client:** never `http.DefaultClient`, which has no time limit. Reuse one client, close the body, limit the amount read. Foreign addresses: check the target when connecting (`main/security`).
+- **HTTP client:** never `http.DefaultClient`, which has no time limit. Reuse one client, close the body, limit the amount read. Foreign addresses: check the target when connecting (`security/security`).
 - `http.CrossOriginProtection` against changing requests from foreign pages if cookies are used.
 - `html/template` for HTML, never `text/template`. SQL only with parameters. `exec.CommandContext` with a list of arguments, no shell.
 - **Files with foreign names** through `os.Root`, which does not permit leaving the folder.

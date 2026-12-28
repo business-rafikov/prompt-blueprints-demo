@@ -1,6 +1,6 @@
 # Data protection
 
-How databases, files and programs fulfil the data protection laws of the countries where the product is used. Read together with `main/privacy`, which holds the technical rules for every project.
+How databases, files and programs fulfil the data protection laws of the countries where the product is used. Read together with `security/privacy`, which holds the technical rules for every project.
 
 **This is not legal advice.** The agent builds the functions, collects facts and names gaps. The user decides about countries, purpose, legal basis, periods and contracts, with a lawyer or data protection officer where the risk is high.
 
@@ -47,11 +47,11 @@ Free text, uploaded files, logs and backups contain personal data too, even if n
 
 | Principle (Article 5) | What it means for the schema and the code |
 |---|---|
-| **Purpose** | Every field with personal data has a purpose in the inventory (`main/privacy`). A new purpose for existing data needs a decision first |
+| **Purpose** | Every field with personal data has a purpose in the inventory (`security/privacy`). A new purpose for existing data needs a decision first |
 | **As little as possible** | Year instead of date of birth, country instead of address, yes or no instead of the document. Optional fields may really stay empty |
 | **Correct** | Data can be corrected, also in copies |
 | **Limited in time** | Every table has a period and a job that deletes (*Deletion*) |
-| **Protected** | `main/security`; rights by role, separate accounts of the database |
+| **Protected** | `security/security`; rights by role, separate accounts of the database |
 | **Provable** | Decisions, consents and carried-out deletions are recorded |
 
 - **Data protection by design and by default (Article 25):** new fields are not visible, not exported and not passed on until somebody decides otherwise.
@@ -152,7 +152,7 @@ A breach is not only theft: also a lost backup, a wrong recipient, data that was
 
 | Document | When | Where |
 |---|---|---|
-| Record of processing activities (Article 30) | Practically always, because the exception for fewer than 250 employees does not cover regular processing | Built from the inventory in `main/privacy` |
+| Record of processing activities (Article 30) | Practically always, because the exception for fewer than 250 employees does not cover regular processing | Built from the inventory in `security/privacy` |
 | Weighing of interests | For each purpose with legitimate interest | Project file |
 | **Impact assessment** (Article 35) | **Before** building: large amounts of special categories, systematic observation, evaluation of people, new technology with high risk; lists of the authorities | Prepared by the agent, decided by the user |
 | Contracts with providers | Each provider | Outside the repository; the project file names place and date |

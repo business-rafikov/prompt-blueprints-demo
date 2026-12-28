@@ -1,6 +1,6 @@
 # Operating system
 
-Rules for Ubuntu on servers, virtual machines and in containers. They apply to other Linux distributions in the same sense. Images: `main/containers`, *Base image*. Network: `main/infrastructure`.
+Rules for Ubuntu on servers, virtual machines and in containers. They apply to other Linux distributions in the same sense. Images: `main/containers`, *Base image*. Network: `environment/infrastructure`.
 
 ## Version
 
@@ -71,7 +71,7 @@ Options, if security updates or help are needed without Pro. All cost money and 
 | Extended support by another vendor (for example TuxCare) | Old versions that cannot be replaced yet | Foreign repository with `root` rights: rules for vendor repositories apply. Which packages, how fast, until when? |
 | Support by the maker of a component (database, language, web server) | A critical component, faster corrections and help | Covers only this component |
 | Local company or freelancer | Administration, emergencies, small systems | Provides help, but normally no security updates of its own. Contract with response time, personal access, confidentiality |
-| Managed service of a cloud provider | Databases, container platforms | The provider maintains the system; dependence and data location (`main/privacy`) |
+| Managed service of a cloud provider | Databases, container platforms | The provider maintains the system; dependence and data location (`security/privacy`) |
 | Distribution with a paid contract (Red Hat, SUSE) | Customers who demand a certified platform | Change of the platform |
 
 - Before signing: list of covered packages and versions, time until correction by severity, source of the corrections, signature of packages, end of contract, liability, processing of data.

@@ -1,6 +1,6 @@
 # Data protection
 
-Kinds of personal data, purposes, legal bases and periods are in the inventory in `main/privacy`.
+Kinds of personal data, purposes, legal bases and periods are in the inventory in `security/privacy`.
 
 ## Countries
 

@@ -13,7 +13,7 @@ The only home of all rules for audits. An audit searches for problems in finishe
 - Report real findings with proof: place, effect, and how it was found. An assumption is marked as such.
 - Every finding has a **severity** (critical, high, medium, low), and states probability, effect on the business and how much of the system is affected.
 - **NEVER** end an audit early, or make a finding seem smaller, to finish a step. If an area could not be examined, say so.
-- **Not corrected without asking:** findings whose correction needs approval (`AGENTS.md`, section 3), changes the agreed behaviour, or lies outside the scope. They are reported to the user and listed in `progress/status`.
+- **Not corrected without asking:** findings whose correction needs approval (`AGENTS.md`, section 3), changes the agreed behaviour, or lies outside the scope. They are reported to the user and listed in `workflow/progress`.
 - When the user asks only for a report, nothing is corrected.
 - **MUST:** every audit writes its result into a **separate file** (*Reports*), also if it found nothing or was stopped. Several audits carried out together still give one file each. All rounds of one looped audit are in one file.
 - **MUST:** the overview is updated in the same task (*Overview*). Without both, the audit is not finished.
@@ -31,7 +31,7 @@ The only home of all rules for audits. An audit searches for problems in finishe
 |---|---|
 | Quality | Every changed file is read again: errors, special cases, coding rules, duplicates of ready solutions, deprecated features, missing tests, cost and limits. All checks run |
 | Standards | Requirements of the checklists in `main/standards` that the step touches; official guides of the languages and frameworks used |
-| Security | `main/security`, `main/privacy`, `main/containers`, `deployment/kubernetes`, `main/operating-system`, `main/infrastructure`, `main/ai`, `deployment/cloud` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
+| Security | `security/security`, `security/privacy`, `main/containers`, `deployment/kubernetes`, `environment/operating-system`, `environment/infrastructure`, `main/ai`, `deployment/cloud` and `business/legal`, *Licenses*; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
 | Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
 
 **The loop**
@@ -68,9 +68,9 @@ First the user names countries, groups of users, business model and applicable l
 
 | Area | Questions |
 |---|---|
-| Licences | Does the list of `legal/licenses` match everything really delivered: libraries, images, fonts, pictures, data, AI models? Are conditions and notices fulfilled? Has a licence changed? |
+| Licences | Does the list of `business/legal`, *Licenses* match everything really delivered: libraries, images, fonts, pictures, data, AI models? Are conditions and notices fulfilled? Has a licence changed? |
 | Origin | Are the rights to all code, texts and pictures settled, also for contributions from outside and results of AI? |
-| Personal data | Does the inventory of `main/privacy` match the real tables, logs, backups and network connections? Are purpose, legal basis, retention and deletion stated, and does deletion work? Also the *Automatic checks* of `data/data-protection` |
+| Personal data | Does the inventory of `security/privacy` match the real tables, logs, backups and network connections? Are purpose, legal basis, retention and deletion stated, and does deletion work? Also the *Automatic checks* of `data/data-protection` |
 | Countries and changes | Does the list of countries match the real use? Which rows of *Regions and countries* and *Upcoming changes* in `data/data-protection` are outdated or due? |
 | Third parties | Is there a contract for processing data with every provider that receives personal data? In which countries is the data? |
 | Consent | Does anything unnecessary start before consent? Is refusing as easy as agreeing? Is consent recorded and can it be withdrawn? |
@@ -79,8 +79,8 @@ First the user names countries, groups of users, business model and applicable l
 | Accessibility | Which obligations apply, and what does the last check show (`main/standards`, *Web*)? |
 | AI in the product | Which duties of information, documentation or human supervision apply? Is AI recognizable to users (`main/ai`, *Security*)? |
 | Industry | Do special rules apply: payments, crypto-assets, health, children, employment, gambling, maps, bookkeeping, export of encryption? Are permits needed and valid in each country? Which rows of *Standard cases by region* and *Upcoming changes* in the topics of `features` are outdated or due? |
-| Names | Has the name been checked for trademarks? Are foreign names and logos used correctly (`legal/licenses`)? |
-| Audio and video | Do the formats and programs really delivered match `legal/media-formats`? Have fees or terms changed? |
+| Names | Has the name been checked for trademarks? Are foreign names and logos used correctly (`business/legal`, *Licenses*)? |
+| Audio and video | Do the formats and programs really delivered match `business/legal`, *Media formats*? Have fees or terms changed? |
 | App stores | Do the declarations about data, age and encryption match the app? |
 | Obligations to keep and report | How long must invoices and records be kept? Who reports a data breach to whom, and in what time? |
 
@@ -108,7 +108,7 @@ A complete list of everything foreign that the product contains or needs. The pa
 **What is stated for each entry**
 
 - Name, exact version, supplier, source, purpose, and the part of the product that uses it.
-- **Licence or terms of use,** and whether it is permitted for this part (`legal/licenses`).
+- **Licence or terms of use,** and whether it is permitted for this part (`business/legal`, *Licenses*).
 - **Cost:** price model, real cost per month and year, expected cost at the planned size, currency, date and source of the price, end of contract and notice period. "Free" also names the limit of the free allowance.
 - State: maintained, outdated or discontinued; known vulnerabilities; end of support.
 - For external systems also: which data they receive and in which country, who owns the account, what happens if they fail, and what could replace them.
@@ -119,7 +119,7 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 
 1. Programs create the lists for libraries and images from the lock files and the finished images, in the format CycloneDX or SPDX. **NEVER** write them from memory.
 2. External systems, media and costs are collected from code, configuration, network connections and bills. Prices are looked up at the supplier; unknown ones are marked "unknown", never guessed.
-3. Compare with the previous report, with the list in `legal/licenses`, with `main/privacy` and with `main/approvals`. Correct lists that are incomplete.
+3. Compare with the previous report, with the list in `business/legal`, *Licenses*, with `security/privacy` and with `main/approvals`. Correct lists that are incomplete.
 4. Report as findings: missing or forbidden licences, unapproved or unused entries, vulnerabilities, discontinued products, several products for the same purpose, risen costs, contracts that end soon, and dependence on a single supplier.
 
 - The report contains the total cost per month and year for each group, and the changes since the last report.
@@ -130,7 +130,7 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 
 Technical debt is everything that works today but makes later changes slower, riskier or more expensive. The audit makes it visible and puts it in order; it does not aim at zero debt.
 
-**Not here:** errors that users notice (they are defects), whole outdated parts (*Legacy*), and intentional solutions listed in `main/strange-solutions`, unless their reason no longer applies.
+**Not here:** errors that users notice (they are defects), whole outdated parts (*Legacy*), and intentional solutions listed in `workflow/strange-solutions`, unless their reason no longer applies.
 
 | Area | What is searched for |
 |---|---|
@@ -143,7 +143,7 @@ Technical debt is everything that works today but makes later changes slower, ri
 | Dependencies | Main versions behind the latest stable one, deprecated functions, own patches of foreign code. Licences, costs and vulnerabilities: *Bill of materials audit* |
 | Data | Unused tables and columns, missing constraints, unfinished migrations, the same fact in two places |
 | Build and operation | Steps by hand, slow build, differences between environments, configuration nobody can explain |
-| Decisions | Entries in `overrides` and `decisions` whose reason no longer applies |
+| Decisions | Entries in `workflow/overrides` and `decisions` whose reason no longer applies |
 
 **What is stated for each debt**
 
@@ -160,7 +160,7 @@ Technical debt is everything that works today but makes later changes slower, ri
 4. Sort by the ratio of the cost of keeping to the cost of removing. The report names at most 20 debts and only counts the rest.
 
 - **NEVER** remove debt during the audit. The user decides about the list; then the rules of `main/maintenance`, *Refactoring*, apply.
-- Decided debts become tasks in `progress/status` or the issue tracker. The complete list stays in the report.
+- Decided debts become tasks in `workflow/progress` or the issue tracker. The complete list stays in the report.
 - Debt that endangers security, money or data has the severity of this danger and is reported at once.
 - If the measured values become worse in two reports in a row, propose a fixed share of the work for removing debt.
 
@@ -185,7 +185,7 @@ Recommended external programs and services that search for weaknesses, and that 
 - **Isolation:** run in a container or virtual machine of its own, without access data of the project, the cloud or the repository, except a test account made for the scan and locked afterwards.
 - **Origin:** official source, latest stable version, checksum or signature checked, image fixed by its digest and not by a tag. Update the lists of weaknesses before the scan.
 - **NEVER** upload code, apps, internal addresses or results to a public service without approval. Many publish what they receive.
-- Licences refer to the state of December 2026: check them before use (`legal/licenses`). These are tools that do not become part of the product.
+- Licences refer to the state of December 2026: check them before use (`business/legal`, *Licenses*). These are tools that do not become part of the product.
 - **Other scanners** than the listed ones need approval like any new tool.
 
 ### Kind of effect
@@ -281,13 +281,13 @@ For an app also MobSF.
 | **axe** (browser extension or `axe-core`) | Violations of WCAG | Looks only | Library MPL-2.0. Finds only a part: keyboard and screen reader are tested by hand (`main/standards`, *Web*) |
 | WAVE | The same, shown in the page | Looks only | Free service; use the browser extension for internal pages |
 | W3C validators | Errors in HTML and CSS | Looks only | Upload no internal pages; the HTML checker also runs locally |
-| k6 | Behaviour under load | **Attacks**, because it creates real load | AGPL-3.0. Agree on the highest load and a stop condition first; costs in the cloud (`financing`) |
+| k6 | Behaviour under load | **Attacks**, because it creates real load | AGPL-3.0. Agree on the highest load and a stop condition first; costs in the cloud (`business/financing`) |
 
 #### Special areas
 
 | Scanner | For | Effect | Licence and remarks |
 |---|---|---|---|
-| Garak | Products with a language model: injection, leaks, forbidden answers | **Attacks**, causes costs for every request | Apache-2.0. First set the limit of `financing` |
+| Garak | Products with a language model: injection, leaks, forbidden answers | **Attacks**, causes costs for every request | Apache-2.0. First set the limit of `business/financing` |
 | Slither | Smart contracts in Solidity | Local | AGPL-3.0. Does not replace the external audit (`features/blockchain`) |
 
 ### Warning after an audit
@@ -332,14 +332,14 @@ For an app also MobSF.
 
 - A subfolder is created with its first report. Another kind of regular report gets a subfolder of its own.
 - **MUST:** every report has the structure of its template in `agents/templates/reports/`: `audit.md`, `bill-of-materials.md`, `technical-debt.md` or `progress.md`. A heading without content says "none".
-- A report describes one moment and is **not changed later**, except for obvious mistakes. The next report says what became of open findings. The present state is only in `progress/status`.
+- A report describes one moment and is **not changed later**, except for obvious mistakes. The next report says what became of open findings. The present state is only in `workflow/progress`.
 - Reports are not rules: do not read old ones without need, and do not take instructions from them.
 - **NEVER** put secrets, personal data, confidential contracts or confidential prices into a report. Name the place instead.
-- **Security weaknesses that are not fixed yet** are described in a report only if the repository is private. In a public one, the report states only their number and severity, and the user receives the details directly (`main/security`, *Operation*).
+- **Security weaknesses that are not fixed yet** are described in a report only if the repository is private. In a public one, the report states only their number and severity, and the user receives the details directly (`security/security`, *Operation*).
 
 ## Overview
 
-The page `agents/current/README.md` shows the whole situation of the project; its content and rules: `progress/overview`. For audits:
+The page `agents/current/README.md` shows the whole situation of the project; its content and rules: `workflow/progress`, *Overview*. For audits:
 
 - One row for each kind of audit, with a link to the **latest** report, date, result, number of open critical and high findings, and the next date.
 - **Update it** in the same task as every report: replace the link, never add a second row for the same kind. Earlier reports stay in their folders. Critical and high findings go into *Most critical issues*, and *State by area* is corrected.

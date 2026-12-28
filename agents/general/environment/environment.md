@@ -1,6 +1,6 @@
 # Environment
 
-How a web application or mobile app gets the values that differ between **development, testing and production**: `.env` files, properties files, environment variables and build settings. What belongs in the configuration at all: `main/build-logic`, *Configuration*. Secrets: `main/security`.
+How a web application or mobile app gets the values that differ between **development, testing and production**: `.env` files, properties files, environment variables and build settings. What belongs in the configuration at all: `main/build-logic`, *Configuration*. Secrets: `security/security`.
 
 ## The most important distinction
 
@@ -87,4 +87,4 @@ Secrets that arise in the app, such as a login, are in the Keychain or Keystore 
 
 ## If a secret was in a file, app or git
 
-Replace it at the provider **first** (`main/security`, *Secrets*). A new version of the app or deleting the file does not help, because old versions and the git history remain.
+Replace it at the provider **first** (`security/security`, *Secrets*). A new version of the app or deleting the file does not help, because old versions and the git history remain.

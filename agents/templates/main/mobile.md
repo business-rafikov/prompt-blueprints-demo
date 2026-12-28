@@ -7,7 +7,7 @@
 
 ## Languages of the demo content
 
-All languages of the list in `agents/general/main/mobile.md`. Other choice of the user: <none, or row in `overrides`>
+All languages of the list in `agents/general/main/mobile.md`. Other choice of the user: <none, or row in `workflow/overrides`>
 
 | Language | Complete | Checked by a native speaker on | Delivered with the app or loaded |
 |---|---|---|---|

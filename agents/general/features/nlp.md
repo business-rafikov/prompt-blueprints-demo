@@ -11,7 +11,7 @@ Natural language processing: how human language is handled **by the product**: s
 | *Languages* | 116 languages with tools and special features |
 | *Tests* | What must be proven for each language |
 
-Read only the parts for the languages of the project (`main/i18n-l10n`, *Languages*). State of the libraries: December 2026. Check version, maintenance and licence before use (`main/build-logic`, *Versions*; `legal/licenses`).
+Read only the parts for the languages of the project (`main/i18n-l10n`, *Languages*). State of the libraries: December 2026. Check version, maintenance and licence before use (`main/build-logic`, *Versions*; `business/legal`, *Licenses*).
 
 ## Principles
 
@@ -49,7 +49,7 @@ Read only the parts for the languages of the project (`main/i18n-l10n`, *Languag
 7. **Stop words** are normally kept, because phrases such as names need them; modern ranking (BM25) already gives them little weight.
 8. **Search additions:** second field without accents, synonyms, typing errors (n-grams, edit distance), input in Latin letters (transliteration), vectors for search by meaning.
 
-Limits for length and time apply to every step, because foreign texts can be very long and patterns very slow (`main/security`, *Input*).
+Limits for length and time apply to every step, because foreign texts can be very long and patterns very slow (`security/security`, *Input*).
 
 ## Libraries
 
@@ -68,7 +68,7 @@ Limits for length and time apply to every step, because foreign texts can be ver
 
 - **Browser and app:** load dictionaries and models only for the language used, with a stated maximum size. Large dictionaries and lemmas belong on the server.
 - **The device and the server separate differently.** If both write into one index or compare results, one of them decides.
-- Texts for processing by foreign services: `main/privacy`.
+- Texts for processing by foreign services: `security/privacy`.
 - Do not start new work with libraries that receive no more updates. In December 2026 these included kuromoji for JavaScript, pkuseg (use spacy-pkuseg) and TinySegmenter; jieba for Python is widely used, but its last version is from 2020.
 
 ### Databases and search engines
@@ -85,7 +85,7 @@ Limits for length and time apply to every step, because foreign texts can be ver
 | **Typesense** | Setting `locale` per field | Uses ICU |
 
 - One field per language, or one index per language. Not one stemmer for everything.
-- Licences differ and some limit commercial use: check them (`legal/licenses`).
+- Licences differ and some limit commercial use: check them (`business/legal`, *Licenses*).
 
 ## Languages without a ready library
 

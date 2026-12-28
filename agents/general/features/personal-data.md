@@ -1,6 +1,6 @@
 # Personal data
 
-Functions with which people see and control their data: account, profile, consent, export, deletion, and work of employees with the data of others. **The law, legal bases and storage are in `data/data-protection`, the technical basis in `main/privacy`, login in `main/security`.** Here is only how the functions behave. Shared rules: `features/general-rules`, *Regulated areas*.
+Functions with which people see and control their data: account, profile, consent, export, deletion, and work of employees with the data of others. **The law, legal bases and storage are in `data/data-protection`, the technical basis in `security/privacy`, login in `security/security`.** Here is only how the functions behave. Shared rules: `features/general-rules`, *Regulated areas*.
 
 ## Collecting
 

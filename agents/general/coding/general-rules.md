@@ -54,12 +54,12 @@ Apply to every language and framework. Before writing code, read `coding/generat
 - Follow the style of the surrounding code and the configured formatter. The formatter decides about layout.
 - One function does one thing. At most 3 nested levels of conditions, loops and `try`; return early and extract functions instead.
 - **NEVER** pack unreadable text into one line or constant. Long definitions get one item per line, in groups.
-- Comments explain **why**, not what. Intentional solutions that look wrong: `main/strange-solutions`. No commented-out code. A `TODO` names what is missing and is also in `progress/status`.
+- Comments explain **why**, not what. Intentional solutions that look wrong: `workflow/strange-solutions`. No commented-out code. A `TODO` names what is missing and is also in `workflow/progress`.
 - Code, comments and identifiers are in English.
 
 ## Names
 
-Names say what something means in the terms of `main/product`: one word for one thing in code, UI and documents. No abbreviations except common ones. The writing (`camelCase`, `snake_case`) follows the language.
+Names say what something means in the terms of `business/product`: one word for one thing in code, UI and documents. No abbreviations except common ones. The writing (`camelCase`, `snake_case`) follows the language.
 
 **Functions and methods** begin with a verb that says what happens, also in tests and scripts:
 
@@ -103,7 +103,7 @@ A new naming rule is applied to existing code in a separate `refactor` commit, n
 
 - **NEVER** write code that repairs, guesses or partly uses a broken result, such as incomplete JSON or a damaged file. It is an error: reject it with a clear message. Repairs hide the cause and can produce wrong data that looks right.
 - Removing surrounding spaces or accepting several documented formats is not a repair.
-- An exception needs the user's approval, is limited to one place, and is explained in `main/strange-solutions`.
+- An exception needs the user's approval, is limited to one place, and is explained in `workflow/strange-solutions`.
 
 ## Commands that change data
 
@@ -116,10 +116,10 @@ A new naming rule is applied to existing code in a separate `refactor` commit, n
 ## Size
 
 - Agree on a limit of lines per class or file in the project file (starting value: 500). Above it, new code goes into a new unit, and splitting is proposed.
-- Small improvements within the touched functions belong to the task; larger ones are recorded in `progress/status` and proposed (`main/maintenance`, *Refactoring*).
+- Small improvements within the touched functions belong to the task; larger ones are recorded in `workflow/progress` and proposed (`main/maintenance`, *Refactoring*).
 
 ## Economy
 
 - No code for imagined future needs, no layer with a single trivial use, no unused parameters.
 - Remove code that a change makes unused. Other dead code is only reported.
-- **NEVER** copy code from outside without checking its licence (`legal/licenses`).
+- **NEVER** copy code from outside without checking its licence (`business/legal`, *Licenses*).

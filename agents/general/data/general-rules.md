@@ -17,11 +17,11 @@ Apply to every kind of storage. Every other file in this area, also in `agents/c
 
 ## Life of the data
 
-- For each kind of data, state its lifecycle: who creates it, how long it is kept, what deletes it, whether it is in the backup. Personal data: `main/privacy`, `data/data-protection`.
+- For each kind of data, state its lifecycle: who creates it, how long it is kept, what deletes it, whether it is in the backup. Personal data: `security/privacy`, `data/data-protection`.
 - Data that grows without limit (events, logs, history) has a plan from the start: division by time, summary, archive, deletion.
 - Deleted by mistake: important records are first marked, with a way to restore them and a date for the real deletion. Data that must be deleted by law is an exception.
 
 ## Protection
 
 - **NEVER** delete, overwrite or change production data without the user's approval for exactly this action and a verified backup.
-- Backups: `main/infrastructure`, *Backups*.
+- Backups: `environment/infrastructure`, *Backups*.

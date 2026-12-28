@@ -1,6 +1,6 @@
 # React
 
-The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` apply too. **MUST:** follow the official [Rules of React](https://react.dev/reference/rules) and the documentation on react.dev for the installed version. Interface: `main/ui`. Security: `main/security`, *Web*.
+The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` apply too. **MUST:** follow the official [Rules of React](https://react.dev/reference/rules) and the documentation on react.dev for the installed version. Interface: `main/ui`. Security: `security/security`, *Web*.
 
 ## Basics
 
@@ -41,7 +41,7 @@ The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` appl
 ## Security
 
 - React escapes text, but not everything: `dangerouslySetInnerHTML` only with a maintained sanitizer (for example DOMPurify) in one place of the project. Foreign addresses in `href` and `src` are checked (`https:` and permitted others, never `javascript:`). No foreign objects as props (`{...data}`).
-- Variables of the build with a public prefix are visible to everyone: `main/environment`, *Web applications*.
+- Variables of the build with a public prefix are visible to everyone: `environment/environment`, *Web applications*.
 - **Server Functions are public endpoints:** every call checks login, right and input, even if no button leads to it. Bound and hidden values come from the user too.
 - Code and data for the server are marked with `server-only`. Only the needed fields go to Client Components, because all props are visible in the browser.
 - **Server Components had critical weaknesses in December 2025 (CVE-2025-55182 and following).** Keep React and the framework at the newest corrected version and watch their security announcements, also if no Server Functions are used.

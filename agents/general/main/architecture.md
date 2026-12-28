@@ -93,9 +93,9 @@ After this, compare with the measurement. If the aim was not reached, clarify wh
 - **Finding and distributing:** calls go to a name, and the platform distributes them among healthy instances. No addresses in code. With long connections (gRPC, HTTP/2) distribute each request, not only the connection.
 - **Call or event:** a call if the answer is needed at once, otherwise an event. At most two calls in a row wait for each other. Ten services in a row with 99.9 % each reach only 99 %.
 - The whole time limit is passed on: a service does not work longer than the caller waits. Repeating happens at one level only, otherwise few failures become a flood.
-- **A failed service reduces the function, not the whole product:** for each call it is written what the user sees then (`main/workflow`).
+- **A failed service reduces the function, not the whole product:** for each call it is written what the user sees then (`workflow/workflow`).
 - **Contracts:** released services change at different times. Every version works with the previous one of its neighbours: first extend, then switch, then remove. Contract tests run in CI of both sides.
-- **Security:** the internal network is not trusted. Every service proves its identity (mTLS or short-lived tokens), checks rights itself, and passes on the identity of the user, not only its own. Users reach only the gateway (`main/security`, `main/infrastructure`).
+- **Security:** the internal network is not trusted. Every service proves its identity (mTLS or short-lived tokens), checks rights itself, and passes on the identity of the user, not only its own. Users reach only the gateway (`security/security`, `environment/infrastructure`).
 - **Each service is delivered alone,** with its own pipeline, version and responsible person. If several must be released together, they are one service in reality.
 - One identifier per request through all calls, events and logs. Alarms on error rate, response time and backlog for each service.
 - The whole can still be started on one computer, or single services with imitations of the others that pass the contract tests (`dev/local-deployment`).
@@ -113,7 +113,7 @@ After this, compare with the measurement. If the aim was not reached, clarify wh
 
 - Only the latest stable versions: `main/build-logic`, *Versions*.
 - Ready solutions before own code, and no deprecated features: `coding/generated-code`.
-- **NEVER** implement own cryptography, password storage or session handling (`main/security`).
+- **NEVER** implement own cryptography, password storage or session handling (`security/security`).
 
 ## Interfaces
 
@@ -123,7 +123,7 @@ After this, compare with the measurement. If the aim was not reached, clarify wh
 
 - Every call over a network has a timeout. Retry only what is safe to repeat, a limited number of times, with growing pauses.
 - After repeated failures, a foreign service is not called for some time (*circuit breaker*). Its slowness must not use up all connections (separate limits).
-- Decide for every external dependency what happens when it is unavailable, and write it into `main/workflow`.
+- Decide for every external dependency what happens when it is unavailable, and write it into `workflow/workflow`.
 - Never swallow an error silently. Never leave half-written data: use transactions, or write to a temporary place and swap.
 - Long work runs in the background, can be interrupted and can be started again without damage.
 

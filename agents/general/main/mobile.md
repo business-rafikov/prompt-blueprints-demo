@@ -4,11 +4,11 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 
 | Subject | Topic |
 |---|---|
-| Environments, identifiers, values and keys in the app | `main/environment`, *Mobile apps* |
-| Security (OWASP MASVS) | `main/standards`, *Security checklists*; `main/security` |
+| Environments, identifiers, values and keys in the app | `environment/environment`, *Mobile apps* |
+| Security (OWASP MASVS) | `main/standards`, *Security checklists*; `security/security` |
 | Code | `coding/frameworks/android`, `coding/frameworks/react-native`, for other languages `coding/general-rules` |
 | Interface, accessibility | `main/ui` |
-| Audio, video, pictures | `legal/media-formats` |
+| Audio, video, pictures | `business/legal`, *Media formats* |
 | Texts in many languages | `main/i18n-l10n`, `features/nlp` |
 
 ## Demo profile
@@ -89,9 +89,9 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 - Some records mix languages on purpose: Latin names in Arabic text, English terms in Japanese, emoji.
 - **Quality:** texts from a model are marked as unchecked until a native speaker has read them (`main/i18n-l10n`, *Localization*). Lingala, Malagasy and Amharic are checked first, because models make more mistakes there. No text goes into pictures for the store unchecked.
 - **Size:** texts are stored for each language separately. If all together exceed the limit in the project file, English and the language of the device are delivered with the app, and the others are loaded when chosen; the choice then shows the size.
-- Fonts: if the device has none for a script, the app brings a permitted one (`legal/licenses`).
+- Fonts: if the device has none for a script, the app brings a permitted one (`business/legal`, *Licenses*).
 - **An automatic check** compares all languages with English: same records and fields, nothing empty, nothing left in English by mistake, correct script, placeholders complete.
-- Fewer or other languages only by the user's decision, recorded in `overrides`.
+- Fewer or other languages only by the user's decision, recorded in `workflow/overrides`.
 
 #### Choosing the language
 
@@ -113,7 +113,7 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 ### In the published app
 
 - **MUST:** the demo profile is part of the published version, with all its functions: for customers before registration, for training, for pictures in the store, and for the examiners of the stores.
-- It is not an environment: development, testing and production (`main/environment`) are separate apps, and each has both profiles.
+- It is not an environment: development, testing and production (`environment/environment`) are separate apps, and each has both profiles.
 - The demo data does not enlarge the app beyond the size stated in the project file.
 
 ### Tests

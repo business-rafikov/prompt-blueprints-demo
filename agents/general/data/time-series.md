@@ -35,7 +35,7 @@ Many measured values with a time: sensors, prices, usage, technical metrics. Obs
 ## PostgreSQL, TimescaleDB
 
 - **PostgreSQL alone:** partitions by time (`PARTITION BY RANGE`), created in advance by a job, with an alarm if one is missing. `BRIN` index on time if rows arrive in order.
-- **TimescaleDB:** the core is Apache-2.0. Compression, continuous summaries and automatic deletion are under the **Timescale Licence**: it forbids competing database services, and many clouds do not provide these functions. Use only the Apache part, or ask the user for an exception (`legal/licenses`).
+- **TimescaleDB:** the core is Apache-2.0. Compression, continuous summaries and automatic deletion are under the **Timescale Licence**: it forbids competing database services, and many clouds do not provide these functions. Use only the Apache part, or ask the user for an exception (`business/legal`, *Licenses*).
 - Choose the size of a time section (*chunk*) so that the active one with its indexes fits into memory.
 
 ## Prometheus and compatible

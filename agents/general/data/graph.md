@@ -44,7 +44,7 @@ For networks of pipes, cables, roads or devices, the graph describes what is con
 
 ## Neo4j
 
-- **Licence:** the Community Edition is GPLv3, runs on a single server, and lacks fine-grained rights and backup during operation; Enterprise needs a contract. Ask the user (`legal/licenses`, *Web projects*). Licence of the driver: Apache-2.0.
+- **Licence:** the Community Edition is GPLv3, runs on a single server, and lacks fine-grained rights and backup during operation; Enterprise needs a contract. Ask the user (`business/legal`, *Web projects*). Licence of the driver: Apache-2.0.
 - Query language Cypher, increasingly according to the standard GQL (ISO/IEC 39075). State the version of Cypher used.
 - `MERGE` only together with a uniqueness constraint, otherwise simultaneous requests create doubles. Match the nodes first, then `MERGE` only the edge.
 - `PROFILE` for every important query: no `AllNodesScan`, no `CartesianProduct` by mistake.
@@ -56,6 +56,6 @@ For networks of pipes, cables, roads or devices, the graph describes what is con
 | Product | Licence | Note |
 |---|---|---|
 | **ArcadeDB**, JanusGraph, HugeGraph | Apache-2.0 | Permitted; check maintenance and size of the community |
-| Memgraph, ArangoDB | Business Source Licence | Forbidden (`legal/licenses`) |
+| Memgraph, ArangoDB | Business Source Licence | Forbidden (`business/legal`, *Licenses*) |
 | Kùzu | MIT | Archived since October 2025: not for new projects |
 | RDF stores with SPARQL (Apache Jena, others) | Apache-2.0 for Jena | For linked open data and ontologies; use existing vocabularies |

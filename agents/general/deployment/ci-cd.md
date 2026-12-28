@@ -7,7 +7,7 @@ The automatic way from a change to the running system: checking (*continuous int
 | Which checks exist, and at which level they run | `dev/automatic-checks`, `main/qa` |
 | Build, versions, dependencies | `main/build-logic` |
 | Permission to release, version numbers, changelog | `main/release` |
-| Highest costs | `financing` |
+| Highest costs | `business/financing` |
 | The three environments in a cloud | `deployment/cloud` |
 | Images, clusters | `main/containers`, `deployment/kubernetes` |
 
@@ -16,7 +16,7 @@ The automatic way from a change to the running system: checking (*continuous int
 - **The pipeline is the only way** into testing and production. Nobody deploys from an own computer, and an urgent correction uses the same pipeline.
 - **Its definition is code** in the repository, checked like code. Settings on the platform that are not in files (protected branches, environments, approvals) are listed in the project file.
 - **The same commands as on the developer's computer.** The pipeline calls the documented commands (`dev/local-deployment`) and contains no second definition of the checks and no hidden logic. This also makes a change of the platform possible.
-- **Build once, deliver many times:** the tested artifact goes unchanged through all environments. Only the configuration differs (`main/environment`).
+- **Build once, deliver many times:** the tested artifact goes unchanged through all environments. Only the configuration differs (`environment/environment`).
 - A red main branch is repaired or taken back before anything else.
 - **NEVER** make a pipeline green by skipping, repeating until it passes, `continue-on-error` or deleting checks (`dev/automatic-checks`, `main/qa`).
 
@@ -25,7 +25,7 @@ The automatic way from a change to the running system: checking (*continuous int
 | Stage | When | Content | Aim |
 |---|---|---|---|
 | **1. Quick check** | Every change | Format, types, static analysis, unit tests, secrets, licences, project rules | Below 5 to 10 minutes |
-| **2. Full check** | Before merging or releasing, by budget (`financing`) | Integration and contract tests with real databases, browser tests, vulnerabilities of dependencies and images | Below 30 minutes |
+| **2. Full check** | Before merging or releasing, by budget (`business/financing`) | Integration and contract tests with real databases, browser tests, vulnerabilities of dependencies and images | Below 30 minutes |
 | **3. Build** | After passed checks | Artifact or image from a clean copy, list of contents, signature | Once per commit |
 | **4. Development, testing** | Automatic, if the user has permitted it once | Deliver, migrate, test the main functions | Same steps as production |
 | **5. Production** | **Only after the user's approval of this version** | *Delivery to production* | Way back ready |
@@ -120,13 +120,13 @@ The pipeline can read secrets and change production. **It is as valuable a targe
 | **Mobile apps** | No quick way back: delivery in stages by percentage, switches on the server, lowest supported version. Signing keys and store accounts: `main/release` |
 | **Several services** | Each has its own pipeline. Contract tests before each delivery (`main/architecture`, *Rules for services*) |
 | **Cluster** | The desired state stands in git, and a program in the cluster applies it (GitOps). The pipeline then needs no access to the cluster |
-| **Infrastructure** | First show the plan, then approval, then apply exactly this plan (`main/infrastructure`, *Described in files*) |
+| **Infrastructure** | First show the plan, then approval, then apply exactly this plan (`environment/infrastructure`, *Described in files*) |
 | **Libraries** | A published version cannot be taken back: test the package from outside before publishing |
 | **Data and models** | Check of the data and quality against a fixed limit are stages of their own (`coding/libs/python-data-science`) |
 
 ## Permission and costs
 
-- Workflows that cost money or publish something start only by hand. Exceptions: the usual checks within the chosen budget (`financing`), and delivery to development and testing that the user has permitted once.
+- Workflows that cost money or publish something start only by hand. Exceptions: the usual checks within the chosen budget (`business/financing`), and delivery to development and testing that the user has permitted once.
 - Limits enforced by the platform: time per job, number of parallel jobs, spending limit. Expensive systems (macOS, large runners) only where necessary.
 - An agent may read results, repair the cause of a failure and propose changes of the pipeline. It does **not** start deliveries, approve, or read or change secrets.
 

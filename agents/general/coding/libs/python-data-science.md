@@ -19,7 +19,7 @@ Libraries for analysis, statistics and machine learning. `coding/python` applies
 | Search for settings | Optuna | Search of scikit-learn |
 | Explaining models | Permutation importance of scikit-learn, SHAP | **Explains the model, not the cause in reality** |
 | Checking data | Pandera | Great Expectations |
-| Experiments, models | MLflow | Weights & Biases (service, `legal/licenses`), DVC for versions of data |
+| Experiments, models | MLflow | Weights & Biases (service, `business/legal`, *Licenses*), DVC for versions of data |
 | Notebooks | JupyterLab | marimo (stored as a Python file, runs in fixed order) |
 | Internal apps | Streamlit | Dash, Gradio |
 | Pipelines | Airflow, Dagster, Prefect | dbt for SQL. For a single daily job a timer is enough |
@@ -67,7 +67,7 @@ The most frequent errors give no message but wrong numbers.
 ## Security and law
 
 - **NEVER** load models or data from foreign sources with `pickle`, `joblib`, `np.load(allow_pickle=True)` or `torch.load(weights_only=False)`: **loading runs foreign code.** Use safetensors, ONNX or skops, and with skops look through the list of untrusted types before accepting.
-- Models, datasets and pictures have licences and conditions, often "not commercial" (`legal/licenses`).
+- Models, datasets and pictures have licences and conditions, often "not commercial" (`business/legal`, *Licenses*).
 - **Personal data:** only for the stated purpose, pseudonymous where possible (`data/data-protection`). Notebooks, stored outputs, samples in error messages and trained models can contain it.
 - Decisions about people: test for unequal treatment of groups (for example with Fairlearn), and the user decides whether the use is permitted (`main/ai`; AI Act).
 - Streamlit, Dash, Gradio, Jupyter and MLflow have no or only weak login of their own: **never open to the internet** without a login in front.

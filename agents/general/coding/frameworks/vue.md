@@ -1,6 +1,6 @@
 # Vue
 
-The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` apply too. **MUST:** follow the official [style guide](https://vuejs.org/style-guide/) (priorities A and B completely, C as recommended, D with caution) and the documentation on vuejs.org for the installed version. Interface: `main/ui`. Security: `main/security`, *Web*.
+The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` apply too. **MUST:** follow the official [style guide](https://vuejs.org/style-guide/) (priorities A and B completely, C as recommended, D with caution) and the documentation on vuejs.org for the installed version. Interface: `main/ui`. Security: `security/security`, *Web*.
 
 ## Basics
 
@@ -37,7 +37,7 @@ The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` appl
 
 - **NEVER** use foreign text as a component template, and never mount Vue on page parts that contain foreign content from the server: templates are executed.
 - `v-html` only with a maintained sanitizer in one place of the project. Foreign addresses in `:href` and `:src` are checked (never `javascript:`), foreign `:style` only as an object with permitted properties, no foreign object in `v-bind="data"`.
-- Variables with the prefix `VITE_` or in Nuxt's `runtimeConfig.public` are visible to everyone: `main/environment`, *Web applications*.
+- Variables with the prefix `VITE_` or in Nuxt's `runtimeConfig.public` are visible to everyone: `environment/environment`, *Web applications*.
 
 ## Outdated, not for new code
 

@@ -8,11 +8,11 @@ This topic contains only what is special in a cloud. Always read with it:
 
 | Subject | Topic |
 |---|---|
-| Networks, certificates, accounts of people, backups | `main/infrastructure` |
+| Networks, certificates, accounts of people, backups | `environment/infrastructure` |
 | Checks, build, delivery, way back, rights of the pipeline | `deployment/ci-cd` |
 | Permission to release, versions | `main/release` |
 | Images and containers | `main/containers`, `deployment/kubernetes` |
-| Secrets, web, APIs | `main/security` |
+| Secrets, web, APIs | `security/security` |
 | Alarms and goals for availability and speed | `deployment/monitoring` |
 
 ## The three environments
@@ -77,7 +77,7 @@ Some countries demand that personal data stays inside, or is first stored inside
 
 ### Description in code
 
-- **MUST:** all resources are created by code (`main/infrastructure`, *Described in files*). The console is only for looking; anything created there for a trial is deleted the same day.
+- **MUST:** all resources are created by code (`environment/infrastructure`, *Described in files*). The console is only for looking; anything created there for a trial is deleted the same day.
 - The same code creates all environments. Differences are only values such as size, number and address, in one file per environment.
 - Each environment has a state file of its own, protected separately.
 - Every resource carries labels: project, environment, owner, cost purpose, and an end date if it is temporary.
@@ -121,7 +121,7 @@ Some countries demand that personal data stays inside, or is first stored inside
 
 - Every account has a monthly limit agreed with the user, with alerts at 50 %, 80 % and 100 % of the real costs and at 100 % of the forecast. In addition a daily limit: one thirtieth of the monthly one, with a reserve stated in the project file.
 - One further limit each for expensive services (AI, databases, data transfer) by service or label.
-- AI tests and CI during development: `financing`.
+- AI tests and CI during development: `business/financing`.
 
 **Usage alerts (level 2)**
 
@@ -146,7 +146,7 @@ Starting values; after some weeks, replace them with values from the real use. "
 - Alerts reach at least two people through two ways, for example e-mail and messenger. For the cost limit one of them is the person who pays.
 - **Development and testing stop automatically:** at 100 % of the limit, new resources are forbidden and running ones are switched off, for example with *budget actions* in AWS. Data is not deleted.
 - **Production is never switched off automatically** as a whole. Automatic are only prepared, harmless steps: hold scaling, slow down single users, switch off unimportant or expensive functions. A person decides the rest.
-- Suspicion of a stolen key: lock the key at once, then search for the cause (`main/infrastructure`, *Monitoring and emergencies*).
+- Suspicion of a stolen key: lock the key at once, then search for the cause (`environment/infrastructure`, *Monitoring and emergencies*).
 - Raising a limit needs the user's approval. **NEVER** silence an alert or raise its value only because it comes often: correct the cause.
 
 **Proof**
@@ -189,13 +189,13 @@ Starting values; after some weeks, replace them with values from the real use. "
 - **Backups:** restoring to any point in time for databases, versions for storage, and an unchangeable copy in another account and, where *Place of storage* permits, another region.
 - Protection against deletion is on for databases, storage and keys. A plan that deletes or replaces one of them stops until the user approves.
 - Protection against overload and attacks stands before the public entry (WAF, limits, Shield or comparable).
-- Emergency access: `main/infrastructure`, *Accounts and organization*. Every use causes an alarm.
+- Emergency access: `environment/infrastructure`, *Accounts and organization*. Every use causes an alarm.
 - Differences between code and reality are searched daily and reported.
 
 ## Ending an environment
 
 1. Show the user a list of all resources, data and costs.
-2. Save what must be kept, after checking the retention periods (`main/privacy`).
+2. Save what must be kept, after checking the retention periods (`security/privacy`).
 3. After approval, first delete DNS entries, then the resources through the code.
 4. Check that nothing remains that costs money: storage, snapshots, addresses, logs, keys, in **all** regions.
 

@@ -20,7 +20,7 @@ Places, shapes and distances on the earth or in a plan: geolocation, spatial dat
 - Position from the device can be forged. Where it matters (attendance, prices), check plausibility.
 - **Addresses to coordinates** (*geocoding*): a paid or limited service. Terms often forbid storing the results: check it. Store the original address, result, quality and source. Use the free public server of OpenStreetMap only within its rules.
 - Time zone comes from the place with the IANA database, not from the longitude.
-- Map data has licences: OpenStreetMap (ODbL) demands naming the source and, for changed databases, sharing (`legal/licenses`): ask before mixing it with own data.
+- Map data has licences: OpenStreetMap (ODbL) demands naming the source and, for changed databases, sharing (`business/legal`, *Licenses*): ask before mixing it with own data.
 
 ### Shapes and queries
 
@@ -43,7 +43,7 @@ Neighbouring areas and lines that belong together (parcels, districts, rooms, ro
 
 ## PostGIS
 
-- **Licence GPL-2.0 or later:** an extension of the database server, a separate program in the sense of `legal/licenses`: ask, and record the approval.
+- **Licence GPL-2.0 or later:** an extension of the database server, a separate program in the sense of `business/legal`, *Licenses*: ask, and record the approval.
 - `geography(Point, 4326)` for places in the whole world and distances in metres; `geometry` with a suitable projection for exact work in one region.
 - Always give type and SRID: `geometry(MultiPolygon, 25832)`. Index `GIST`; for very large, ordered tables `BRIN`.
 - `ST_DWithin(a, b, metres)` instead of `ST_Distance(a, b) < metres`, because only the first uses the index. Nearest: `ORDER BY position <-> point LIMIT n`.

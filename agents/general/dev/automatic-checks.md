@@ -18,7 +18,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 
 1. No secrets or key files in the repository. No tracked file that `.gitignore` excludes, and no `.gitignore` in subfolders (`dev/git`, *Files that git ignores*).
 2. No rewriting of the main branch's history; in team mode also no direct push to it.
-3. No dependency with a forbidden or unknown licence (`legal/licenses`).
+3. No dependency with a forbidden or unknown licence (`business/legal`, *Licenses*).
 4. No known serious vulnerability in dependencies and container images; no forbidden settings in container files (`main/containers`).
 5. Format, types, static analysis, tests, and use of deprecated features.
 6. No change of `AGENTS.md` or `agents/general/` without confirmation: CI marks such pull requests for the user.

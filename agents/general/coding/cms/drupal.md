@@ -1,6 +1,6 @@
 # Drupal
 
-For websites, modules and themes. The rules in `coding/php` apply too, and those in `coding/frameworks/symfony` for shared components. **MUST:** follow the [coding standards](https://www.drupal.org/docs/develop/standards) with PHP_CodeSniffer and the rule sets `Drupal` and `DrupalPractice`, **instead of** PSR where they differ. Licence GPL-2.0 or later: `legal/licenses`, *Web projects*.
+For websites, modules and themes. The rules in `coding/php` apply too, and those in `coding/frameworks/symfony` for shared components. **MUST:** follow the [coding standards](https://www.drupal.org/docs/develop/standards) with PHP_CodeSniffer and the rule sets `Drupal` and `DrupalPractice`, **instead of** PSR where they differ. Licence GPL-2.0 or later: `business/legal`, *Web projects*.
 
 ## Versions
 
@@ -22,7 +22,7 @@ For websites, modules and themes. The rules in `coding/php` apply too, and those
 ## Operation
 
 - Installation only with Composer from `drupal/recommended-project`: the public folder is `web/`, and `composer.lock` is in version control.
-- **Configuration is code:** export with `drush config:export`, check, import when deploying. Never change it directly in production. Different values per environment and secrets in `settings.php` from the environment (`main/environment`), not in the exported files.
+- **Configuration is code:** export with `drush config:export`, check, import when deploying. Never change it directly in production. Different values per environment and secrets in `settings.php` from the environment (`environment/environment`), not in the exported files.
 - Order when deploying: backup, maintenance mode, `drush deploy` (database updates, configuration, cache), check.
 - `trusted_host_patterns` set, error messages hidden, private files outside `web/`, no running of PHP in the folder for files.
 - **Security notices** (`drupal.org/security`) are subscribed; corrections for critical gaps are installed within hours, because attacks follow quickly. Only modules covered by the security team.

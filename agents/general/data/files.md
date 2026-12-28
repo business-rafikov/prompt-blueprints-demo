@@ -2,7 +2,7 @@
 
 ## General rules
 
-- Read with an established library, not with own text patterns. Foreign files: `main/security`, *Input*.
+- Read with an established library, not with own text patterns. Foreign files: `security/security`, *Input*.
 - Large files are processed as a stream. Written files appear under their final name only when they are complete.
 - An export states its format and version. An import checks everything first and reports errors with their position, without leaving half of the data.
 - Repeating an import does not create duplicates.
@@ -33,7 +33,7 @@
 
 ## Graphic files
 
-Permitted formats for pictures, audio and video: `legal/media-formats`.
+Permitted formats for pictures, audio and video: `business/legal`, *Media formats*.
 
 - Keep the original or say that it is lost. State formats, maximum dimensions and quality.
 - Remove hidden information such as the place of the photo before storing or publishing. Apply the EXIF rotation first.

@@ -8,4 +8,4 @@ The rules in `coding/go` apply too. **MUST:** follow the [documentation](https:/
 - Set how the address of the client is determined (`IPExtractor`) to match the own proxies.
 - Middleware: recovery, request identifier, log, `BodyLimit`, time limit, secure headers, CORS with an exact list. Limits for requests of the built-in store count only per instance.
 - The context is not used after the end of the handler or in goroutines.
-- Echo Pro is a separate paid product: `legal/licenses`.
+- Echo Pro is a separate paid product: `business/legal`, *Licenses*.

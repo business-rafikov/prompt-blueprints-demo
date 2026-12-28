@@ -5,7 +5,7 @@ Records of significant decisions in `agents/current/decisions/`, so that people 
 Generating decisions documents should not happen often. No more than 1-10 documents per one work week.
 
 - **Write one** when a choice is hard to reverse, affects several components, or will be questioned later: the choice of a database, a storage format, a branch model, a deliberate compromise.
-- **Not for** ordinary implementation choices, approvals (`main/approvals`), rejected options (`main/rejections`) or replaced general rules (`overrides`).
+- **Not for** ordinary implementation choices, approvals (`main/approvals`), rejected options (`main/rejections`) or replaced general rules (`workflow/overrides`).
 - The user makes the decision. The agent prepares the options with a recommendation.
 - The resulting rule goes into its own topic in the same task. The record only explains the reason and links to it.
 - Accepted records are not rewritten. A new decision gets a new record, and the old one is marked "superseded by NNNN".

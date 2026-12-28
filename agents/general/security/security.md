@@ -85,8 +85,8 @@ Follow MDN and OWASP (`main/standards`, *Web*). Send on every response:
 
 ## Operation
 
-- Encrypted connections everywhere outside one computer: `main/infrastructure`, *Encryption, domains and delivery*. **NEVER** switch off certificate checks.
-- Containers: `main/containers`. Servers and packages: `main/operating-system`. Network, accounts, backups: `main/infrastructure`.
+- Encrypted connections everywhere outside one computer: `environment/infrastructure`, *Encryption, domains and delivery*. **NEVER** switch off certificate checks.
+- Containers: `main/containers`. Servers and packages: `environment/operating-system`. Network, accounts, backups: `environment/infrastructure`.
 - Production has no debug mode, default passwords, sample accounts, detailed error pages, listing of folders or reachable `.git` folder.
 - Dependencies are scanned for known vulnerabilities before every release (`main/release`).
 - Every failure leads to the safe state: if a check of rights cannot run, the answer is no. Errors do not reveal internal details.

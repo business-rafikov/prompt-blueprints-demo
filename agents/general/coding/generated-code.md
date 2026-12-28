@@ -5,8 +5,8 @@ Agents write plausible code quickly. Typical faults are known: invented packages
 ## Ready solutions first (MUST)
 
 - Before writing anything beyond simple business logic, look in this order: this project, the standard library and platform, the framework, an established open source library or program. Own code is the last choice.
-- Always use a ready solution for: cryptography, login and sessions, dates and time zones, parsing of standard formats, escaping and sanitizing, validation, retries, queues, scheduling, caching, PDF, Microsoft Office formats (DOCX, XLSX, PPTX and the older DOC, XLS, PPT; `data/files`), graphics formats (JPEG, PNG, WebP, AVIF, SVG and others; `data/files`), audio and video formats (`legal/media-formats`), e-mail, search, migrations.
-- **Suitable** means: licence allowed (`legal/licenses`), maintained (recent versions, answered security reports), widely used, not much larger than the need, and few dependencies of its own. State the choice in one or two sentences and get approval.
+- Always use a ready solution for: cryptography, login and sessions, dates and time zones, parsing of standard formats, escaping and sanitizing, validation, retries, queues, scheduling, caching, PDF, Microsoft Office formats (DOCX, XLSX, PPTX and the older DOC, XLS, PPT; `data/files`), graphics formats (JPEG, PNG, WebP, AVIF, SVG and others; `data/files`), audio and video formats (`business/legal`, *Media formats*), e-mail, search, migrations.
+- **Suitable** means: licence allowed (`business/legal`, *Licenses*), maintained (recent versions, answered security reports), widely used, not much larger than the need, and few dependencies of its own. State the choice in one or two sentences and get approval.
 - Do not add a library for a few lines that are easy to understand and test.
 - If own code is chosen although a ready solution exists, write the reason into `main/rejections`.
 - Use the library as its documentation intends. Do not wrap, copy or rebuild parts of it without need.
@@ -27,7 +27,7 @@ Agents write plausible code quickly. Typical faults are known: invented packages
 ## Checked before it counts as finished
 
 - Read the whole change again as a critical reviewer: special cases, errors, rights, simultaneous access, amounts of data.
-- Injection, output escaping, checks of rights and logging of foreign text are examined separately (`main/security`), because generated code often lacks them.
+- Injection, output escaping, checks of rights and logging of foreign text are examined separately (`security/security`), because generated code often lacks them.
 - Tests are derived from the requirement, not from the code, and at least one fails if the logic is removed.
 - No duplicates: similar code already in the project is extended or shared.
 - No placeholders, pretended results, unused parts or comments that only repeat the code. Unfinished parts are reported.

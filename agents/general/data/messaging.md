@@ -1,6 +1,6 @@
 # Messaging
 
-Queues and streams between programs: jobs in the background, events, transfer of data. Order of steps in the product: `main/workflow`. Effects on data: `data/transactions`.
+Queues and streams between programs: jobs in the background, events, transfer of data. Order of steps in the product: `workflow/workflow`. Effects on data: `data/transactions`.
 
 ## General rules
 
@@ -39,7 +39,7 @@ Queues and streams between programs: jobs in the background, events, transfer of
 - **Place for failed messages** (*dead letter*) for every queue, with reason, alarm, responsible person, a tested way to process them again, and a period of keeping. Without it, one bad message blocks everything or disappears.
 - Limit the messages fetched in advance. Processing has a time limit shorter than that of the server.
 - On shutdown: accept nothing new, finish the current work, confirm, close (`SIGTERM`).
-- Content of messages is foreign input: check it, and **never** deserialize objects of the language from it (`main/security`).
+- Content of messages is foreign input: check it, and **never** deserialize objects of the language from it (`security/security`).
 
 ### Operation
 

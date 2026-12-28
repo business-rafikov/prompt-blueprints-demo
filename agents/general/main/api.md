@@ -5,8 +5,8 @@ Rules for every interface through which components of a system, or different sys
 | Subject | Topic |
 |---|---|
 | Which components exist, and when a module becomes a service | `main/architecture` |
-| Order of events, behaviour on failure | `main/workflow` |
-| Rights, limits, attacks | `main/security`, *APIs* |
+| Order of events, behaviour on failure | `workflow/workflow` |
+| Rights, limits, attacks | `security/security`, *APIs* |
 | Repeated requests, processes over several systems | `data/transactions` |
 | Queues and streams | `data/messaging` |
 
@@ -23,7 +23,7 @@ First decide **who waits for whom**, then the technology.
 | Something **has happened**, several receivers, nobody waits | **Events** (`data/messaging`) |
 | Inform a foreign system | **Webhook** |
 | Server informs the open page or app | **Server-Sent Events**; both directions: **WebSocket** |
-| Sound, picture, play in real time | WebRTC (`legal/media-formats`) |
+| Sound, picture, play in real time | WebRTC (`business/legal`, *Media formats*) |
 | Large amounts at fixed times | **Files**, copy of the data |
 | Programs on the same computer | Call in the process, standard input and output, local socket |
 | Tools for an AI model | MCP (*Interfaces for AI*) |
@@ -52,7 +52,7 @@ Apply to all kinds.
 
 - For each interface the project file states: owner, users, kind, login, limits, goal for availability and speed, version, end date if it has one.
 - **Only the shape needed outside.** Tables, classes and internal names do not appear: a change inside must not change the interface.
-- One vocabulary for all interfaces, the one of `main/product`. The same thing has the same name, type and format everywhere.
+- One vocabulary for all interfaces, the one of `business/product`. The same thing has the same name, type and format everywhere.
 - Examples in the contract are correct, invented and tested.
 
 ### Data
@@ -95,7 +95,7 @@ Apply to all kinds.
 ### Security
 
 - **Every input is checked at the border against the contract:** type, length, range, permitted values. Internal callers are no exception.
-- `main/security`, *APIs* applies to internal interfaces too: login, rights for each object **and** each field, limits.
+- `security/security`, *APIs* applies to internal interfaces too: login, rights for each object **and** each field, limits.
 - **Login:** people through OpenID Connect with short-lived tokens; programs through OAuth 2.0 *client credentials*, mTLS or the identity of the platform. Simple API keys only for low risk: shown once, stored as a hash, with rights, expiry and exchange without interruption. Never in an address.
 - The receiver checks signature, issuer, **audience** and expiry of a token. A token for one service is not accepted by another.
 
@@ -140,7 +140,7 @@ Apply to all kinds.
 - **Version in the address** (`/v1/`). End of a version with the headers `Deprecation` (RFC 9745) and `Sunset` (RFC 8594).
 - Limits are stated in the answer; the headers `RateLimit` and `RateLimit-Policy` are still a draft: check their state.
 - Nothing confidential in addresses, because they appear in logs.
-- Browser from another origin: CORS with an exact list (`main/security`, *Web*).
+- Browser from another origin: CORS with an exact list (`security/security`, *Web*).
 - Upload and download of large files directly to the storage with a short-lived signed address (`data/object-storage`).
 - Links to further steps (HATEOAS) only if clients really use them.
 
@@ -200,7 +200,7 @@ The caller starts a named function: `CreateOrder`, `CalculatePrice`. Suitable in
 - Save the event together with the change (*outbox*), then send it. Repeat with growing pauses for a stated time, then set aside, inform the receiver, and allow sending again.
 - **Signature** over identifier, time and raw content by a known pattern (for example Standard Webhooks), with a secret for each receiver and exchange without interruption.
 - Small content: type, identifier, time, version. The receiver fetches details if needed. No confidential data.
-- **The address is foreign input:** HTTPS only, no internal addresses, checked at every sending, no following of redirects (`main/security`, *Input*).
+- **The address is foreign input:** HTTPS only, no internal addresses, checked at every sending, no following of redirects (`security/security`, *Input*).
 - The receiver can see the list of deliveries, test and switch off.
 
 **Receiving**
@@ -272,7 +272,7 @@ Structure, sending, receiving and products: `data/messaging`. For the interface:
 - **Own entry for each kind of client** (*backend for frontend*) if web, app and partners need very different answers. It gathers and shortens, and decides nothing.
 - **Answers put together from several services:** at the same time, with a common time limit, and a stated result if one part is missing. If this is needed often, keep a copy for reading that is filled by events.
 - At most two calls in a row wait for each other (`main/architecture`, *Rules for services*).
-- A picture or table in the project file shows **every connection:** from, to, kind, content, login, behaviour on failure. A connection that is not listed is closed in the network (`main/infrastructure`, *Network*).
+- A picture or table in the project file shows **every connection:** from, to, kind, content, login, behaviour on failure. A connection that is not listed is closed in the network (`environment/infrastructure`, *Network*).
 
 ### Using foreign interfaces
 

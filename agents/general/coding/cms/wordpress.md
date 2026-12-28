@@ -1,6 +1,6 @@
 # WordPress
 
-For websites, plugins and themes. The security rules in `coding/php` apply too. **MUST:** follow the [coding standards](https://developer.wordpress.org/coding-standards/) with PHP_CodeSniffer, **instead of** PSR. Licence GPL-2.0 or later: `legal/licenses`, *Web projects*.
+For websites, plugins and themes. The security rules in `coding/php` apply too. **MUST:** follow the [coding standards](https://developer.wordpress.org/coding-standards/) with PHP_CodeSniffer, **instead of** PSR. Licence GPL-2.0 or later: `business/legal`, *Web projects*.
 
 ## Code
 

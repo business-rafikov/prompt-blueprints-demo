@@ -12,7 +12,7 @@ How to see that the running system is healthy, and who acts if not. Based on the
 - **Requests:** number, errors, duration, and how full the narrowest resource is. Successful and failed requests separately.
 - **Resources:** processor, memory, disk, inodes, connections, queues, certificates that expire, backups.
 - **Business:** successful orders, payments, registrations; sudden drop or rise; violated rules (`data/transactions`); differences in money.
-- **Security:** failed logins, refused rights, new administrators, changed configuration (`main/infrastructure`, *Monitoring and emergencies*).
+- **Security:** failed logins, refused rights, new administrators, changed configuration (`environment/infrastructure`, *Monitoring and emergencies*).
 - **Background jobs:** time of the last success.
 - Durations as percentiles (p95, p99), never only as an average.
 - Names with unit (`_seconds`, `_bytes`, `_total`). Labels only with few possible values: never user numbers, e-mail addresses or complete addresses of pages.
@@ -22,7 +22,7 @@ How to see that the running system is healthy, and who acts if not. Based on the
 - **MUST: own code is measured only with OpenTelemetry** (or the interface of the framework that feeds it), so that the system behind it can be changed. The header `traceparent` (W3C Trace Context) goes through all components, queues and jobs too.
 - Every log entry is one structured record (JSON) with time in UTC, level, component, event and trace identifier. Foreign text is a field, never part of the message, so that nobody can forge entries.
 - **Always logged:** login and failure, refused rights, invalid input in unusual numbers, actions of administrators, changes of rights and configuration.
-- **Never logged:** secrets and personal data (`main/security`, *Secrets*; `main/privacy`). Also check what libraries collect by themselves.
+- **Never logged:** secrets and personal data (`security/security`, *Secrets*; `security/privacy`). Also check what libraries collect by themselves.
 - **Audit log separate** from the technical log: unchangeable, own rights, own retention period.
 - Logs go to standard output and from there to one central place. State retention and maximum size; a full disk must not stop the system.
 - If there are very many traces, keep a sample, but all with errors.
@@ -40,9 +40,9 @@ How to see that the running system is healthy, and who acts if not. Based on the
 | View from outside | Blackbox Exporter (Apache-2.0), Uptime Kuma (MIT) | Service of a provider, also as protection against failure of the own location |
 | Servers and network devices, ready to use | – | Zabbix (AGPL), Netdata (GPL) |
 
-- **AGPL and GPL** only as unmodified separate programs and after asking (`legal/licenses`).
+- **AGPL and GPL** only as unmodified separate programs and after asking (`business/legal`, *Licenses*).
 - **Start small:** metrics, alarms, logs and the view from outside first. Traces as soon as a request passes several components. In a single cloud its own service is often sufficient (`deployment/cloud`).
-- A service of a foreign provider receives addresses, errors and often personal data: approval, contract and place of storage (`data/data-protection`), and a limit for costs (`financing`), because prices depend on the amount.
+- A service of a foreign provider receives addresses, errors and often personal data: approval, contract and place of storage (`data/data-protection`), and a limit for costs (`business/financing`), because prices depend on the amount.
 - Displays, alarms and settings of all tools are files in version control and are installed from there, not clicked together.
 - **The monitoring runs separately from what it watches,** and never stops the product: sending is asynchronous, with a limited buffer, and drops data when it is full.
 
@@ -87,7 +87,7 @@ State in December 2026: traces, metrics and logs are stable; **profiles are stil
 - Errors: set the status **and** record the exception. An expected refusal (404, wrong input) is not an error of the server.
 - Context is passed on in queues and background jobs by hand if the library does not do it. For a message processed much later, a *link* is better than a parent.
 - `traceparent` and *baggage* from outside are foreign input: at the public border start a new trace or only link it. **Baggage goes to all called systems, also foreign ones:** nothing confidential in it.
-- Settings through the standard variables `OTEL_…` (`main/environment`). In tests, an exporter in memory checks important spans and metrics.
+- Settings through the standard variables `OTEL_…` (`environment/environment`). In tests, an exporter in memory checks important spans and metrics.
 
 ### Collector
 
@@ -185,6 +185,6 @@ Apache-2.0. For metrics and alarms, **not** for invoices or complete lists: valu
 For Sentry, GlitchTip and similar.
 
 - They collect more than expected: request, headers, cookies, local variables, address. Switch off sending personal data, remove secret fields **in the program** before sending, and check a real report.
-- Each report has version and environment; source maps are uploaded but not public (`main/security`).
+- Each report has version and environment; source maps are uploaded but not public (`security/security`).
 - Same errors are grouped, with a limit per minute, so that an error in a loop does not use up the amount.
-- In browsers and apps: only with the legal basis (`main/privacy`), and recordings of the screen (*replay*) only with hidden contents and approval.
+- In browsers and apps: only with the legal basis (`security/privacy`), and recordings of the screen (*replay*) only with hidden contents and approval.

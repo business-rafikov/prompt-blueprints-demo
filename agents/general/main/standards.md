@@ -12,7 +12,7 @@ Which external standards and official guides apply, and how they are followed. T
 - If a standard contradicts a rule in `agents/`, name the conflict and ask. Until the answer the order in `AGENTS.md` applies, but for security, privacy and accessibility the stricter of the two.
 - If two standards contradict each other, the more specific one applies; record the decision in `decisions`.
 - **NEVER** write "conforms to", "certified" or "compliant" in the product or its documents unless this was checked for this version and by whom is recorded. Many standards need an external examination.
-- Refer to requirements by edition and number, for example `ASVS v5.0.0-6.2.1`, in tests, findings and exceptions. Do not copy the text: some checklists have licences that restrict this (`legal/licenses`).
+- Refer to requirements by edition and number, for example `ASVS v5.0.0-6.2.1`, in tests, findings and exceptions. Do not copy the text: some checklists have licences that restrict this (`business/legal`, *Licenses*).
 
 ## Security checklists
 

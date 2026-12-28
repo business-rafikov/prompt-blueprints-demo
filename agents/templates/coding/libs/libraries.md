@@ -1,6 +1,6 @@
 # <Language> libraries
 
-Versions and licences: `main/architecture`, `legal/licenses`.
+Versions and licences: `main/architecture`, `business/legal`, *Licenses*.
 
 | Library | Used for | Official guide | Rules of this project |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Infrastructure
 
-Rules for the network and the organization around the system: who can reach what, and who may do what. They follow the idea of *zero trust* (NIST SP 800-207): no connection is trusted because of its place. Single servers: `main/operating-system`.
+Rules for the network and the organization around the system: who can reach what, and who may do what. They follow the idea of *zero trust* (NIST SP 800-207): no connection is trusted because of its place. Single servers: `environment/operating-system`.
 
 ## Described in files
 

@@ -1,12 +1,12 @@
 # Project overview
 
-The whole situation of the project in five minutes, for people and agents. Rules for this page: `progress/overview`.
+The whole situation of the project in five minutes, for people and agents. Rules for this page: `workflow/progress`, *Overview*.
 
 ## Situation at a glance
 
 **State on:** not set up yet · **Overall:** ⚪ not assessed
 
-The project has not been set up. The first file to create is `main/product.md` (`AGENTS.md`, section 6). There is no code, no audit and no known problem yet.
+The project has not been set up. The first file to create is `business/product.md` (`AGENTS.md`, section 6). There is no code, no audit and no known problem yet.
 
 **Next step:** set up the project together with the user.
 
@@ -22,7 +22,7 @@ The project has not been set up. The first file to create is `main/product.md` (
 
 | Decision or action | What it blocks | Since |
 |---|---|---|
-| Answer the questions for `main/product` | Everything | – |
+| Answer the questions for `business/product` | Everything | – |
 
 ## State by area
 
@@ -51,18 +51,18 @@ The project has not been set up. The first file to create is `main/product.md` (
 
 | Question | Document |
 |---|---|
-| What is built, for whom, and what is not? | `main/product`: not created yet |
-| How is it structured, and which events follow each other? | `main/architecture`, `main/workflow`: not created yet |
+| What is built, for whom, and what is not? | `business/product`: not created yet |
+| How is it structured, and which events follow each other? | `main/architecture`, `workflow/workflow`: not created yet |
 | Which functions does it have? | `features/`: not created yet |
 | How do I install and start it? | `dev/local-deployment`: not created yet |
 | How is it tested? | `main/qa`: not created yet |
 | How is it released and undone? | `main/release`: not created yet |
-| Where does it run, and how is it watched? | `deployment/cloud`, `main/infrastructure`, `deployment/monitoring`: not created yet |
+| Where does it run, and how is it watched? | `deployment/cloud`, `environment/infrastructure`, `deployment/monitoring`: not created yet |
 | What do I do in an emergency? | `main/maintenance`: not created yet |
-| How are data structured and protected? | `data/`, `main/security`, `main/privacy`: not created yet |
-| What does it cost, and which limits apply? | `financing`: not created yet |
+| How are data structured and protected? | `data/`, `security/security`, `security/privacy`: not created yet |
+| What does it cost, and which limits apply? | `business/financing`: not created yet |
 | What was decided, approved, rejected? | `decisions/`, `main/approvals`, `main/rejections`: not created yet |
-| What is being worked on? | `progress/status`: not created yet |
+| What is being worked on? | `workflow/progress`: not created yet |
 | Latest progress report | None yet |
 
 ## Latest audits

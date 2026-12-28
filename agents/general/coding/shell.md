@@ -82,7 +82,7 @@ main "$@"
 - A script does not call `sudo` inside unless it is its purpose, and never asks for a password. Run single commands with `sudo`, not the whole script.
 - **`sudoers`:** complete paths and fixed arguments, no wildcards in arguments, edited with `visudo`, in a file of its own under `/etc/sudoers.d/` (`0440`). No program that can start a shell (editors, `less`, `find`, `tar`, interpreters). A script allowed there, its folder and everything it calls can be changed only by `root`.
 - Scripts run by `root`, `cron` or systemd set `PATH=/usr/sbin:/usr/bin:/sbin:/bin` themselves and do not rely on the caller's environment. `.` is never in `PATH`.
-- Prefer a systemd service with a timer to `cron`: own user, restrictions (`main/operating-system`, *Hardening*), log, no overlapping runs.
+- Prefer a systemd service with a timer to `cron`: own user, restrictions (`environment/operating-system`, *Hardening*), log, no overlapping runs.
 
 ## Secrets
 
@@ -93,7 +93,7 @@ main "$@"
 
 - **NEVER** `curl … | sh`. Download to a file, compare with a known checksum (`sha256sum --check`) or signature, then use it.
 - `curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --max-time 60 --retry 3`. Never `--insecure`.
-- In scripts `apt-get`, not `apt`, whose output is not stable: `DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends …`. Sources: `main/operating-system`, *Packages and libraries*.
+- In scripts `apt-get`, not `apt`, whose output is not stable: `DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends …`. Sources: `environment/operating-system`, *Packages and libraries*.
 - No `apt-key`, `which` (use `command -v`), backticks, `egrep`, `fgrep`, `ifconfig` or `netstat`: outdated.
 
 ## Behaviour

@@ -52,7 +52,7 @@ created → waiting for the customer → authorized → captured → paid out
 
 ## Security and operation
 
-- Secret keys only on the server, separate for test and real, with the smallest rights, exchanged regularly (`main/security`, *Secrets*). Test keys in production and real ones in testing prevent the start (`main/environment`).
+- Secret keys only on the server, separate for test and real, with the smallest rights, exchanged regularly (`security/security`, *Secrets*). Test keys in production and real ones in testing prevent the start (`environment/environment`).
 - Use the current official library and a **fixed version of the interface**. Watch announcements about discontinuation.
 - Alarm on: falling success rate by method and country, missing messages, rising refunds, disputes, differences.
 - Failure of the provider: the order is kept, the customer is told honestly, no loss of the shopping basket.
