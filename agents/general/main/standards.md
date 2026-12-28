@@ -10,7 +10,7 @@ Which external standards and official guides apply, and how they are followed. T
 - Before writing code in an area, open the standard or official guide for it. If it cannot be reached, say so and do not claim conformity.
 - **Order of sources:** the normative standard (W3C, WHATWG, IETF, ISO), then the official documentation of the maker, then MDN and OWASP, then established books and guides. Articles and answers in forums are only hints.
 - If a standard contradicts a rule in `agents/`, name the conflict and ask. Until the answer the order in `AGENTS.md` applies, but for security, privacy and accessibility the stricter of the two.
-- If two standards contradict each other, the more specific one applies; record the decision in `decisions`.
+- If two standards contradict each other, the more specific one applies; record the decision in `workflow/decisions`.
 - **NEVER** write "conforms to", "certified" or "compliant" in the product or its documents unless this was checked for this version and by whom is recorded. Many standards need an external examination.
 - Refer to requirements by edition and number, for example `ASVS v5.0.0-6.2.1`, in tests, findings and exceptions. Do not copy the text: some checklists have licences that restrict this (`business/legal`, *Licenses*).
 

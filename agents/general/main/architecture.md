@@ -27,7 +27,7 @@ The architecture grows in stages. Each one is a complete, usable system, and **s
 | **3. First services** | Application plus one to three services | Separated services have their own database | The proxy calls over the network; events through a message system |
 | **4. Microservices** | Only services, each with several instances | One database per service | Only the network |
 
-**MUST:** the project file states the present stage and that of each module. Changing the stage is a decision of the user (`decisions`) with a plan (`dev/planning`). No stage is skipped.
+**MUST:** the project file states the present stage and that of each module. Changing the stage is a decision of the user (`workflow/decisions`) with a plan (`dev/planning`). No stage is skipped.
 
 ### Stage 1: isolated modules
 

@@ -5,7 +5,7 @@ Only for projects that use a blockchain, tokens or smart contracts.
 ## Is it needed?
 
 - **Usually not.** If one organization controls the data, if it must be changed or deleted, or if large amounts are read quickly, use a database. For proof against manipulation, signed entries linked by hashes, a storage that cannot be changed, or the ledger functions of a database are usually sufficient. (Amazon QLDB has been discontinued.)
-- A reason exists if several parties who do not trust each other must write to the same register without a central operator. The user decides; record it in `decisions`.
+- A reason exists if several parties who do not trust each other must write to the same register without a central operator. The user decides; record it in `workflow/decisions`.
 - **Before the first line of code** the user clarifies the law: tokens, exchange and custody of crypto-assets are regulated (in the EU by Regulation 2023/1114, MiCA, whose transition periods ended in July 2026), as are taxes and money laundering. An agent gives no legal or investment advice and does not publish or sell a token.
 
 ## Design

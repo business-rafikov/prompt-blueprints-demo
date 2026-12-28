@@ -29,7 +29,7 @@ First decide **who waits for whom**, then the technology.
 | Tools for an AI model | MCP (*Interfaces for AI*) |
 | Existing system with SOAP, OData, XML-RPC | Keep it, behind an adapter |
 
-- **As few kinds as possible.** Usual are one for the outside, one for inside and one for events. Each further one is a decision of the user (`decisions`).
+- **As few kinds as possible.** Usual are one for the outside, one for inside and one for events. Each further one is a decision of the user (`workflow/decisions`).
 - **A call needs both sides to be available at the same time; an event does not.** If the caller does not need the answer for its next step, choose the event.
 - **NEVER** use a common database, common files or common memory as a hidden interface between services.
 

@@ -143,7 +143,7 @@ Technical debt is everything that works today but makes later changes slower, ri
 | Dependencies | Main versions behind the latest stable one, deprecated functions, own patches of foreign code. Licences, costs and vulnerabilities: *Bill of materials audit* |
 | Data | Unused tables and columns, missing constraints, unfinished migrations, the same fact in two places |
 | Build and operation | Steps by hand, slow build, differences between environments, configuration nobody can explain |
-| Decisions | Entries in `workflow/overrides` and `decisions` whose reason no longer applies |
+| Decisions | Entries in `workflow/overrides` and `workflow/decisions` whose reason no longer applies |
 
 **What is stated for each debt**
 

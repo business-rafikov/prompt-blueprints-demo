@@ -33,7 +33,7 @@ Use the first that is sufficient, and measure before going further.
 5. **One writer per key:** changes for one account or product go through an ordered queue.
 6. **Entries instead of a changed value:** store every movement and calculate the balance from them; combine many small changes into groups. Required for money: entries are never changed, only corrected by a new entry.
 
-Separate copies for reading, or data only in memory, are possible if the user accepts the consequences in writing (`decisions`). Relaxed isolation: next section.
+Separate copies for reading, or data only in memory, are possible if the user accepts the consequences in writing (`workflow/decisions`). Relaxed isolation: next section.
 
 ### Relaxing the isolation
 
@@ -42,7 +42,7 @@ A lower isolation level gives more speed under heavy load, because transactions 
 **When it is permitted**
 
 - A measurement under realistic load shows that waiting for locks, deadlocks or repeated transactions are the limit. First exhaust what costs no correctness: shorter transactions, missing indexes, no network calls inside, constant order of locks, smaller groups, one statement instead of read and write.
-- **Per transaction, not for the whole system.** Name each operation in the project file with its level, the errors that become possible, the protection in the code, and the test. The user confirms it (`decisions`).
+- **Per transaction, not for the whole system.** Name each operation in the project file with its level, the errors that become possible, the protection in the code, and the test. The user confirms it (`workflow/decisions`).
 - **NEVER** relax for money, stock, bookings, rights or unique numbers without one of the protections below. **NEVER** use `READ UNCOMMITTED` for anything that is stored, decided or shown as fact, because it reads changes that are later undone.
 
 **What becomes possible** (names of the SQL standard; how the products differ from it: sections of the databases)

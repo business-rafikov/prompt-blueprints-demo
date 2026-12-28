@@ -86,7 +86,7 @@ Some countries demand that personal data stays inside, or is first stored inside
 ### Choice of services
 
 - Start with managed services: they take over updates, backups and failures. Usual order: static files on storage with a distribution network; containers without own servers (ECS with Fargate); functions for short, irregular work; own virtual machines or Kubernetes only with a reason.
-- Prefer open interfaces (PostgreSQL, OCI images, S3 interface, OpenTelemetry), so that a change of provider remains possible. A service that exists only at one provider is a decision of the user (`decisions`).
+- Prefer open interfaces (PostgreSQL, OCI images, S3 interface, OpenTelemetry), so that a change of provider remains possible. A service that exists only at one provider is a decision of the user (`workflow/decisions`).
 - Check that a service is still developed and open to new customers. Examples: the AWS Copilot CLI has been without support since June 2026, and App Runner has not accepted new customers since April 2026.
 
 ### Network and data

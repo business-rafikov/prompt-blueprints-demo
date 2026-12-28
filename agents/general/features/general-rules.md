@@ -8,7 +8,7 @@ Rules for the descriptions of features in `agents/current/features/`. They descr
 - Precise enough that another developer could build the feature again from it, without reading the code.
 - Rules that apply to several features have one home, usually in `main`.
 - Template: `agents/templates/features/feature.md`.
-- Not implemented parts are marked "planned". When a feature is removed, its file is deleted and the reason is recorded in `decisions` if it matters.
+- Not implemented parts are marked "planned". When a feature is removed, its file is deleted and the reason is recorded in `workflow/decisions` if it matters.
 
 ## Regulated areas
 

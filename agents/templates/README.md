@@ -12,7 +12,7 @@ A template has the same path as the file that is created from it: `agents/templa
 | `coding/libs/libraries.md` | `coding/libs/<language>.md` | Once per language whose libraries have rules of the project |
 | `data/synthetic-datasets/dataset.md` | `data/synthetic-datasets/<name>.md` | Once per dataset |
 | `data/<kind>.md` of a storage system (`sql`, `nosql`, `key-value`, `search`, `messaging` and others) | The same name, or `data/<kind>-<name>.md` if there are several | Once per database |
-| `decisions/decision.md` | `decisions/NNNN-short-title.md` | Once per decision |
+| `workflow/decisions/decision.md` | `workflow/decisions/NNNN-short-title.md` | Once per decision |
 | `dev/planning.md` | `workflow/plan-<short title>.md`, only for work over several sessions | Once per large block of work |
 | `features/feature.md` | `features/<name>.md` | Once per feature |
 | `main/i18n-l10n-glossary.md` | The same name | Once |

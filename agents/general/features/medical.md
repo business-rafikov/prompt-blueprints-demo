@@ -4,7 +4,7 @@ Products with health data, or that support diagnosis, treatment, care or a healt
 
 ## Clarify first
 
-**MUST, before the first line of code, decided by the user and recorded in `decisions`:**
+**MUST, before the first line of code, decided by the user and recorded in `workflow/decisions`:**
 
 1. **Intended purpose** in one sentence: who uses it, for which patients, for which decision. It decides whether the product is a **medical device**. Texts in the shop, advertising and answers of an AI belong to it too.
 2. If it is a device: class, person responsible, quality management, examining body. This takes months or years, and an agent cannot replace it.

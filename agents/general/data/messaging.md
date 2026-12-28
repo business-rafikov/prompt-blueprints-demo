@@ -15,7 +15,7 @@ Queues and streams between programs: jobs in the background, events, transfer of
 | Everything already in one cloud | Its service (`deployment/cloud`), with the same rules |
 
 - **Queue or stream:** in a queue a message disappears after processing; in a stream it stays for a period and every group of readers has its own position.
-- A new system for messages is a decision of the user (`decisions`), because it must be operated, watched and secured.
+- A new system for messages is a decision of the user (`workflow/decisions`), because it must be operated, watched and secured.
 
 ### Message
 
