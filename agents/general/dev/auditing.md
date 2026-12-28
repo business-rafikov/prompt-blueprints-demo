@@ -339,15 +339,14 @@ For an app also MobSF.
 
 ## Overview
 
-`agents/current/README.md` is the permanent entry point: its place and name never change, so that people and other documents can link to it.
+The page `agents/current/README.md` shows the whole situation of the project; its content and rules: `progress/overview`. For audits:
 
-- It has one row for each kind of audit, with a link to the **latest** report, date, result, number of open critical and high findings, and the next date. It also links to the latest progress report and to `progress/status`.
-- **Update it** in the same task as every report: replace the link, never add a second row for the same kind. Earlier reports stay in their folders.
-- When a finding is solved, correct the number of open findings here; the report itself stays unchanged.
+- One row for each kind of audit, with a link to the **latest** report, date, result, number of open critical and high findings, and the next date.
+- **Update it** in the same task as every report: replace the link, never add a second row for the same kind. Earlier reports stay in their folders. Critical and high findings go into *Most critical issues*, and *State by area* is corrected.
+- When a finding is solved, correct the number of open findings and the list of issues here; the report itself stays unchanged.
 - An audit that was never carried out says "not yet", and one whose date has passed says "overdue".
 - At the start of a multi-step task, check the dates and tell the user about overdue audits.
 - It lists the recommended scans that the user has not started yet, or declined (*Warning after an audit*).
-- It contains only links and short facts, no findings or rules. Links are relative, and a check proves that they work (`dev/automatic-checks`).
 
 ## External audit
 
