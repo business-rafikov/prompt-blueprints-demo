@@ -32,4 +32,4 @@ The approved list is the direct command for every step and phase of the build se
 ## End of the run
 
 - The run ends when the approved scope is done. The agent never starts the next step, substep or any other work on its own.
-- **Report:** what was done, what was skipped and why, the results of the audits, the questions collected during the run, what the user must do manually, the changed files, and a suggested commit message per substep (local session), the pushed commits (cloud session in solo mode) or the pull request (cloud session in team mode).
+- **Report,** also saved as a file (`dev/auditing`, *Reports*): what was done, what was skipped and why, the results of the audits, the questions collected during the run, what the user must do manually, the changed files, and a suggested commit message per substep (local session), the pushed commits (cloud session in solo mode) or the pull request (cloud session in team mode).

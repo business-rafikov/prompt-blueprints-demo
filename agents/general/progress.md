@@ -10,4 +10,5 @@ One file, `progress/status`, with the present state only.
 - Honest: known defects, missed goals and unchecked parts are listed as such.
 - The status of the steps of the first version is only in `dev/initial-build-sequence`; link to it.
 - Other files in this folder only for a large task whose notes would not fit, one per task. They are deleted when it is finished, after lasting knowledge has moved to its topic.
+- Regular reports about progress are separate files that keep the history: `dev/auditing`, *Reports*.
 - If the file contradicts the code or git, believe the code and correct the file.
