@@ -4,16 +4,18 @@ How databases, files and programs fulfil the data protection laws of the countri
 
 **This is not legal advice.** The agent builds the functions, collects facts and names gaps. The user decides about countries, purpose, legal basis, periods and contracts, with a lawyer or data protection officer where the risk is high.
 
-## How this file is built
+## General rules
 
-1. **The base** is the General Data Protection Regulation of the EU (GDPR, Regulation (EU) 2016/679), because most newer laws follow it. The sections from *Which data* to *Documents* describe it. Article numbers belong to the GDPR.
+### How this file is built
+
+1. ***General rules*** are the base: the General Data Protection Regulation of the EU (GDPR, Regulation (EU) 2016/679), chosen because most newer laws follow it. The sections from *Which data* to *Documents* describe it. Article numbers belong to the GDPR.
 2. ***Regions and countries*** names what other laws demand **in addition or differently.**
 3. ***Storage inside the country*** says where data may lie.
 4. ***Upcoming changes*** lists everything that is decided but not yet in force, or only proposed.
 
 **MUST:** build the base for every product with personal data, whatever the country. Then add the differences of each country where the product is offered.
 
-## Which law applies
+### Which law applies
 
 - Usually the law of the country **where the people are,** not only that of the owner or the server. Several laws can apply at once.
 - **Before the first table with personal data is created,** ask the user for the list of countries, and write it into the project file. A new country is a new decision.
@@ -28,7 +30,7 @@ How databases, files and programs fulfil the data protection laws of the countri
 | **Processor** | Processes data for a customer | Only on the customer's instruction; data of customers strictly separated; functions with which the customer fulfils the rights of people; return and deletion at the end of the contract |
 | **Joint controllers** | Several decide together | Written agreement about who does what |
 
-## Which data
+### Which data
 
 | Kind | Examples | Rule |
 |---|---|---|
@@ -41,7 +43,7 @@ How databases, files and programs fulfil the data protection laws of the countri
 
 Free text, uploaded files, logs and backups contain personal data too, even if nobody planned it.
 
-## Principles in the data model
+### Principles in the data model
 
 | Principle (Article 5) | What it means for the schema and the code |
 |---|---|
@@ -57,7 +59,7 @@ Free text, uploaded files, logs and backups contain personal data too, even if n
 - Separate what has different periods: an account, its invoices and its usage data are different tables.
 - Personal data is never a primary key, a file name or part of an address.
 
-## Legal basis
+### Legal basis
 
 Every purpose has exactly one legal basis (Article 6), written in the inventory **before** collecting. It is not exchanged later because another one is more convenient.
 
@@ -71,7 +73,7 @@ Every purpose has exactly one legal basis (Article 6), written in the inventory 
 
 Processing is only "for the contract" if the contract cannot be fulfilled without it. Advertising, analytics and training of AI are not.
 
-## Consent
+### Consent
 
 - Voluntary, separate for each purpose, no box ticked in advance, no service refused only because of it. Withdrawing is as easy as giving.
 - **What is stored for each consent:** internal identifier of the person, purpose, version and language of the text shown, time, way (form, app version), and time of withdrawal. Entries are added, not overwritten.
@@ -79,7 +81,7 @@ Processing is only "for the contract" if the contract cannot be fulfilled withou
 - **Storage on the device** (cookies, local storage, identifiers of apps, reading the device) falls under the ePrivacy rules of the countries: consent for everything not strictly necessary, also without personal data. Nothing of it is loaded before consent, checked with the network view of the browser.
 - E-mail advertising: consent confirmed by a link (double opt-in), and unsubscribing in every message without login.
 
-## Rights of people
+### Rights of people
 
 Answer **within one month** of receiving the request; it can be extended by two months for complicated cases, if the person is told in the first month. Usually free of charge.
 
@@ -100,7 +102,7 @@ Answer **within one month** of receiving the request; it can be extended by two 
 - Every request is recorded with date, kind, result and time of the answer, without the exported content.
 - With few users, a documented manual process is enough; the queries for it are prepared and tested.
 
-## Deletion
+### Deletion
 
 - **Every table, folder, index, queue, log and provider** with personal data has a period and a responsible job. "Unlimited" is not a period; "until the account ends plus 30 days" is.
 - **Order:** block the account, tell providers, delete derived data (indexes, caches, exports, embeddings), delete files, delete records, record the completion. The job can be repeated without damage and reports failures (`data/transactions`).
@@ -111,7 +113,7 @@ Answer **within one month** of receiving the request; it can be extended by two 
 - **Data that cannot be changed** (event stores, archives): personal parts are stored outside, or encrypted with one key per person that is destroyed when deleting.
 - A deleted person leaves behind only a record without name: identifier, date, kind.
 
-## By kind of storage
+### By kind of storage
 
 | Storage | Rule |
 |---|---|
@@ -126,7 +128,7 @@ Answer **within one month** of receiving the request; it can be extended by two 
 | **AI models** | `main/ai`. Data in a trained model can hardly be removed: no training with personal data without a decision |
 | **Development, testing** | Synthetic data only (`data/synthetic-datasets`) |
 
-## Providers and other countries
+### Providers and other countries
 
 - **Contract for processing (Article 28)** with every provider that receives personal data, **before** the first real record: hosting, e-mail, monitoring, support, AI. Its subcontractors are known, and changes are watched.
 - **Place:** prefer providers and regions in the EU or EEA. Remote access from outside, for example by support, counts as a transfer too.
@@ -137,7 +139,7 @@ Answer **within one month** of receiving the request; it can be extended by two 
   3. rare exceptions of Article 49, only with a lawyer.
 - The product must be able to change the provider, because such decisions have been cancelled by the court before.
 
-## Breach of protection
+### Breach of protection
 
 A breach is not only theft: also a lost backup, a wrong recipient, data that was deleted or could not be reached.
 
@@ -146,7 +148,7 @@ A breach is not only theft: also a lost backup, a wrong recipient, data that was
 - Every breach is recorded, also if it was not reported.
 - **Prepared in advance:** who decides, address of the authority, text for the people concerned, and logs that show **which** records were read.
 
-## Documents
+### Documents
 
 | Document | When | Where |
 |---|---|---|
@@ -155,6 +157,25 @@ A breach is not only theft: also a lost backup, a wrong recipient, data that was
 | **Impact assessment** (Article 35) | **Before** building: large amounts of special categories, systematic observation, evaluation of people, new technology with high risk; lists of the authorities | Prepared by the agent, decided by the user |
 | Contracts with providers | Each provider | Outside the repository; the project file names place and date |
 | Data protection officer (37), representative in the EU (27) | If the law demands it | The user decides |
+
+### Never
+
+- **NEVER** store a new category of personal data without purpose, legal basis, period and deletion.
+- **NEVER** use existing data for a new purpose, such as training AI or advertising, without the user's decision.
+- **NEVER** copy production data to development, testing, a notebook or an AI service.
+- **NEVER** store or send data to a country before the rules of the person's country for it are clarified.
+- **NEVER** say "GDPR compliant" or the same about another law in code, documents or texts for users.
+
+### Automatic checks
+
+- [ ] Every column with personal data is in the inventory, and every entry has a legal basis and period.
+- [ ] A test creates a person with data in **all** systems, exports and deletes them, and then searches everywhere for identifier, name and e-mail.
+- [ ] A test proves that deleted people do not return after a backup is restored.
+- [ ] A browser test proves that nothing unnecessary is stored or loaded before consent, and after refusing.
+- [ ] The jobs for deletion run; an alarm reports a failure or records older than their period.
+- [ ] Logs of a test run contain no personal data.
+- [ ] A program compares the real places of all databases, backups, logs and buckets with the permitted places of each regional profile.
+- [ ] For each country of the project: a test with a person of its regional profile checks place of storage, texts, age limit and signals.
 
 ## Regions and countries
 
@@ -253,7 +274,7 @@ Some laws forbid storing personal data outside the country, or allow it only aft
 
 ## Upcoming changes
 
-> **State: December 2026. Nothing in this section is in force yet,** unless a row says so. Check every row at the official source before relying on it, in every legal audit (`dev/auditing`, *Legal audit*), and at least every quarter if the country is on the project's list. A change that has come into force moves to the sections above.
+> **State: December 2026. Nothing in this section is in force yet,** unless a row says so. Check every row at the official source before relying on it, in every legal audit (`dev/auditing`, *Legal audit*), and at least every quarter if the country is on the project's list. A change that has come into force moves to the other sections.
 
 **MUST:** a **decided** change is planned as a task if the product will be in use on that date. A **proposed** one is only watched: nothing is built or left out because of it. Deadlines and periods are configuration, so that a change needs no new program.
 
@@ -286,23 +307,6 @@ Some laws forbid storing personal data outside the country, or allow it only aft
 | **Saudi Arabia** | Storage in the country as a rule | Consultation ended in November 2026 |
 | **Australia** | Second part of the reform: end of the exception for small companies, right to sue | Announced |
 
-## Never
+## Sources
 
-- **NEVER** store a new category of personal data without purpose, legal basis, period and deletion.
-- **NEVER** use existing data for a new purpose, such as training AI or advertising, without the user's decision.
-- **NEVER** copy production data to development, testing, a notebook or an AI service.
-- **NEVER** store or send data to a country before the rules of the person's country for it are clarified.
-- **NEVER** say "GDPR compliant" or the same about another law in code, documents or texts for users.
-
-## Automatic checks
-
-- [ ] Every column with personal data is in the inventory, and every entry has a legal basis and period.
-- [ ] A test creates a person with data in **all** systems, exports and deletes them, and then searches everywhere for identifier, name and e-mail.
-- [ ] A test proves that deleted people do not return after a backup is restored.
-- [ ] A browser test proves that nothing unnecessary is stored or loaded before consent, and after refusing.
-- [ ] The jobs for deletion run; an alarm reports a failure or records older than their period.
-- [ ] Logs of a test run contain no personal data.
-- [ ] A program compares the real places of all databases, backups, logs and buckets with the permitted places of each regional profile.
-- [ ] For each country of the project: a test with a person of its regional profile checks place of storage, texts, age limit and signals.
-
-**Sources:** [text of the GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj), [guidelines of the EDPB](https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en), [adequate countries](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en), [Data Privacy Framework list](https://www.dataprivacyframework.gov/list), [comparison of UNCTAD](https://unctad.org/page/data-protection-and-privacy-legislation-worldwide), and the official law gazette and authority of each country.
+[text of the GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj), [guidelines of the EDPB](https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en), [adequate countries](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en), [Data Privacy Framework list](https://www.dataprivacyframework.gov/list), [comparison of UNCTAD](https://unctad.org/page/data-protection-and-privacy-legislation-worldwide), and the official law gazette and authority of each country.

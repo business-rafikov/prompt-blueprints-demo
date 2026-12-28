@@ -1,5 +1,7 @@
 # NoSQL
 
+## General rules
+
 - Use it when the data or the access pattern needs it, not to avoid a schema. The structure is documented as strictly as SQL tables.
 - Design for the known queries, and list them in the project file.
 - Documents carry a version of their structure; code reads old versions, or a migration converts them.

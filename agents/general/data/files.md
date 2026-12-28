@@ -1,5 +1,7 @@
 # Files
 
+## General rules
+
 - Read with an established library, not with own text patterns. Foreign files: `main/security`, *Input*.
 - Large files are processed as a stream. Written files appear under their final name only when they are complete.
 - An export states its format and version. An import checks everything first and reports errors with their position, without leaving half of the data.
