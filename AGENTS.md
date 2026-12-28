@@ -32,7 +32,7 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 
 | Way | Used for | General part of a topic | Example |
 |---|---|---|---|
-| **Folder**, one file per topic | Large areas: `main`, `dev`, `coding`, `data` | The file with the same name | `main/security` → `agents/general/main/security.md` |
+| **Folder**, one file per topic | Large areas, and areas that grow by separate topics: `main`, `dev`, `coding`, `data`, `deployment` | The file with the same name | `main/security` → `agents/general/main/security.md` |
 | **Single file**, one first-level heading per topic | All other areas | The section whose heading matches: lowercase, words joined by hyphens | `legal/licenses` → *Licenses* in `agents/general/legal.md` |
 
 - **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
@@ -75,6 +75,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/qa` | Writing or running tests, checks before the end of a task, audit after a major step |
 | `main/financing` | Before any test with a paid AI system and any paid use of CI during development: limits that are never exceeded |
 | `main/release` | Versions, changelog, deployment, rollback |
+| `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; creating or deleting cloud resources |
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |

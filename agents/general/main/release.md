@@ -1,6 +1,6 @@
 # Release
 
-- **NEVER** release, deploy, publish or change a version number unless the user asks for it.
+- **NEVER** release, deploy, publish or change a version number unless the user asks for it. Only for development and testing in the cloud can the user permit automatic deployment once (`deployment/cloud`).
 
 ## Versions
 

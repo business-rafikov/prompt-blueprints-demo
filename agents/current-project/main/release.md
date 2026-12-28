@@ -1,7 +1,7 @@
 # Release
 
 - **Versions:** <scheme; where the number is stored>
-- **Environments:** <name, purpose, address, who may deploy>
+- **Environments** (in a cloud: `deployment/cloud`): <name, purpose, address, who may deploy>
 - **Way to release:** <steps or command>
 - **Way back:** <steps or command>
 

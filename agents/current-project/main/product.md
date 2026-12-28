@@ -27,6 +27,7 @@
 | Containers (`main/containers`) | <yes/no> | |
 | Kubernetes (`main/kubernetes`) | <yes/no> | |
 | Own servers (`main/operating-system`, `main/infrastructure`) | <yes/no> | |
+| Cloud (`deployment/cloud`) | <yes/no> | |
 | Money, bookings or stock (`data/transactions`) | <yes/no> | |
 | Charts and maps (`main/data-visualization`) | <yes/no> | |
 | Blockchain (`main/blockchain`) | <yes/no> | |
