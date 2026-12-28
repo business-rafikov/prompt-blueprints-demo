@@ -7,19 +7,7 @@ For systems in operation: taking over, examining, changing and repairing them. N
 1. Collect: addresses, access, repositories, documents, issue tracker, contacts, known problems from users, management and technicians.
 2. Start it locally and document each step (`dev/local-deployment`).
 3. Read before changing. Unusual solutions can have a reason: ask, then `main/strange-solutions`.
-4. Report the 5 to 20 most important problems with severity, probability, effect on the business and how much of the system is affected, and propose stages for improvement.
-
-## Special audits
-
-In addition to the looped audit (`main/qa`), when the user asks or once a year:
-
-| Audit | Main questions |
-|---|---|
-| Security | `main/standards`, *Security checklists*; threat model still correct? Also test and staging systems |
-| Stability | Highest load, limits, bottlenecks, alarms, retention of logs, load test |
-| Data | Lost, doubled or contradictory records; repairs by hand; where is delay allowed? |
-| Legacy | Unused parts, outdated technology, knowledge of only one person; for each part: rebuild, isolate or keep, with cost and risk |
-| Documentation | Minimum below present and correct? No secrets in it? |
+4. Carry out the regular audits (`dev/auditing`, *Regular audits*), and propose stages for improvement.
 
 ## Minimum documentation
 
@@ -63,5 +51,5 @@ Two frequent cases:
 | Continuously | Alarms, security announcements of the technologies used |
 | Weekly | Updates of images and dependencies, failed jobs |
 | Monthly | Restore a backup, costs, growth of data, expiring domains and contracts |
-| Every quarter | Documentation against reality, old feature switches |
+| Every quarter | Old feature switches; audits that are due (`dev/auditing`) |
 | Every half-year | Rights and accounts, exercise for an emergency |

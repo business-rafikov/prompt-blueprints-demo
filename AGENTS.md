@@ -72,7 +72,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/ui` | Anything the user sees or operates |
 | `main/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
 | `main/blockchain` | Blockchain, tokens, smart contracts |
-| `main/qa` | Writing or running tests, checks before the end of a task, audit after a major step |
+| `main/qa` | Writing or running tests, checks before the end of a task |
 | `main/financing` | Before any test with a paid AI system and any paid use of CI during development: limits that are never exceeded |
 | `main/release` | Versions, changelog, deployment, rollback |
 | `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; creating or deleting cloud resources |
@@ -88,6 +88,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `dev/initial-build-sequence` | Building the first version step by step |
 | `dev/large-run` | Long work without the user present; usual in the initial development stages |
 | `dev/automatic-checks` | Hooks, CI and other programs that enforce rules; start of a session that changes files |
+| `dev/auditing` | After every major step; regular audits of security, law, data, stability, legacy and documentation; before the first release |
 | `dev/skills` | Before proposing or creating a skill (not used at present) |
 | `ai/<section>` | AI models used **by the product**: providers, agents, prompts, cost, evaluation |
 | `i18n-l10n/<section>` | Texts, languages, formats of numbers and dates |
@@ -104,7 +105,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 2. **Ask** when a requirement is ambiguous and the answer changes the result, always for legal, privacy, money, calculation and data deletion questions. Ask everything at once. For small matters choose the usual solution and mention it.
 3. **Plan first** and wait for approval when a change touches several components, a database schema, a public interface, a file format, security, or cannot be undone. Give the files, the approach and the risks. Smaller changes proceed directly.
 4. **Change only what the task needs.** No refactoring or reformatting of unrelated code; suggest it separately.
-5. **Verify** with the checks in `main/qa`. Report what ran and its real result. Never say that something works if it was not tried. **MUST:** after every major step, run the looped audit (`main/qa`, *Audits*).
+5. **Verify** with the checks in `main/qa`. Report what ran and its real result. Never say that something works if it was not tried. **MUST:** after every major step, run the looped audit (`dev/auditing`, *Looped audit*).
 6. **Document** in the same task (section 4).
 7. **Report** at the end: what changed, what was not done or not checked, what the user must do manually, the changed files, and a commit message (`dev/git`).
 

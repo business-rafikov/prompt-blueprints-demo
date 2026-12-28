@@ -1,0 +1,90 @@
+# Auditing
+
+The only home of all rules for audits. An audit searches for problems in finished work, in addition to the tests and checks of `main/qa`.
+
+| Kind | When | Scope |
+|---|---|---|
+| **Looped audit** | After every major step | What the step changed |
+| **Regular audits** | At fixed times and before important events | One subject in the whole project |
+| **External audit** | When an agent's audit is not sufficient | Agreed with the examiner |
+
+## Rules for all audits
+
+- Report real findings with proof: place, effect, and how it was found. An assumption is marked as such.
+- Every finding has a **severity** (critical, high, medium, low), and states probability, effect on the business and how much of the system is affected.
+- **NEVER** end an audit early, or make a finding seem smaller, to finish a step. If an area could not be examined, say so.
+- **Not corrected without asking:** findings whose correction needs approval (`AGENTS.md`, section 3), changes the agreed behaviour, or lies outside the scope. They are reported to the user and listed in `progress/status`.
+- When the user asks only for a report, nothing is corrected.
+- The project file records date, kind, scope, number of rounds and each important finding with its effect. Weaknesses of security that are not fixed yet: `main/security`, *Operation*.
+- An audit by an agent does not replace an external one. Say so when reporting.
+
+## Looped audit
+
+**MUST:** after every major step, run a looped audit of quality, standards, security and documentation. The step is finished only when a complete round finds nothing new.
+
+- **Major step:** a step of `dev/initial-build-sequence`, a new feature or component, or a large refactoring. Small tasks need only the usual checks.
+- **Scope:** everything the step changed and everything that depends on it. The whole project is audited after the last step of the build sequence, before the first release, and when the user asks.
+
+| Area | What is examined |
+|---|---|
+| Quality | Every changed file is read again: errors, special cases, coding rules, duplicates of ready solutions, deprecated features, missing tests, cost and limits. All checks run |
+| Standards | Requirements of the checklists in `main/standards` that the step touches; official guides of the languages and frameworks used |
+| Security | `main/security`, `main/privacy`, `main/containers`, `main/kubernetes`, `main/operating-system`, `main/infrastructure`, `deployment/cloud` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
+| Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
+
+**The loop**
+
+1. Examine all four areas and list the findings.
+2. Correct them, with a test where possible. The rule itself is the permission for corrections within the scope of the step.
+3. Run the checks and begin again with 1, because corrections cause new mistakes. Each round reads the files anew instead of relying on the round before.
+4. End when a round finds nothing new in any area. Findings that wait for the user's answer do not keep the loop running.
+
+After 5 rounds that still bring new findings, stop and report: the solution probably has a deeper problem. The step then counts as unfinished.
+
+## Regular audits
+
+Each is carried out before the first release, then at least as often as the table says, and when the user asks. The result is a report with a summary, the 5 to 20 most important findings and proposed steps. Corrections follow after the user's decision.
+
+| Audit | At least | Main questions |
+|---|---|---|
+| Security | Every year | *Security checklists* of `main/standards`; is the threat model still correct? Open services and rights in all environments, also testing |
+| **Legal** | Every year, and see *Legal audit* | Does the product meet its legal obligations, and is this proven? |
+| Data | Every year | Lost, doubled or contradictory records; repairs by hand; where is delay allowed? |
+| Stability | Every year, and before high load | Highest load, limits, bottlenecks, alarms, retention of logs, load test |
+| Legacy | Every year | Unused parts, outdated technology, knowledge of only one person; for each part: rebuild, isolate or keep, with cost and risk |
+| Documentation | Every quarter | *Minimum documentation* of `main/maintenance` present and correct? No secrets in it? |
+
+### Legal audit
+
+**Also necessary** when the product is offered in a new country or to a new group (for example children or consumers), processes a new kind of personal data, uses a new provider or AI model, changes its prices or business model, or when an important law changes.
+
+**The agent collects facts and names gaps. It does not decide whether something is legal:** the user does this, with a lawyer where the damage could be large. No report says "legally compliant".
+
+First the user names countries, groups of users, business model and applicable laws. Then examine:
+
+| Area | Questions |
+|---|---|
+| Licences | Does the list of `legal/licenses` match everything really delivered: libraries, images, fonts, pictures, data, AI models? Are conditions and notices fulfilled? Has a licence changed? |
+| Origin | Are the rights to all code, texts and pictures settled, also for contributions from outside and results of AI? |
+| Personal data | Does the inventory of `main/privacy` match the real tables, logs, backups and network connections? Are purpose, legal basis, retention and deletion stated, and does deletion work? |
+| Third parties | Is there a contract for processing data with every provider that receives personal data? In which countries is the data? |
+| Consent | Does anything unnecessary start before consent? Is refusing as easy as agreeing? Is consent recorded and can it be withdrawn? |
+| Legal texts | Are the privacy policy, terms of use, information about the provider and contact present, reachable, dated, and do they describe the real behaviour? In all languages offered? |
+| Sales to consumers | Are total price, subscription, extension, withdrawal and cancellation shown clearly? No misleading design (`main/ui`, *Transactions*) |
+| Accessibility | Which obligations apply, and what does the last check show (`main/standards`, *Web*)? |
+| AI in the product | Which duties of information, documentation or human supervision apply? Is AI recognizable to users (`ai`, *Safety*)? |
+| Industry | Do special rules apply: payments, crypto-assets, health, children, employment, export of encryption? Are permits needed? |
+| Names | Has the name been checked for trademarks? Are foreign names and logos used correctly (`legal/licenses`)? |
+| App stores | Do the declarations about data, age and encryption match the app? |
+| Obligations to keep and report | How long must invoices and records be kept? Who reports a data breach to whom, and in what time? |
+
+- For each question: *fulfilled* with proof, *gap*, *not applicable* with reason, or *for the lawyer*.
+- Gaps that can cause fines, claims or a stop of sales are critical, are reported at once, and block a release until the user decides.
+- Laws are looked up in the official source with their date, never quoted from memory.
+- **NEVER** send personal data, contracts or confidential findings to foreign services for this audit.
+
+## External audit
+
+- Recommended to the user before the first processing of real money, health data or large amounts of personal data, when a customer or law demands it, and for doubtful legal questions.
+- **MUST** for smart contracts before real money, and again after changes (`main/blockchain`).
+- The agent prepares it: scope, access to a test system, documents, known weaknesses. Attack tests need written permission of the owner and follow the rules of the providers.

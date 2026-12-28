@@ -35,7 +35,7 @@ Only for projects that use a blockchain, tokens or smart contracts.
 ## Tests and release
 
 - Unit tests, tests of rules with random input (fuzzing, invariants), static analysis (Slither), tests on a copy of the main network, then a test network for some weeks.
-- An independent audit before real money, and again after changes. An audit by an agent does not replace it.
+- Independent audit: `dev/auditing`, *External audit*.
 - Putting a contract on a main network, and every transaction with real value, is done by the user.
 - Libraries: viem or ethers. `web3.js` has been discontinued.
 - Monitoring of events, unusual amounts and changes of rights, with a tested plan for emergencies.

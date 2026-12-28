@@ -34,7 +34,7 @@ Which external standards and official guides apply, and how they are followed. T
 
 1. When the area is planned, go through all requirements and mark each one in the project file or a list linked there: applies, does not apply (reason).
 2. Fulfil the applicable ones while building, not at the end. Where possible a test or automatic check carries the number of the requirement.
-3. In the looped audit (`main/qa`), check those that the step touches; before a release, all of them. Status: *fulfilled* (with proof), *open*, *exception* (with approval).
+3. In the looped audit (`dev/auditing`), check those that the step touches; before a release, all of them. Status: *fulfilled* (with proof), *open*, *exception* (with approval).
 4. An open requirement is a finding. "Probably fulfilled" counts as open.
 
 ## Web
