@@ -75,6 +75,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
 | `main/blockchain` | Blockchain, tokens, smart contracts |
 | `main/ai` | AI models used **by the product**: providers, formats (JSON, Markdown, text and others), prompts, agents and tools, retrieval, security, costs, evaluation |
+| `main/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
 | `main/qa` | Writing or running tests, checks before the end of a task |
 | `main/financing` | Before any test with a paid AI system and any paid use of CI during development: limits that are never exceeded |
 | `main/release` | Versions, changelog, deployment, rollback |
