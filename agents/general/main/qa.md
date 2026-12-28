@@ -13,7 +13,7 @@ The project file lists the exact commands. The **quick check** (format, static a
 - Interfaces between separately delivered services have contract tests, for the old and the new version.
 - Before high load is expected (first release, season, campaign): load test with realistic data, and test of failures (service stopped, slow network, full disk).
 - An unstable test is a defect: find the cause; do not repeat it until it passes.
-- Tests never call paid services or production systems. Such checks run only on the user's request.
+- Tests never call paid services or production systems. Such checks run only on the user's request and within the budget (`main/financing`).
 - The default configuration is tested, not only the one used during development. If that is impossible, for example because it costs money, imitate the outside part and name the gap in the project file.
 
 ## Audits

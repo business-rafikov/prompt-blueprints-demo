@@ -29,4 +29,4 @@ How source code becomes a tested and deliverable artifact.
 - Its rights are minimal: read-only by default, and no secrets for code from outside contributors.
 - OWASP Top 10 CI/CD Security Risks (`main/standards`). Actions of others are fixed to the complete commit. Code from outside never runs with secrets or on own runners.
 - **NEVER** let a workflow push to the main branch, merge or approve, unless the project file permits it.
-- Workflows that cost money or publish something start only by hand.
+- Workflows that cost money or publish something start only by hand. The only exception: the usual checks, within the chosen budget (`main/financing`).

@@ -64,7 +64,7 @@ For answers based on documents or records (RAG).
 - Limit retries. Handle timeouts, rate limits, refusals, cut-off and invalid answers.
 - **Test the limits with the prices and sizes of the model that is really configured**, with imitated replies. Limits that work with a free or cheap model can stop an expensive one at the first step.
 - Set a spending limit in the provider's account as a second protection; the user does this.
-- The project file names the amount above which a development or test run needs approval.
+- Limits for tests during development: `main/financing`.
 
 # Evaluation
 
