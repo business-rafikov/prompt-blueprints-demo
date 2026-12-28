@@ -1,4 +1,4 @@
-# Natural language processing
+# NLP
 
 Languages of the project: `i18n-l10n/languages`.
 

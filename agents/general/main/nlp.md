@@ -1,6 +1,6 @@
-# Natural language processing
+# NLP
 
-Processing of human language **by the product**: separating words, search, word forms, sorting, recognizing languages, spelling. Texts and formats of the interface: `i18n-l10n`. AI models: `main/ai`.
+Natural language processing: how human language is handled **by the product**: separating words, search, word forms, sorting, recognizing languages, spelling. Texts and formats of the interface: `i18n-l10n`. AI models: `main/ai`.
 
 | Section | Content |
 |---|---|
