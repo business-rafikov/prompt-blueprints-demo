@@ -40,6 +40,7 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 - `features`, `decisions`, `overrides` and `synthetic-datasets` are collections: the whole general file applies to every file in the folder.
 - Either part may be absent. A missing general part means that only the project's rules exist; a missing project part means that only the general rules apply.
 - A project file is created when there is something to write in it, never in advance.
+- `agents/current-project/README.md` is not a topic but the overview with links to the latest audits and reports (`dev/auditing`, *Overview*).
 
 ### Overrides
 
@@ -97,7 +98,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `features` | The behaviour of one feature |
 | `decisions` | Changing a decided approach, making a significant decision |
 | `synthetic-datasets` | Test, sample and demo data |
-| `progress/status` | Start and end of a multi-step task |
+| `progress/status`, `agents/current-project/README.md` | Start and end of a multi-step task |
 
 ## 3. How to work
 
