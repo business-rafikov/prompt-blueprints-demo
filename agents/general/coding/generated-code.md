@@ -13,7 +13,7 @@ Agents write plausible code quickly. Typical faults are known: invented packages
 
 ## No deprecated features (MUST)
 
-- **NEVER** use functions, options, packages, services or versions that are deprecated, abandoned or without security support. The knowledge of an agent is older than the current versions: check the documentation of the **installed** version, its changelog and migration notes.
+- **NEVER** use functions, options, packages, services or versions that are deprecated, abandoned or without security support. Only the latest stable versions are used (`main/build-logic`, *Versions*). Check the documentation of the **installed** version, its changelog and migration notes.
 - Switch deprecation warnings on in development and CI, and treat new ones as errors. **NEVER** suppress them.
 - If existing code uses something deprecated, do not copy the pattern. Use the current way for new code and report the old place; replacing it is a separate task.
 - An unavoidable exception needs approval, with the date on which the feature disappears and the plan for its replacement.

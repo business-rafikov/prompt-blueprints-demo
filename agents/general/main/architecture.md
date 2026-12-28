@@ -20,10 +20,9 @@ Describes the components, what each is responsible for, how they depend on each 
 
 ## Technology
 
-- Use current stable versions with long support. Check the real current version instead of relying on memory.
+- Only the latest stable versions: `main/build-logic`, *Versions*.
 - Ready solutions before own code, and no deprecated features: `coding/generated-code`.
 - **NEVER** implement own cryptography, password storage or session handling (`main/security`).
-- **NEVER** use pre-release versions in production without approval.
 
 ## Public interfaces (API, events, file formats)
 
