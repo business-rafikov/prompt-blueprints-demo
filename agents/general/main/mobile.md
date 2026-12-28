@@ -42,6 +42,7 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 ### Switching
 
 - In the settings, reachable in at most three steps, and on the login screen if the app has one. The user confirms, and the app shows the start screen of the other profile.
+- **MUST: when the user chooses the demo profile, the app asks which language of the demo content to import** (*Choosing the language*).
 - **Complete change:** stop running jobs and connections, close the storages, discard everything in memory (view models, caches, session), then build up again with the other suffix. Nothing of the old profile remains visible, also not in notifications, widgets, or the preview of recent apps.
 - **The demo profile is always recognizable:** a permanent mark on every screen, not only a colour (`main/ui`). It also appears in exported files and shared content.
 - After a restart, the last profile is active again. The normal one is the default after installation.
@@ -85,13 +86,22 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 - **Everything a user reads is included:** names, titles, descriptions, messages, comments, categories, search examples, prepared answers of AI, text in pictures and documents, subtitles.
 - **Written for the language, not translated word by word:** names of people and places, addresses, currency, units, food, holidays and everyday situations fit a region where it is spoken. All values stay invented (`data/synthetic-datasets`).
 - **The same basis for all:** each record has the same identifier, amounts, relative dates and states in every language, so that each function and state can be examined in each language. Only texts and regional details differ. Numbers and dates come from code.
-- The demo profile starts in the language of the app, and **the language of the demo content can be chosen separately.** Changing it replaces the texts of prepared records; records created or changed by the user remain as they are.
 - Some records mix languages on purpose: Latin names in Arabic text, English terms in Japanese, emoji.
 - **Quality:** texts from a model are marked as unchecked until a native speaker has read them (`main/i18n-l10n`, *Localization*). Lingala, Malagasy and Amharic are checked first, because models make more mistakes there. No text goes into pictures for the store unchecked.
-- **Size:** texts are stored for each language separately. If all together exceed the limit in the project file, English and the language of the device are delivered with the app, and the others are loaded when chosen.
+- **Size:** texts are stored for each language separately. If all together exceed the limit in the project file, English and the language of the device are delivered with the app, and the others are loaded when chosen; the choice then shows the size.
 - Fonts: if the device has none for a script, the app brings a permitted one (`legal/licenses`).
 - **An automatic check** compares all languages with English: same records and fields, nothing empty, nothing left in English by mistake, correct script, placeholders complete.
 - Fewer or other languages only by the user's decision, recorded in `overrides`.
+
+#### Choosing the language
+
+- **The list appears when the demo profile is chosen,** before the import. It contains all languages above, each with its own name and the name in the language of the app ("العربية – Arabic"), with a search field, no flags.
+- The language of the app is selected in advance, otherwise English, so that one tap is enough. The user can also cancel and stays in the normal profile.
+- **Only the chosen language is imported** into the storage with `_demo`, with visible progress. The import is complete or has no effect: after an interruption or without a network, the app says so and offers a language that is already on the device.
+- **The interface keeps its language.** If the app is also offered in the chosen one, it asks whether the interface should change too, only for the demo profile.
+- On later visits the app opens the demo profile with the language imported last, without asking again. **"Change language of demo data"** stands in the settings and at the permanent mark of the demo profile.
+- Another language replaces the prepared records. If the user has created or changed something in the demo profile, the app asks first: keep these records or start afresh.
+- "Reset demo data" restores the initial state in the present language.
 
 ### Effects outside the app
 
@@ -113,4 +123,5 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 - An update of the app migrates both databases, also the one that is not active.
 - In the demo profile, the test records all connections: none goes to production.
 - Automatic tests of the interface run through every function in the demo profile (`main/qa`).
+- Choosing the language: import of each one, cancelling, interruption, no network, change with own records, restart. The normal profile remains unchanged each time.
 - **In every language of the demo content:** pictures of the most important screens, searched for cut-off text, empty squares instead of characters, wrong direction and wrong line breaks. At least Arabic, Urdu, Thai, Tamil, Amharic and Japanese are also looked at by a person.
