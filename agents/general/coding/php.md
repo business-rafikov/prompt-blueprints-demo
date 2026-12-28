@@ -23,5 +23,6 @@
 
 ## Frameworks and libraries
 
-- **Frameworks:** `coding/frameworks/laravel`, `coding/frameworks/symfony`, `coding/frameworks/yii`, `coding/frameworks/codeigniter`, `coding/frameworks/cakephp`, `coding/frameworks/slim`, `coding/frameworks/wordpress`
+- **Frameworks:** `coding/frameworks/laravel`, `coding/frameworks/symfony`, `coding/frameworks/yii`, `coding/frameworks/codeigniter`, `coding/frameworks/cakephp`, `coding/frameworks/slim`
+- **Content management systems:** `coding/cms/wordpress`, `coding/cms/drupal`
 - **Libraries:** `coding/libs/php`

@@ -38,7 +38,7 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 
 - **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
 - **When to split:** when a single file grows beyond about 120 lines and its topics are usually needed separately. Move the whole area into a folder, one file per first-level heading, and update the table above. References stay valid because they name topics, not files. An area never exists in both ways at once.
-- `coding` has two subfolders, `frameworks` and `libs`. Their topics have three parts: `coding/frameworks/laravel` → `agents/general/coding/frameworks/laravel.md`, project part in `agents/current/coding/frameworks/laravel.md`.
+- `coding` has the subfolders `frameworks`, `cms` (content management systems) and `libs`. Their topics have three parts: `coding/frameworks/laravel` → `agents/general/coding/frameworks/laravel.md`, project part in `agents/current/coding/frameworks/laravel.md`.
 - `decisions`, `overrides` and `data/synthetic-datasets` are collections: the whole general file applies to every file in the project folder of the same name, for example `agents/current/data/synthetic-datasets/`. In the same way, `features/general-rules` applies to every description of a feature in `agents/current/features/`.
 - Either part may be absent. A missing general part means that only the project's rules exist; a missing project part means that only the general rules apply.
 - A project file is created when there is something to write in it, never in advance.
@@ -85,7 +85,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/release` | Versions, changelog, deployment, rollback |
 | `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; region and country of storage; alerts against overuse of resources and costs; creating or deleting cloud resources |
 | `deployment/kubernetes` | Clusters, manifests, Helm charts |
-| `deployment/monitoring` | Metrics, traces, logs, alarms, goals for availability and speed |
+| `deployment/monitoring` | Metrics, traces, logs, alarms, goals for availability and speed; OpenTelemetry, Prometheus, Grafana, Loki, Jaeger, Sentry and similar |
 | `features/general-rules` | The behaviour of one feature; describing a new or changed feature |
 | `features/nlp` | Processing human language: search in texts, separating words, word forms, sorting, recognizing languages; every language other than English |
 | `features/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
@@ -95,9 +95,10 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |
 | `coding/<language>` | Writing or changing code, also shell scripts; always with `coding/general-rules` and `coding/generated-code` |
 | `coding/frameworks/<name>` | Code that uses this framework, for example `laravel`, `django`, `react`, `android` |
+| `coding/cms/<name>` | Websites, extensions and themes for a content management system: `wordpress`, `drupal` |
 | `coding/libs/<language>` | Code that uses or adds a library |
-| `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules` |
-| `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
+| `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules`. Kinds: `sql`, `nosql`, `key-value`, `files`, `object-storage`, `search` (Elasticsearch, OpenSearch, Solr, Lucene), `vector`, `graph`, `spatial` (geolocation, topology), `time-series`, `analytical` (ClickHouse), `messaging` (Kafka, RabbitMQ, Beanstalkd) |
+| `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events; isolation levels and relaxing them |
 | `data/synthetic-datasets` | Test, sample and demo data |
 | `data/data-protection` | Personal data under the laws of the countries of use (GDPR, Russia, Asia, America and others): schema, consent, rights of people, deletion, place of storage, breaches, upcoming changes; always with `main/privacy` |
 | `dev/git` | Before any git command that changes something; content of `.gitignore` |

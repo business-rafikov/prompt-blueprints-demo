@@ -43,6 +43,7 @@ The server side normally stays with the owner, so using it does not deliver it. 
 | AGPL | **NEVER** | Ask: its conditions already apply when users reach it over a network | **NEVER** |
 
 - A separate program is unmodified, runs in its own process and could be replaced by another. Check the licence of its client library separately, because it becomes part of our code.
+- **Content management systems under GPL** (WordPress, Drupal): own extensions and themes run in the same process and are usually regarded as derived from them. On the owner's server nothing has to be published, but when delivered they come under the GPL too. Therefore choose such a system only with the user's approval, and keep valuable own logic in a separate service.
 - Before a product with separate GPL or AGPL programs is delivered to a customer, tell the user which conditions then have to be fulfilled.
 - Bundling and minifying must keep required copyright notices, for example in a file with third-party licences.
 - Fonts, scripts and maps from foreign servers have terms of use and send data about visitors: host them ourselves where the licence allows it (`main/privacy`).
