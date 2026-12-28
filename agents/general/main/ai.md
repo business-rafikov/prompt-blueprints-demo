@@ -1,13 +1,34 @@
 # AI
 
-How the product and an AI model exchange data: **formats** of input and output, and **security** of the exchange. Choice of models, tools, retrieval, costs and evaluation: area `ai`.
+All rules for AI models used **by the product**, for example chat, search by meaning, extraction or agents. They do not concern the AI agents that develop the product.
 
 **MUST:** follow the OWASP Top 10 for LLM applications (`main/standards`, *Security checklists*), the OWASP cheat sheets on [prompt injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) and, if used, on [MCP](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), and the documentation of the provider for the exact model.
 
-## Two principles
+| Section | Content |
+|---|---|
+| *Principles* | When AI is used, and what always applies |
+| *Providers and models* | Choice, versions, keys |
+| *Format of the output* | JSON, Markdown, text and all other options; checking of answers |
+| *Prompts and format of the input* | Structure, roles, examples, history |
+| *Agents and tools*, *Retrieval* | Several steps, own documents |
+| *Security* | Foreign instructions, rights, data, abuse |
+| *Costs and limits* | Budget, repetitions, switching off |
+| *Evaluation*, *Tests* | Quality, attacks |
 
-1. **A format proves nothing about the content.** Valid JSON can contain wrong or invented values. Code checks both.
-2. **Everything that comes from a model is untrusted,** like the input of an unknown user. Everything that goes into a model can change its behaviour.
+## Principles
+
+1. **AI only where ordinary code cannot do the task reliably.** Arithmetic, dates, sorting, rights and exact lookups are done by code.
+2. **A format proves nothing about the content.** Valid JSON can contain wrong or invented values. Code checks both.
+3. **Everything that comes from a model is untrusted,** like the input of an unknown user. Everything that goes into a model can change its behaviour.
+
+## Providers and models
+
+- The product talks to one connector of its own. Provider, model, address, key and prices are configuration; changing them needs no change of the business code.
+- Fix the exact model version. A change of model or version is a change of behaviour: repeat *Evaluation* first.
+- Check names, prices, limits and parameters in the provider's current documentation, never from memory.
+- Before data goes to a provider, clarify with the user: which data, where it is processed, how long it is stored, whether it is used for training (`main/privacy`).
+- Keys exist only on the server, never in the browser or a mobile app.
+- Licence of local models: `legal/licenses`.
 
 ## Format of the output
 
@@ -74,16 +95,43 @@ One place in the product uses one format. The choice is written in the project f
 
 **During creation (*streaming*):** show only text for people, cleaned again with every part. Results for programs and tool calls are processed only when complete and checked. If a check fails later, the shown text is marked or removed.
 
-## Format of the input
+## Prompts and format of the input
 
+- Prompts and tool descriptions are files in the repository, separate from code, with one place for each.
+- A prompt states the task and its purpose, the available data, the limits, the format of the answer, and what to do when information is missing.
+- Prompts are public: no secrets and no access rule in them.
+- Changes are justified by an evaluation, not by a single good example.
 - **Order:** fixed instructions and tools first, then examples, then data, then the question. The unchanged beginning can be cached by the provider and costs less.
 - **Roles:** our rules are in the system or developer message. **NEVER** put foreign text there: no names, documents, results of tools or memories.
 - Separate parts by headings or tags with clear names. Foreign text is in a part of its own, with its origin: `<document id="3" source="upload">…</document>`. Remove or escape our own tags in foreign text.
 - Structured data as JSON; many equal rows as CSV or a table with a header, because it is shorter; documents as Markdown or simple text without menus and advertising.
-- Say what to do instead of only what not to do. State the purpose, limits, the behaviour for missing information, and 1 to 5 examples that show exactly the wanted format, including a difficult case.
+- Say what to do instead of only what not to do. Give 1 to 5 examples that show exactly the wanted format, including a difficult case.
 - The history of a conversation is stored and assembled by the server. The browser sends only the new message; otherwise users can invent earlier answers.
 - Long histories are shortened by a described procedure. Summaries by a model are untrusted too.
 - Limit length before sending, counted with the method of the provider.
+
+## Agents and tools
+
+- Start with a single call, then a fixed sequence of calls. An agent that chooses its own steps only when the steps cannot be known in advance.
+- Tools are few, narrow and clearly described, and read-only by default. Rights, confirmation of actions, tools from others: *Security*.
+- Limits in code: steps, time, tokens, size of tool results. Stop when the same call repeats.
+- **The last step:** when the steps or the money are nearly used up, tell the model that it must answer now, and also forbid tools by a setting of the provider, because a message alone can be ignored. Keep enough budget for this answer, so that a long search does not end without a result.
+- Record every run: question, calls, sources, tokens, cost, time, errors, within the rules of `main/privacy`.
+
+## Retrieval
+
+For answers based on documents or records (RAG).
+
+- Use queries for records and totals; search by meaning and by keyword for text. Combine both.
+- Keyword search is tested for every language separately: word endings, languages without spaces between words, words that change form.
+- Whether two names mean the same thing is decided by identifiers first and by comparing letters second. Embeddings find related things, not identical ones.
+- Split documents by their structure. Store source, position, version, date, language and rights with each part.
+- Check rights **inside** the search, before the model sees anything.
+- Answers name their sources. Code checks that every cited source was read and every quote matches it.
+- Without evidence the answer is "not found"; the model does not fill the gap from its own knowledge.
+- "Not found" is accepted only if a search has worked. A failed search is reported as a failure.
+- While documents are still being imported, the user sees that answers can be incomplete.
+- A new embedding model means calculating all embeddings again: a decision of the user.
 
 ## Security
 
@@ -114,21 +162,42 @@ One place in the product uses one format. The choice is written in the project f
 - Send only the fields the task needs. Replace names and numbers with placeholders where possible, and insert them again in code.
 - **NEVER** send secrets, passwords or keys to a model. What the user may not see does not get into the context, because no instruction reliably keeps it secret.
 - Contexts, memories, caches and search results are separated by user and customer. Every memory can be seen and deleted by the user.
-- Contracts, place of processing, storage and training: `ai/providers-and-models` and `main/privacy`. Requests and answers in logs are personal data.
+- Contracts, place of processing, storage and training: *Providers and models*, `main/privacy`. Requests and answers in logs are personal data.
 
 ### Protection against abuse
 
-- Limits for length, number, steps and cost (`ai/costs-and-limits`), also for anonymous users; login or another barrier before expensive functions.
+- *Costs and limits* apply to anonymous users too; login or another barrier stands before expensive functions.
 - Harmful or illegal content: use the protection of the provider or a check of input **and** output, chosen for the purpose, with a way for users to report problems.
-- One switch turns off AI, single tools or a model (`ai/costs-and-limits`).
 
 ### Towards the user
 
 - Users recognize that they are dealing with AI, that answers can be wrong, and on which sources they are based. Decisions with serious consequences for people are made by a person.
 - The product never presents an error, refusal or missing result as an answer.
 
+## Costs and limits
+
+- Limits are enforced by code on the server, never only by the prompt: length of input and output, steps, requests per user and address, cost per request, per day and per month.
+- Reserve the highest possible cost before a call and replace it with the real one afterwards, so that parallel requests cannot exceed the budget.
+- One switch turns off all AI calls; single tools and models can be switched off too. The product then shows a clear message and keeps its other functions.
+- A call with an unknown result, for example after a timeout, counts as paid. A retry is made only if the limits still allow the highest cost once more.
+- Limit retries. Handle timeouts, rate limits, refusals, cut-off and invalid answers.
+- **Test the limits with the prices and sizes of the model that is really configured**, with imitated replies. Limits that work with a free or cheap model can stop an expensive one at the first step.
+- Set a spending limit in the provider's account as a second protection; the user does this.
+- Limits for tests during development: `main/financing`.
+
+## Evaluation
+
+- Before building, define with the user what a good result is: a set of cases with known answers, and pass marks.
+- Include cases without an answer, hostile input and every supported language.
+- Separate the cases for development from those of the final test. **NEVER** tune the system on the final test, and never change cases or pass marks to look better.
+- Compare by code where possible. A model as a judge is checked against judgements of people.
+- Automated tests use scripted model answers and cost nothing. Tests with real models start only on request.
+- Report quality, cost and time together, with the exact model, and include weak results.
+- A result belongs to one state of the prompts, tools, model and search. After a change to them, mark it as outdated until it is measured again.
+- Measure one change at a time with the same cases, before and after. State what became worse too.
+
 ## Tests
 
 - For each format: valid, cut-off, refused, empty, additional text around it, unknown field, wrong type, very long, other language and script.
 - For security, a fixed collection of attacks in the languages of the product: direct, hidden in a document, picture or tool result, over several messages, with images and links that carry data out, with foreign user numbers. Expected is **what must not happen** (action, data, call), not a certain wording.
-- Tests use imitated answers (`main/qa`). Attack tests with the real model run within the budget (`main/financing`) after every change of model, prompt or tool.
+- Tests of formats use imitated answers. Attack tests with the real model run within the budget (`main/financing`) after every change of model, prompt or tool.

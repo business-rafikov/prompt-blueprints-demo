@@ -5,7 +5,7 @@ How much money may be spent **during development** on:
 - **AI systems:** calls of paid models for tests, evaluation and trial runs of the product;
 - **CI:** GitHub Actions and similar environments, including computing time, storage, data transfer and other paid runners.
 
-Not included are the product in operation (`ai/costs-and-limits`) and the subscription of the agent that develops the product.
+Not included are the product in operation (`main/ai`, *Costs and limits*) and the subscription of the agent that develops the product.
 
 **MUST:** each project has exactly one of the four budgets below, chosen by the user and written in the project file. Its limit is **never** reached or exceeded. If no budget is chosen, nothing that costs money is started: ask.
 
