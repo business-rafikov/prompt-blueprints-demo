@@ -23,7 +23,7 @@ Rules for invented data for tests, demos, screenshots and evaluation. Each datas
 ## Use
 
 - The answer key and test questions are stored where the tested system cannot read them.
-- The product works without the dataset. Demo data never gets into production by itself.
+- The product works without the dataset. Demo data never gets into production by itself. Demo profile of mobile apps, in separate storage: `main/mobile`.
 - Large datasets are generated or stored outside git, unless the project file permits it.
 
 ## Description

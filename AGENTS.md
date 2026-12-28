@@ -72,6 +72,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/security` | Login, rights, secrets, untrusted input, network, files, encryption |
 | `main/privacy` | Personal data, logs, retention, deletion, sending data to third parties |
 | `main/ui` | Anything the user sees or operates |
+| `main/mobile` | Mobile apps: demo profile with separate storage (`_demo`), switching, where other rules for apps are |
 | `main/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
 | `main/blockchain` | Blockchain, tokens, smart contracts |
 | `main/ai` | AI models used **by the product**: providers, formats (JSON, Markdown, text and others), prompts, agents and tools, retrieval, security, costs, evaluation |
@@ -83,7 +84,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/approvals` | Anything that needs the user's approval; check whether it was already given |
 | `main/rejections` | Before proposing an alternative to a documented approach |
 | `main/strange-solutions` | Before correcting or simplifying something that looks wrong or unusual |
-| `coding/<language or framework>` | Writing or changing code, also shell scripts; always with `coding/general-rules` and `coding/generated-code` |
+| `coding/<language or framework>` | Writing or changing code, also shell scripts, with the standards of its frameworks and libraries; always with `coding/general-rules` and `coding/generated-code` |
 | `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules` |
 | `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
 | `dev/git` | Before any git command that changes something |

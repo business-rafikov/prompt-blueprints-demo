@@ -1,0 +1,76 @@
+# Mobile
+
+Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform). Other topics with rules for apps:
+
+| Subject | Topic |
+|---|---|
+| Environments, identifiers, values and keys in the app | `main/environment`, *Mobile apps* |
+| Security (OWASP MASVS) | `main/standards`, *Security checklists*; `main/security` |
+| Code | `coding/kotlin`, `coding/react`, for other languages `coding/general-rules` |
+| Interface, accessibility | `main/ui` |
+| Texts in many languages | `i18n-l10n`, `main/nlp` |
+
+## Demo profile
+
+**MUST:** every app that stores data on the device has two profiles, and the user can switch between them in the interface:
+
+- **Normal profile:** the real data.
+- **Demo profile:** invented data with which **every function can be examined in detail**, without login, preparation or danger for real data.
+
+### Separate storage with the suffix `_demo`
+
+**MUST:** each storage of the app exists twice. The one of the demo profile has the same name with the suffix `_demo`, before the file extension:
+
+| Storage | Normal | Demo |
+|---|---|---|
+| Database (Room, SQLite, Core Data) | `app.db` | `app_demo.db` |
+| Folder for files, pictures, documents | `files/` | `files_demo/` |
+| Settings (DataStore, UserDefaults, SharedPreferences) | `settings` | `settings_demo` |
+| Entries in Keychain or Keystore | `session` | `session_demo` |
+| Cache, temporary files | `cache/images/` | `cache/images_demo/` |
+| Search index, vectors, models of the user | `search_index` | `search_index_demo` |
+| Shared containers for widgets and extensions | `shared.db` | `shared_demo.db` |
+| Names of background jobs and notifications | `sync` | `sync_demo` |
+
+- **Structure is copied, content is not.** Both profiles have the same schema, the same code and the same migrations. **NEVER** copy real data into the demo profile, or demo data into the normal one.
+- **One place creates all names,** for example a class `StorageProfile` with the suffix `""` or `"_demo"`. All other code receives the opened storage and does not know the profile. No `if (demo)` in screens and business rules.
+- The only storage without a pair is the choice of the profile itself (`active_profile`).
+- A new storage gets its demo counterpart in the same task. An automatic check searches for names of storages outside the one place.
+- Demo storage is excluded from the backup of the device and from synchronization.
+
+### Switching
+
+- In the settings, reachable in at most three steps, and on the login screen if the app has one. The user confirms, and the app shows the start screen of the other profile.
+- **Complete change:** stop running jobs and connections, close the storages, discard everything in memory (view models, caches, session), then build up again with the other suffix. Nothing of the old profile remains visible, also not in notifications, widgets, or the preview of recent apps.
+- **The demo profile is always recognizable:** a permanent mark on every screen, not only a colour (`main/ui`). It also appears in exported files and shared content.
+- After a restart, the last profile is active again. The normal one is the default after installation.
+- Returning to the normal profile asks for the same protection as usual (PIN, biometrics, login). The demo profile never opens a way to real data.
+
+### Content
+
+- From `synthetic-datasets`: invented, with a fixed seed, delivered with the app or generated at the first switch, in all languages of the app.
+- **Complete:** a list in the project file connects each function and each important state with a demo record: empty, normal, very many, very long, error, expired, without rights, offline, every role and every paid level.
+- Dates are relative to today, so that "yesterday" and "next week" remain true.
+- **Everything may be changed and deleted.** "Reset demo data" restores the initial state and deletes only storage with `_demo`. The code refuses to delete a storage without the suffix here.
+- A new or changed function includes its demo data in the same task.
+
+### Effects outside the app
+
+- The demo profile sends **nothing** to production: no real payments, messages, orders, invitations, analyses of use, or synchronization. In place of the server there is an imitation in the app, or a separate demo server with the same interface.
+- Paid functions are open in the demo profile, but only with demo data.
+- Functions of the device (camera, location, contacts) work with prepared examples, if the user does not allow access.
+- Answers of AI are prepared or limited by a small budget (`main/ai`, *Costs and limits*) and marked as examples.
+
+### In the published app
+
+- The demo profile is part of the published version too: for customers before registration, for training, for pictures in the store, and for the examiners of the stores. If the project file limits it to test versions, it also names the reason.
+- It is not an environment: development, testing and production (`main/environment`) are separate apps, and each has both profiles.
+- The demo data does not enlarge the app beyond the size stated in the project file.
+
+### Tests
+
+- Fill both profiles, switch several times, also during a running synchronization: no record, file, setting or notification appears in the wrong profile.
+- "Reset demo data" and removing the demo profile leave the normal profile byte for byte unchanged.
+- An update of the app migrates both databases, also the one that is not active.
+- In the demo profile, the test records all connections: none goes to production.
+- Automatic tests of the interface run through every function in the demo profile (`main/qa`).

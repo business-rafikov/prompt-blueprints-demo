@@ -7,6 +7,9 @@
 |---|---|---|---|---|
 | Secrets and key files | `main/security` | <level> | <command> | <planned> |
 | Secrets and test addresses in the built page or app | `main/environment` | <level> | <command> | <planned> |
+| Second term for AI outside the connector | `main/ai` | <level> | <command> | <planned> |
+| Names of storages outside the one place, storage without `_demo` counterpart | `main/mobile` | <level> | <command> | <planned> |
+| Pre-release, outdated or open versions | `main/build-logic` | <level> | <command> | <planned> |
 | Licences of dependencies | `legal/licenses` | <level> | <command> | <planned> |
 | Vulnerabilities of dependencies | `main/security` | <level> | <command> | <planned> |
 | Container images and files | `main/containers` | <level> | <command> | <planned> |
