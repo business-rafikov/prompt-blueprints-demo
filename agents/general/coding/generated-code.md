@@ -5,7 +5,7 @@ Agents write plausible code quickly. Typical faults are known: invented packages
 ## Ready solutions first (MUST)
 
 - Before writing anything beyond simple business logic, look in this order: this project, the standard library and platform, the framework, an established open source library or program. Own code is the last choice.
-- Always use a ready solution for: cryptography, login and sessions, dates and time zones, parsing of standard formats, escaping and sanitizing, validation, retries, queues, scheduling, caching, PDF, e-mail, search, migrations.
+- Always use a ready solution for: cryptography, login and sessions, dates and time zones, parsing of standard formats, escaping and sanitizing, validation, retries, queues, scheduling, caching, PDF, Microsoft Office formats (DOCX, XLSX, PPTX and the older DOC, XLS, PPT; `data/files`), e-mail, search, migrations.
 - **Suitable** means: licence allowed (`legal/licenses`), maintained (recent versions, answered security reports), widely used, not much larger than the need, and few dependencies of its own. State the choice in one or two sentences and get approval.
 - Do not add a library for a few lines that are easy to understand and test.
 - If own code is chosen although a ready solution exists, write the reason into `main/rejections`.
