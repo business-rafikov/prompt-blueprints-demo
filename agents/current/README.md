@@ -20,4 +20,4 @@ The permanent entry point to the present state of the project, for people and ag
 | Documentation | <link> | <date> | <in a few words> | <number / number> | <date> |
 | External audit | <link> | <date> | <in a few words> | <number / number> | <date, or "none planned"> |
 
-All earlier reports: [reports](reports/)
+All earlier reports: `reports/`, created with the first report.
