@@ -31,6 +31,8 @@
 
 ## Graphic files
 
+Permitted formats for pictures, audio and video: `legal/media-formats`.
+
 - Keep the original or say that it is lost. State formats, maximum dimensions and quality.
 - Remove hidden information such as the place of the photo before storing or publishing. Apply the EXIF rotation first.
 - Limit the number of pixels before decoding, not only the file size.

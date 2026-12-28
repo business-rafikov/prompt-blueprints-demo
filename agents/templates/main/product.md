@@ -33,6 +33,7 @@
 | Blockchain (`features/blockchain`) | <yes/no> | |
 | AI models in the product (`main/ai`) | <yes/no> | |
 | Several languages (`main/i18n-l10n`) | <yes/no> | |
+| Audio and video (`legal/media-formats`) | <yes/no> | |
 | Synthetic datasets (`data/synthetic-datasets`) | <yes/no> | |
 
 ## Terms

@@ -106,6 +106,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `dev/auditing` | After every major step; regular audits of security, law, components with licences and costs, data, stability, legacy and documentation; before the first release; writing any report on audits or progress |
 | `dev/skills` | Before proposing or creating a skill (not used at present) |
 | `legal/licenses` | Adding a library, tool, model, font, image or foreign code |
+| `legal/media-formats` | Audio, video, images: which codecs and formats are permitted on the web and in mobile apps; programs such as FFmpeg |
 | `overrides` | Any topic of an area that has a file there; before replacing a general rule |
 | `decisions` | Changing a decided approach, making a significant decision |
 | `progress/status`, `agents/current/README.md` | Start and end of a multi-step task |

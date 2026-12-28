@@ -77,6 +77,7 @@ First the user names countries, groups of users, business model and applicable l
 | AI in the product | Which duties of information, documentation or human supervision apply? Is AI recognizable to users (`main/ai`, *Security*)? |
 | Industry | Do special rules apply: payments, crypto-assets, health, children, employment, export of encryption? Are permits needed? |
 | Names | Has the name been checked for trademarks? Are foreign names and logos used correctly (`legal/licenses`)? |
+| Audio and video | Do the formats and programs really delivered match `legal/media-formats`? Have fees or terms changed? |
 | App stores | Do the declarations about data, age and encryption match the app? |
 | Obligations to keep and report | How long must invoices and records be kept? Who reports a data breach to whom, and in what time? |
 
