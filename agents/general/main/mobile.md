@@ -48,7 +48,7 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 
 ### Content
 
-- From `synthetic-datasets`: invented, with a fixed seed, delivered with the app or generated at the first switch, in all languages of the app.
+- From `data/synthetic-datasets`: invented, with a fixed seed, delivered with the app or generated at the first switch, in all languages of the app.
 - **Complete:** a list in the project file connects each function and each important state with a demo record: empty, normal, very many, very long, error, expired, without rights, offline, every role and every paid level.
 - Dates are relative to today, so that "yesterday" and "next week" remain true.
 - **Everything may be changed and deleted.** "Reset demo data" restores the initial state and deletes only storage with `_demo`. The code refuses to delete a storage without the suffix here.

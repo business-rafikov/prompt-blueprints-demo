@@ -13,7 +13,7 @@ These are technical rules, not legal advice. Which laws apply is decided by the 
 
 - **NEVER** send personal data to a third party (analytics, crash reports, AI providers, maps, fonts) without the user's approval and an entry in the inventory.
 - **NEVER** write personal data, passwords, tokens or content created by users into logs, file names, addresses (URLs), error reports or notifications.
-- **NEVER** use real personal data for development, tests, screenshots or examples (`synthetic-datasets`).
+- **NEVER** use real personal data for development, tests, screenshots or examples (`data/synthetic-datasets`).
 
 ## Rights of people
 

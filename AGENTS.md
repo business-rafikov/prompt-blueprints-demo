@@ -37,7 +37,7 @@ A **topic** is written as `<area>/<name>`, for example `main/security`, and has 
 
 - **Why two ways:** an agent loads whole files. In a large area, one file would fill the context with rules on unrelated topics, cost more and make the relevant rules easier to miss. In a small area, separate files would only be fragments that are harder to survey and maintain.
 - **When to split:** when a single file grows beyond about 120 lines and its topics are usually needed separately. Move the whole area into a folder, one file per first-level heading, and update the table above. References stay valid because they name topics, not files. An area never exists in both ways at once.
-- `features`, `decisions`, `overrides` and `synthetic-datasets` are collections: the whole general file applies to every file in the folder.
+- `features`, `decisions`, `overrides` and `data/synthetic-datasets` are collections: the whole general file applies to every file in the project folder of the same name, for example `agents/current/data/synthetic-datasets/`.
 - Either part may be absent. A missing general part means that only the project's rules exist; a missing project part means that only the general rules apply.
 - A project file is created when there is something to write in it, never in advance.
 - `agents/current/README.md` is not a topic but the overview with links to the latest audits and reports (`dev/auditing`, *Overview*).
@@ -87,6 +87,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `coding/<language or framework>` | Writing or changing code, also shell scripts, with the standards of its frameworks and libraries; always with `coding/general-rules` and `coding/generated-code` |
 | `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules` |
 | `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
+| `data/synthetic-datasets` | Test, sample and demo data |
 | `dev/git` | Before any git command that changes something |
 | `dev/repository-branches` | Creating or choosing a branch |
 | `dev/planning` | Before every large block of work: plan and confirmation questions to the project owner |
@@ -101,7 +102,6 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `overrides` | Any topic of an area that has a file there; before replacing a general rule |
 | `features` | The behaviour of one feature |
 | `decisions` | Changing a decided approach, making a significant decision |
-| `synthetic-datasets` | Test, sample and demo data |
 | `progress/status`, `agents/current/README.md` | Start and end of a multi-step task |
 
 ## 3. How to work
