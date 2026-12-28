@@ -22,7 +22,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 4. No known serious vulnerability in dependencies and container images; no forbidden settings in container files (`main/containers`).
 5. Format, types, static analysis, tests, and use of deprecated features.
 6. No change of `AGENTS.md` or `agents/general/` without confirmation: CI marks such pull requests for the user.
-7. **Structure of the rules:** each file in `agents/current/` has its general counterpart or a reason to have none; every topic that is referred to exists; no general area exists both as a file and as a folder; every override names an existing rule.
+7. **Structure of the rules:** each file in `agents/current/` has its general counterpart or a reason to have none, and contains no placeholder `<…>` from a template; every topic that is referred to exists; no general area exists both as a file and as a folder; every override names an existing rule.
 8. Rules from `coding` and of the project itself, for example depth of nesting, names of booleans or "no floating point for money". Where the linter has no such rule, write one for it or a small test.
 
 ## Rules

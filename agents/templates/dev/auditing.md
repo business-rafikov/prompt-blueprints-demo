@@ -1,6 +1,6 @@
 # Auditing
 
-The latest audits and the next dates are in the [project overview](../README.md).
+The latest audits and the next dates are in the project overview, `agents/current/README.md`.
 
 - **Countries, users and laws for the legal audit:** <list, confirmed by the user on date>
 - **Lawyer or other external examiner:** <name or "none">

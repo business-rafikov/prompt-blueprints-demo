@@ -5,7 +5,7 @@ Rules for `agents/current/progress/`. It lets a new session continue the work wi
 One file, `progress/status`, with the present state only.
 
 - Read it at the start of a multi-step task. Update it at the end, and after every finished step of a long one.
-- **Contents:** current stage; finished; in progress; next step; open problems; open questions to the user; what the user must do.
+- **Contents:** as in `agents/templates/progress/status.md`.
 - At most about one page. Remove what is settled; git keeps the history.
 - Honest: known defects, missed goals and unchecked parts are listed as such.
 - The status of the steps of the first version is only in `dev/initial-build-sequence`; link to it.

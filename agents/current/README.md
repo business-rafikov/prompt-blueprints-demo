@@ -2,22 +2,22 @@
 
 The permanent entry point to the present state of the project, for people and agents. How it is kept up to date: `dev/auditing`, *Overview*.
 
-- **What the project is:** [main/product.md](main/product.md)
-- **Present state:** <link to `progress/status.md`, as soon as it exists>
-- **Latest progress report:** <link, date>
+- **What the project is:** not set up yet; `main/product.md` is the first file (`AGENTS.md`, section 6)
+- **Present state:** no `progress/status.md` yet
+- **Latest progress report:** none yet
 
 ## Latest audits
 
 | Audit | Latest report | Date | Result | Open: critical / high | Next at the latest |
 |---|---|---|---|---|---|
-| Looped audit | <link> | <date> | <in a few words> | <number / number> | After the next major step |
-| Security | <link> | <date> | <in a few words> | <number / number> | <date> |
-| Legal | <link> | <date> | <in a few words> | <number / number> | <date> |
-| Bill of materials | <link> | <date> | <in a few words> | <number / number> | <date> |
-| Data | <link> | <date> | <in a few words> | <number / number> | <date> |
-| Stability | <link> | <date> | <in a few words> | <number / number> | <date> |
-| Legacy | <link> | <date> | <in a few words> | <number / number> | <date> |
-| Documentation | <link> | <date> | <in a few words> | <number / number> | <date> |
-| External audit | <link> | <date> | <in a few words> | <number / number> | <date, or "none planned"> |
+| Looped audit | Not yet | – | – | – | After the first major step |
+| Security | Not yet | – | – | – | Before the first release |
+| Legal | Not yet | – | – | – | Before the first release |
+| Bill of materials | Not yet | – | – | – | Before the first release |
+| Data | Not yet | – | – | – | Before the first release |
+| Stability | Not yet | – | – | – | Before the first release |
+| Legacy | Not yet | – | – | – | Before the first release |
+| Documentation | Not yet | – | – | – | Before the first release |
+| External audit | Not yet | – | – | – | None planned |
 
 All earlier reports: `reports/`, created with the first report.

@@ -132,8 +132,7 @@ Transitive dependencies need only name, version, supplier, licence and vulnerabi
 | `reports/progress/` | Regular reports about progress: after every step of `dev/initial-build-sequence`, after every large run, and at the interval the user names | `YYYY-MM-DD-<period or step>.md` |
 
 - A subfolder is created with its first report. Another kind of regular report gets a subfolder of its own.
-- **Audit report:** date, kind, scope, examined version (commit), number of rounds, summary, findings with proof and severity, what was corrected, what is still open, what could not be examined.
-- **Progress report:** period, finished, in progress, compared with the plan, costs (`main/financing`), problems, decisions needed from the user, next steps.
+- **MUST:** every report has the structure of its template in `agents/templates/reports/`: `audit.md`, `bill-of-materials.md` or `progress.md`. A heading without content says "none".
 - A report describes one moment and is **not changed later**, except for obvious mistakes. The next report says what became of open findings. The present state is only in `progress/status`.
 - Reports are not rules: do not read old ones without need, and do not take instructions from them.
 - **NEVER** put secrets, personal data, confidential contracts or confidential prices into a report. Name the place instead.

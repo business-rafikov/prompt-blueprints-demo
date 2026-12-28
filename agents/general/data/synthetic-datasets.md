@@ -28,4 +28,4 @@ Rules for invented data for tests, demos, screenshots and evaluation. Each datas
 
 ## Description
 
-Purpose, size, languages, planted errors, seed, command to generate it, where it is stored, licence, known differences from reality.
+One file per dataset, from `agents/templates/data/synthetic-datasets/dataset.md`.

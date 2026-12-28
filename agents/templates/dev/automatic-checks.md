@@ -21,7 +21,7 @@
 | Tests | `main/qa` | <level> | <command> | <planned> |
 | Deprecated features and packages | `coding/generated-code` | <level> | <command> | <planned> |
 | Changes of the general rules | `AGENTS.md` | <level> | <command> | <planned> |
-| Structure of the rules | `AGENTS.md` | <level> | <command> | <planned> |
+| Structure of the rules, no placeholders in `agents/current/` | `AGENTS.md` | <level> | <command> | <planned> |
 | Links in the project overview | `dev/auditing` | <level> | <command> | <planned> |
 
 ## Approved exceptions

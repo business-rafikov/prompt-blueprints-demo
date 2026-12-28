@@ -16,7 +16,7 @@ If in doubt, it is large. **NEVER** divide a large block into small tasks to avo
 
 ## Content of the plan
 
-At most about one page, in plain words:
+At most about one page, in plain words. For a plan that is saved: `agents/templates/dev/planning.md`.
 
 1. **Goal:** what will be different afterwards, and how this can be checked.
 2. **Steps** in order, each with its result.
