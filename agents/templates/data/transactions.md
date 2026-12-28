@@ -16,7 +16,12 @@
 | Operation | Idempotency key from | Key kept for | Way of protection (`data/transactions`, *Order of choice*) |
 |---|---|---|---|
 
-- **Isolation of the database:** <level>
+- **Isolation of the database:** <product, level by default>
 - **Rounding of money:** <rule>
 - **Comparison with partners:** <partner, how often, who receives differences>
 - **Triggers and cascades that change other tables:** <list, or "none">
+
+## Operations with relaxed isolation
+
+| Operation | Level | Errors that become possible | Protection in the code | Test | Decision |
+|---|---|---|---|---|---|
