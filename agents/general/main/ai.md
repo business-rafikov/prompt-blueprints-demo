@@ -6,11 +6,12 @@ All rules for AI models used **by the product**, for example chat, search by mea
 
 | Section | Content |
 |---|---|
-| *Principles* | When AI is used, and what always applies |
+| *Principles*, *One term for AI* | When AI is used, what always applies, how it is called |
 | *Providers and models* | Choice, versions, keys |
 | *Format of the output* | JSON, Markdown, text and all other options; checking of answers |
 | *Prompts and format of the input* | Structure, roles, examples, history |
 | *Agents and tools*, *Retrieval* | Several steps, own documents |
+| *Database queries by the model* | SQL tools and their protection |
 | *Security* | Foreign instructions, rights, data, abuse |
 | *Costs and limits* | Budget, repetitions, switching off |
 | *Evaluation*, *Tests* | Quality, attacks |
@@ -20,6 +21,17 @@ All rules for AI models used **by the product**, for example chat, search by mea
 1. **AI only where ordinary code cannot do the task reliably.** Arithmetic, dates, sorting, rights and exact lookups are done by code.
 2. **A format proves nothing about the content.** Valid JSON can contain wrong or invented values. Code checks both.
 3. **Everything that comes from a model is untrusted,** like the input of an unknown user. Everything that goes into a model can change its behaviour.
+
+## One term for AI
+
+**MUST:** the whole product uses **one** term for the AI that speaks or acts for the user: **"agent"** (preferred) or "assistant". The choice is in the project file.
+
+- It applies everywhere: interface, help, messages, API, names in code and database, logs, prompts and documents. No mixture with "bot", "copilot", "AI helper" or the name of a model.
+- Each language of the interface has one fixed translation in the glossary (`i18n-l10n/localization`).
+- **Foreign terms stay at the border.** Many providers and libraries call the role of the answers `assistant`. Only the connector (*Providers and models*) knows this word: it translates `agent` ↔ `assistant` in both directions. Types, functions and events of a library are wrapped in own ones with our term. Values that the foreign interface requires are not changed on the way out.
+- Data is stored with our term, so that a change of provider changes nothing.
+- Different things keep different names: the *model* is the technical part that creates the text. A person in customer service is not called "agent" in a product with AI, but for example "support employee".
+- An automatic check searches for the other term outside the connector (`dev/automatic-checks`).
 
 ## Providers and models
 
@@ -133,6 +145,64 @@ For answers based on documents or records (RAG).
 - While documents are still being imported, the user sees that answers can be incomplete.
 - A new embedding model means calculating all embeddings again: a decision of the user.
 
+## Database queries by the model
+
+The model gets a tool that reads data from a database. **The protection is what the database account cannot do**, not what the prompt or a filter forbids.
+
+### Ways, safest first
+
+| Way | How it works | Use |
+|---|---|---|
+| **1. Fixed queries** | Tools such as `find_orders(status, from, to)`. The model chooses the tool and values, the SQL is ours with parameters | **First choice.** Enough for most products |
+| **2. Query from parts** | The model returns JSON: measure, grouping, filter, period. Code checks names against a list and builds the SQL | Reports and analyses with many combinations |
+| **3. SQL written by the model, on prepared views** | Free `SELECT`, but only in a separate database or schema that contains nothing but views for this purpose | Free questions about data, when 1 and 2 are not enough. All protections below |
+| **4. SQL on the tables of the application** | – | **NEVER** |
+
+Writing: only way 1, with a confirmation (*Rights and actions*). **NEVER** let the model write `INSERT`, `UPDATE`, `DELETE` or change the schema.
+
+### Protection for SQL written by the model (MUST)
+
+**1. Separate database.** Best a copy of its own with only the needed data, refreshed regularly; otherwise a read-only replica; at least a schema of its own. It is not the main database, so that a heavy query stops nobody.
+
+**2. Only views.** They contain only the needed rows and columns, without passwords, tokens, unneeded personal data and internal notes, under clear names. In PostgreSQL with `security_barrier`. The account has no rights to the tables behind them.
+
+**3. An account only for this tool:**
+
+- `SELECT` on exactly these views, nothing else. It owns nothing, is no administrator, has no right to create objects or temporary tables, no access to files, programs, other databases or servers (`FILE` in MySQL; `pg_read_file`, `COPY … PROGRAM`, `dblink` in PostgreSQL).
+- "Read-only" as a setting of the session is only an addition: **the account can switch it off itself.** Missing rights are the protection.
+- Its password is only in the tool, never in the context of the model. The network permits only this database.
+
+**4. Separation of customers bound to the login.** One account per customer, or a copy or schema per customer; the view filters by the login (`session_user`).
+
+- **NEVER** rely on a variable of the session, such as `SET app.tenant = 1`, when the model writes the SQL: `SELECT set_config('app.tenant', '2', false)` is a normal `SELECT` and changes it. Row-level security with such a variable does not help either.
+- The filter is never left to the model ("always add `WHERE tenant = …`").
+
+**5. Checking the SQL before it runs,** with a real parser for the exact database (for example sqlglot, libpg_query, JSqlParser), **NEVER** by searching for forbidden words:
+
+- Exactly one statement, and it is a `SELECT`. Also inside `WITH`: PostgreSQL permits `WITH x AS (DELETE …) SELECT …`. No `INTO`, no `FOR UPDATE`.
+- Views, columns and **functions** only from a list of permitted ones. Functions can read files, wait, change settings or call addresses.
+- What the parser does not understand is refused. The SQL that runs is created again from the checked structure, not the original text.
+- Values from the user are parameters here too. "Sanitizing" by escaping or removing characters is no protection.
+- The driver sends one prepared statement; several statements in one call are switched off.
+
+**6. Limits:** time (for example 5 seconds), rows (`LIMIT` added by code, for example 200), size of the result, memory, simultaneous queries, queries per user and day. The time limit is also enforced from outside by the tool, because a query can raise the setting of its own session. Large joins are refused after a look at the execution plan.
+
+**7. The result is foreign text** (*Foreign instructions*): a customer can have written an instruction into a name or comment. It is marked, shortened, and never triggers another action without a barrier. Error messages of the database are shortened for the model, without internal names.
+
+**8. Recording:** user, question, SQL, duration, number of rows, refusals, within the rules of `main/privacy`. Unusual amounts cause an alarm.
+
+### Better answers
+
+- Give the model a short description: views, columns, units, meaning of values, relations, a few examples of question and SQL. Not the whole schema.
+- After an error, at most two corrections with the shortened message.
+- Show the user how the result was obtained: period, filters, the SQL on request, and whether rows were cut off. An empty result is not "zero".
+- Sums and percentages are calculated by the database or code, not by the model.
+- Ready servers for databases (for example MCP) need the same protections: usually they only pass on SQL.
+
+### Tests of the protection
+
+With the real account, without the model: read a table directly, write, two statements, `WITH … DELETE`, reading files, other database, data of another customer, changing settings by `SET` and by function, very slow query, very many rows. Each must fail **even if the check of the SQL is switched off**, except the limits enforced by the tool.
+
 ## Security
 
 ### Foreign instructions (prompt injection)
@@ -149,7 +219,7 @@ For answers based on documents or records (RAG).
 - The model has no rights of its own. Every tool acts with the rights of the logged-in user, and code checks them at every call. User and customer number come from the session, never from the arguments of the model.
 - Actions with an effect need a confirmation outside the conversation, which shows the exact values. A "yes" written by the model or in a document does not count.
 - Results of tools are foreign text: limited in size, marked, without unnecessary data.
-- **Execution:** code, SQL and commands from a model run only in an isolated environment without network, secrets and foreign files, with limits for time and memory (`main/containers`), or are chosen from a fixed list. For queries: read-only account, permitted tables, limited number of rows.
+- **Execution:** code, SQL and commands from a model run only in an isolated environment without network, secrets and foreign files, with limits for time and memory (`main/containers`), or are chosen from a fixed list. SQL: *Database queries by the model*.
 
 ### Tools from others (for example MCP)
 
