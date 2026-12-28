@@ -8,9 +8,12 @@
 
 ## Components
 
-| Component | Folder | Responsibility | May depend on |
-|---|---|---|---|
-| <name> | <path> | <one sentence> | <components> |
+- **Stage** (`main/architecture`, *From modules to microservices*): <1 to 4, since date; next stage only if ...>
+- **Check of the borders between modules:** <program, command>
+
+| Component | Folder | Responsibility | May depend on | Own data (schema, database) | Reached by | Instances |
+|---|---|---|---|---|---|---|
+| <name> | <path> | <one sentence> | <components> | <name> | <local or remote proxy, events> | <number, or "in the application"> |
 
 ## External services
 
