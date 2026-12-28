@@ -13,6 +13,19 @@
 | Monthly cost limit | <amount> | <amount> | <amount> |
 | Switched off | <times> | <times> | Never |
 
+## Alerts against overuse
+
+- **Receivers and ways:** <two people, two ways>
+- **Daily limit:** <amount>
+- **Last trial of all alerts:** <date, result>
+
+| Alert | Environment | Value | Automatic reaction | Instructions |
+|---|---|---|---|---|
+| Quotas | All | 80 % | <none> | <link> |
+| Unusual costs | All | <amount> | <none> | <link> |
+| Cost limit | Development, testing | 100 % | New resources forbidden, running ones switched off | <link> |
+| Cost limit | Production | 80 %, 100 % | <prepared steps> | <link> |
+
 ## Services
 
 | Purpose | Service | Reason | Size in production |

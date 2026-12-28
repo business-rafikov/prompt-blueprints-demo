@@ -12,7 +12,7 @@ This topic contains only what is special in a cloud. Always read with it:
 | Versions, way back, delivery in small steps | `main/release` |
 | Images and containers | `main/containers`, `deployment/kubernetes` |
 | Secrets, web, APIs | `main/security` |
-| Alarms and goals | `deployment/monitoring` |
+| Alarms and goals for availability and speed | `deployment/monitoring` |
 
 ## The three environments
 
@@ -72,13 +72,62 @@ This topic contains only what is special in a cloud. Always read with it:
 - Everything is encrypted at rest and in transit. Important data has a key of its own (KMS), whose use is recorded.
 - Secrets are in the secret store of the cloud (Secrets Manager, Parameter Store), separately for each environment.
 
-### Recording and costs
+### Recording
 
 - Actions in all accounts and regions are recorded (CloudTrail), as is every change of configuration. Detection of attacks (GuardDuty or comparable) is on.
 - State retention for all logs; without it they are often kept and paid for without end.
-- **MUST:** every account has a monthly cost limit agreed with the user, with alarms at 50 %, 80 % and for the forecast. AI tests and CI: `main/financing`.
-- **An alarm does not stop anything,** and cost data can be many hours old. Therefore also limit size, number and permitted types of resources, and set quotas.
+
+### Alerts against overuse of resources
+
+**MUST:** all four levels are set up in **every** account **before** the first resource is created, by the same code as the resources. Typical causes of overuse: endless loops, scaling without a limit, forgotten resources, attacks, stolen keys.
+
+| Level | Reacts after | What it finds | Set up with (AWS) |
+|---|---|---|---|
+| **1. Hard limits** | At once | Prevents overuse | Quotas, highest size of scaling, permitted types and regions, limits per user |
+| **2. Usage alerts** | Minutes | Sudden growth, before it appears in the costs | CloudWatch alarms on the values below and on the used share of quotas |
+| **3. Unusual costs** | Up to a day | Costs that differ from the usual pattern, also of forgotten services | Cost Anomaly Detection |
+| **4. Cost limit** | Many hours | The monthly sum | Budgets |
+
+- **An alert alone does not stop anything,** and cost data is old: AWS Budgets, for example, usually updates every 8 to 12 hours. Therefore levels 1 and 2 are the real protection, and levels 3 and 4 find what they missed.
 - Before creating something, state the monthly cost including data transfer, addresses, NAT gateways, logs and backups.
+
+**Cost limit (level 4)**
+
+- Every account has a monthly limit agreed with the user, with alerts at 50 %, 80 % and 100 % of the real costs and at 100 % of the forecast. In addition a daily limit: one thirtieth of the monthly one, with a reserve stated in the project file.
+- One further limit each for expensive services (AI, databases, data transfer) by service or label.
+- AI tests and CI during development: `main/financing`.
+
+**Usage alerts (level 2)**
+
+Starting values; after some weeks, replace them with values from the real use. "Usual" is the average of the same hour in the last 7 days.
+
+| What | Alert when |
+|---|---|
+| Quotas of the provider | 80 % used |
+| Scaling | Highest number reached for 15 minutes |
+| Functions | Calls or simultaneous runs 3 times the usual; a function calls itself again |
+| Queues and events | Messages return repeatedly; number grows for 30 minutes |
+| Data transfer to the outside, NAT gateway | 2 times the usual |
+| Storage and logs | Growth per day 2 times the usual |
+| Database | Storage or computing units at 80 % of the set maximum |
+| AI services | Tokens or calls per hour at 80 % of the limit in `main/ai`, *Costs and limits* |
+| Number of running resources | Above the expected number; any in a region that is not used |
+| Too little use | Processor below 5 % for 7 days, unused disks, addresses and load balancers: weekly report instead of an alert |
+
+**Reaction**
+
+- Each alert names account, service, resource, current and usual value, estimated cost per day, owner and instructions. General rules for alarms: `deployment/monitoring`, *Alarms*.
+- Alerts reach at least two people through two ways, for example e-mail and messenger. For the cost limit one of them is the person who pays.
+- **Development and testing stop automatically:** at 100 % of the limit, new resources are forbidden and running ones are switched off, for example with *budget actions* in AWS. Data is not deleted.
+- **Production is never switched off automatically** as a whole. Automatic are only prepared, harmless steps: hold scaling, slow down single users, switch off unimportant or expensive functions. A person decides the rest.
+- Suspicion of a stolen key: lock the key at once, then search for the cause (`main/infrastructure`, *Monitoring and emergencies*).
+- Raising a limit needs the user's approval. **NEVER** silence an alert or raise its value only because it comes often: correct the cause.
+
+**Proof**
+
+- Every alert is triggered once on purpose after it is set up, for example with a very low value, and must arrive. Repeat every six months and after a change of people.
+- The absence of data is an alert too, so that a broken measurement does not look like zero use.
+- Costs by service are looked at weekly in the first month and monthly afterwards.
 
 ## Development
 
@@ -86,7 +135,7 @@ This topic contains only what is special in a cloud. Always read with it:
 - Smallest sizes, one data centre, no reserved capacity.
 - Temporary environments, for example for one pull request, are created automatically and deleted at the latest after 7 days, including storage, addresses and logs.
 - Trials with rights or networks happen only here, never in testing or production.
-- Resources without owner or after their end date are reported weekly and deleted after the user's approval.
+- Resources without owner or after their end date are reported weekly and deleted after the user's approval. The limits for costs and sizes are the lowest of all environments.
 
 ## Testing
 
@@ -104,7 +153,7 @@ This topic contains only what is special in a cloud. Always read with it:
 - [ ] The security checklists are complete (`main/standards`), and nothing is public that is not in the list of the project file.
 - [ ] Alarms reach a real person, and instructions exist.
 - [ ] Restoring and the way back were tried, with measured time.
-- [ ] Cost limit, quotas and highest size of scaling are set.
+- [ ] All four levels of *Alerts against overuse of resources* are set up, and every alert has arrived in a trial.
 - [ ] The user has approved region, costs, data protection and time of the start.
 
 ### Deployment
@@ -148,4 +197,6 @@ Names change: check them with the provider.
 | File storage | S3 | Cloud Storage | Blob Storage |
 | Secrets | Secrets Manager | Secret Manager | Key Vault |
 | Record of actions | CloudTrail | Cloud Audit Logs | Activity Log |
-| Cost alarms | Budgets | Budgets | Cost Management |
+| Cost limit | Budgets, with actions | Budgets; *spend caps* pause some services | Cost Management budgets, with action groups |
+| Unusual costs | Cost Anomaly Detection | Anomaly detection in Billing | Anomaly alerts in Cost Management |
+| Usage alerts | CloudWatch, Service Quotas | Cloud Monitoring, Cloud Quotas | Azure Monitor, quotas |

@@ -76,7 +76,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/qa` | Writing or running tests, checks before the end of a task |
 | `main/financing` | Before any test with a paid AI system and any paid use of CI during development: limits that are never exceeded |
 | `main/release` | Versions, changelog, deployment, rollback |
-| `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; creating or deleting cloud resources |
+| `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; alerts against overuse of resources and costs; creating or deleting cloud resources |
 | `deployment/kubernetes` | Clusters, manifests, Helm charts |
 | `deployment/monitoring` | Metrics, traces, logs, alarms, goals for availability and speed |
 | `features/general-rules` | The behaviour of one feature; describing a new or changed feature |
