@@ -14,7 +14,7 @@ A template has the same path as the file that is created from it: `agents/templa
 | `features/feature.md` | `features/<name>.md` | Once per feature |
 | `main/i18n-l10n-glossary.md` | The same name | Once |
 | `overrides/override.md` | `overrides/<area>.md` | Once per area |
-| `reports/audit.md`, `reports/bill-of-materials.md` | `reports/audits/<kind>/YYYY-MM-DD-<scope>.md` | Once per audit |
+| `reports/audit.md`, `reports/bill-of-materials.md`, `reports/technical-debt.md` | `reports/audits/<kind>/YYYY-MM-DD-<scope>.md` | Once per audit |
 | `reports/progress.md` | `reports/progress/YYYY-MM-DD-<period or step>.md` | Once per report |
 
 Without a template, because they have no project part or are not used: `coding/generated-code`, `dev/skills`.
