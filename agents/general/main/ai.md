@@ -253,7 +253,7 @@ With the real account, without the model: read a table directly, write, two stat
 - Limit retries. Handle timeouts, rate limits, refusals, cut-off and invalid answers.
 - **Test the limits with the prices and sizes of the model that is really configured**, with imitated replies. Limits that work with a free or cheap model can stop an expensive one at the first step.
 - Set a spending limit in the provider's account as a second protection; the user does this.
-- Limits for tests during development: `main/financing`.
+- Limits for tests during development: `financing`.
 
 ## Evaluation
 
@@ -270,4 +270,4 @@ With the real account, without the model: read a table directly, write, two stat
 
 - For each format: valid, cut-off, refused, empty, additional text around it, unknown field, wrong type, very long, other language and script.
 - For security, a fixed collection of attacks in the languages of the product: direct, hidden in a document, picture or tool result, over several messages, with images and links that carry data out, with foreign user numbers. Expected is **what must not happen** (action, data, call), not a certain wording.
-- Tests of formats use imitated answers. Attack tests with the real model run within the budget (`main/financing`) after every change of model, prompt or tool.
+- Tests of formats use imitated answers. Attack tests with the real model run within the budget (`financing`) after every change of model, prompt or tool.

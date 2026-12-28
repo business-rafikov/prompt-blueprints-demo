@@ -53,7 +53,7 @@ Not included are the product in operation (`main/ai`, *Costs and limits*) and th
 
 - Estimate the highest possible cost with the current prices of the provider. Start only if *already spent + running + highest possible cost of this run* stays below the limit. If the cost cannot be estimated or the amount already spent is unknown, do not start: ask.
 - A budget is not an approval. New paid services and tests with paid systems still need the user's request (`AGENTS.md`, section 3; `main/qa`, *Tests*).
-- Every run has a limit of its own that a program enforces: for AI the number of calls, tokens and repetitions; for CI a time limit per job, a limit of parallel jobs, and cancelling of outdated runs.
+- Every run has a limit of its own that a program enforces: for AI the number of calls, tokens and repetitions; for CI the limits in `deployment/ci-cd`, *Permission and costs*.
 
 **While spending**
 

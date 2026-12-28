@@ -281,13 +281,13 @@ For an app also MobSF.
 | **axe** (browser extension or `axe-core`) | Violations of WCAG | Looks only | Library MPL-2.0. Finds only a part: keyboard and screen reader are tested by hand (`main/standards`, *Web*) |
 | WAVE | The same, shown in the page | Looks only | Free service; use the browser extension for internal pages |
 | W3C validators | Errors in HTML and CSS | Looks only | Upload no internal pages; the HTML checker also runs locally |
-| k6 | Behaviour under load | **Attacks**, because it creates real load | AGPL-3.0. Agree on the highest load and a stop condition first; costs in the cloud (`main/financing`) |
+| k6 | Behaviour under load | **Attacks**, because it creates real load | AGPL-3.0. Agree on the highest load and a stop condition first; costs in the cloud (`financing`) |
 
 #### Special areas
 
 | Scanner | For | Effect | Licence and remarks |
 |---|---|---|---|
-| Garak | Products with a language model: injection, leaks, forbidden answers | **Attacks**, causes costs for every request | Apache-2.0. First set the limit of `main/financing` |
+| Garak | Products with a language model: injection, leaks, forbidden answers | **Attacks**, causes costs for every request | Apache-2.0. First set the limit of `financing` |
 | Slither | Smart contracts in Solidity | Local | AGPL-3.0. Does not replace the external audit (`features/blockchain`) |
 
 ### Warning after an audit

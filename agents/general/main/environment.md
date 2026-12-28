@@ -85,12 +85,6 @@ Public identifiers (for example of a map or push service) may be included, if th
 
 Secrets that arise in the app, such as a login, are in the Keychain or Keystore (`coding/frameworks/android`, `coding/frameworks/react-native`).
 
-## CI
-
-- Secrets are stored separately for each environment, and only the job that needs them receives them. Production needs an approval.
-- Files such as `keystore.properties` are created during the run with narrow rights, and deleted at the end, also after a failure. They are never in artifacts, caches or logs.
-- Code from outside contributors runs without secrets (`main/build-logic`, *Continuous integration*).
-
 ## If a secret was in a file, app or git
 
 Replace it at the provider **first** (`main/security`, *Secrets*). A new version of the app or deleting the file does not help, because old versions and the git history remain.

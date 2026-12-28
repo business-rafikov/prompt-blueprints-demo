@@ -60,7 +60,7 @@ The project has not been set up. The first file to create is `main/product.md` (
 | Where does it run, and how is it watched? | `deployment/cloud`, `main/infrastructure`, `deployment/monitoring`: not created yet |
 | What do I do in an emergency? | `main/maintenance`: not created yet |
 | How are data structured and protected? | `data/`, `main/security`, `main/privacy`: not created yet |
-| What does it cost, and which limits apply? | `main/financing`: not created yet |
+| What does it cost, and which limits apply? | `financing`: not created yet |
 | What was decided, approved, rejected? | `decisions/`, `main/approvals`, `main/rejections`: not created yet |
 | What is being worked on? | `progress/status`: not created yet |
 | Latest progress report | None yet |

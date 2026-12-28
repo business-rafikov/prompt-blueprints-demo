@@ -45,4 +45,3 @@
 |---|---|
 
 - **Permitted downtime and loss of data:** <time, time>
-- **Observation after a deployment:** <time, limits for the automatic way back>

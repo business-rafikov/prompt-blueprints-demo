@@ -106,4 +106,4 @@ main "$@"
 
 - `shellcheck --enable=all --severity=style`, `shfmt -i 2 -d`, `bash -n` in the pre-commit hook and CI. An exception names the rule and the reason: `# shellcheck disable=SC2034  # read by the sourced file`.
 - Scripts with logic have tests (for example Bats): missing arguments, spaces and leading `-` in names, empty input, failure in the middle, second run.
-- Workflow files of CI contain shell too: foreign values such as titles of pull requests reach it only through environment variables, never by insertion into the text of the command.
+- Workflow files of CI contain shell too: `deployment/ci-cd`, *Code from outside*.

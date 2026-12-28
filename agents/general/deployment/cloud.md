@@ -9,7 +9,8 @@ This topic contains only what is special in a cloud. Always read with it:
 | Subject | Topic |
 |---|---|
 | Networks, certificates, accounts of people, backups | `main/infrastructure` |
-| Versions, way back, delivery in small steps | `main/release` |
+| Checks, build, delivery, way back, rights of the pipeline | `deployment/ci-cd` |
+| Permission to release, versions | `main/release` |
 | Images and containers | `main/containers`, `deployment/kubernetes` |
 | Secrets, web, APIs | `main/security` |
 | Alarms and goals for availability and speed | `deployment/monitoring` |
@@ -29,7 +30,6 @@ This topic contains only what is special in a cloud. Always read with it:
 | **Backups** | Not needed: created anew from code | Only if creating the data is expensive | Complete, restoring is tried |
 | **Outside working hours** | Switched off | Switched off | Always on |
 
-- Automatic deployment to development and testing is permitted once by the user, in the project file.
 - **NEVER** use production for trying something out, and **NEVER** copy production data into another environment.
 
 ## Rules for all environments
@@ -73,8 +73,6 @@ Some countries demand that personal data stays inside, or is first stored inside
 
 - People log in through a central login with a second factor and receive temporary rights (IAM Identity Center). **NEVER** create permanent access keys for people.
 - Applications use roles, never stored keys. Each service has its own role with exactly the needed actions and resources; no `*` for both.
-- **The pipeline** gets short-lived rights through OIDC. The role accepts only the exact repository **and** the exact environment or branch, never a wildcard for the repository. Each environment has its own role.
-- GitHub uses subject names with unchangeable numbers for new repositories since July 2026: check the current format in its [documentation](https://docs.github.com/actions/reference/openid-connect-reference) before writing the condition.
 - `root` has hardware keys, no access keys, and is not used for work. In member accounts its credentials are removed.
 
 ### Description in code
@@ -123,7 +121,7 @@ Some countries demand that personal data stays inside, or is first stored inside
 
 - Every account has a monthly limit agreed with the user, with alerts at 50 %, 80 % and 100 % of the real costs and at 100 % of the forecast. In addition a daily limit: one thirtieth of the monthly one, with a reserve stated in the project file.
 - One further limit each for expensive services (AI, databases, data transfer) by service or label.
-- AI tests and CI during development: `main/financing`.
+- AI tests and CI during development: `financing`.
 
 **Usage alerts (level 2)**
 
@@ -167,8 +165,7 @@ Starting values; after some weeks, replace them with values from the real use. "
 
 ## Testing
 
-- Receives exactly the artifact that will go to production, in the same order of steps, including migrations of the database.
-- Automatic after each deployment: test of the main functions, rights with a second user, security scan of the running application.
+- Delivery and automatic tests afterwards: `deployment/ci-cd`, *Steps for each environment*.
 - **Before the first release and after large changes also:** load test with the expected maximum, failure of a data centre, restoring from a backup, way back to the previous version, complete new creation from code.
 - Load and attack tests follow the provider's rules for such tests; some need registration. External systems are imitated or used in their test mode, and no message reaches real people.
 - For expensive tests the size is raised for a short time and reduced automatically afterwards.
@@ -184,17 +181,6 @@ Starting values; after some weeks, replace them with values from the real use. "
 - [ ] All four levels of *Alerts against overuse of resources* are set up, and every alert has arrived in a trial.
 - [ ] Every place with personal data is in a permitted country, proven by the check in *Place of storage*.
 - [ ] The user has approved region, costs, data protection and time of the start.
-
-### Deployment
-
-1. The user approves exactly this version. The pipeline carries it out; nobody deploys from an own computer.
-2. A fresh backup or restore point exists before the database is changed. Migrations run once, as a separate step, compatible with the old version.
-3. New version beside the old one: first a small part of the requests, then all (*canary* or *blue/green*).
-4. Automatic way back if errors or response time exceed the limits. This must be switched on: in ECS, for example, the *deployment circuit breaker* is off by default.
-5. Check the main functions, observe for the agreed time, record version, time and result.
-
-- No deployment shortly before a time without staff, except for urgent corrections.
-- An urgent correction uses the same pipeline with a shorter check, and what was left out is done afterwards.
 
 ### Operation
 

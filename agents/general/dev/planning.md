@@ -23,7 +23,7 @@ At most about one page, in plain words. For a plan that is saved: `agents/templa
 3. **Affected:** components, files, data, interfaces.
 4. **Not included:** what somebody could expect but is not done.
 5. **Risks** and the way back.
-6. **Cost:** paid services within the budget (`main/financing`), new dependencies and licences.
+6. **Cost:** paid services within the budget (`financing`), new dependencies and licences.
 7. **Checks:** tests and audits at the end.
 8. **Assumptions** made by the agent.
 

@@ -38,7 +38,7 @@ Rules for the network and the organization around the system: who can reach what
 - Domain, DNS, hosting, repository, registries, app stores and e-mail belong to the owner's organization, not to a private account of a developer. At least two people can get access in an emergency.
 - One person, one account, with a second factor that cannot be phished: passkey or hardware key. An authenticator app is the fallback, SMS and e-mail codes are not sufficient. Rights by role, as few as possible, reviewed at least every 6 months.
 - People who leave lose access on the same day, and shared secrets they knew are replaced.
-- Programs and CI have accounts of their own with short-lived rights (OIDC) instead of permanent keys. Unavoidable keys are replaced regularly and automatically.
+- Programs have accounts of their own with short-lived rights (OIDC) instead of permanent keys. Unavoidable keys are replaced regularly and automatically. Rights of CI: `deployment/ci-cd`, *Rights*.
 - **SSH:** a small team uses personal keys (`ed25519`, better in hardware: `ed25519-sk`); a larger one uses certificates valid for hours, issued after login with a second factor.
 - **Owner accounts** with complete rights are not used for daily work: two hardware keys in different places, every use causes an alarm, important systems need two people.
 - Passwords and keys are never sent by messenger or e-mail, only through a password manager for teams.
@@ -49,7 +49,7 @@ Rules for the network and the organization around the system: who can reach what
 ## Supply chain
 
 - Images and packages come through a registry of our own or a cache where possible, so that a foreign failure or deletion does not stop the project.
-- Published images and artifacts are signed, and have a list of contents (SBOM). Foreign signatures are checked.
+- Own images and artifacts: `deployment/ci-cd`, *Artifacts*. Foreign signatures are checked.
 - Developer computers count as part of the system: encrypted disk, updates, screen lock, limited user account, protection against malware, remote deletion where possible, no production data.
 
 ## Backups
