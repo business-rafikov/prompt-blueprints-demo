@@ -11,7 +11,7 @@ This topic contains only what is special in a cloud. Always read with it:
 | Networks, certificates, accounts of people, backups | `environment/infrastructure` |
 | Checks, build, delivery, way back, rights of the pipeline | `deployment/ci-cd` |
 | Permission to release, versions | `main/release` |
-| Images and containers | `main/containers`, `deployment/kubernetes` |
+| Images and containers | `environment/containers`, `deployment/kubernetes` |
 | Secrets, web, APIs | `security/security` |
 | Alarms and goals for availability and speed | `deployment/monitoring` |
 

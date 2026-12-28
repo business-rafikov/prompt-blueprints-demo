@@ -58,7 +58,7 @@ The user controls the history. Who commits depends on the kind of session:
 - **Always in git:** `.gitignore` itself, `.env.example`, lock files, the build wrapper (`gradlew`, `gradle-wrapper.jar`), `gradle.properties` without secrets, database migrations, shared rules for formatting (`.editorconfig`).
 - **Settings of an editor** are not shared, because they contain paths and habits of one person. What everybody needs belongs in `.editorconfig` and in the build. If the team wants to share single files, write `.vscode/*` instead of `.vscode/` and then `!.vscode/extensions.json`: git cannot allow a file again whose folder is excluded.
 - Names such as `build/`, `vendor/`, `tmp/` or `logs/` apply at every level. If the source code has a folder of this name, exclude only the exact place: `/build/`.
-- Ignoring is no protection: the file still lies on the disk and can get into images, archives and backups. Container images need their own list (`main/containers`).
+- Ignoring is no protection: the file still lies on the disk and can get into images, archives and backups. Container images need their own list (`environment/containers`).
 - Personal habits of one developer belong in their global ignore file (`core.excludesFile`), not in the project.
 
 **Checking**

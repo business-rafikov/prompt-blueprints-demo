@@ -9,7 +9,7 @@ The automatic way from a change to the running system: checking (*continuous int
 | Permission to release, version numbers, changelog | `main/release` |
 | Highest costs | `business/financing` |
 | The three environments in a cloud | `deployment/cloud` |
-| Images, clusters | `main/containers`, `deployment/kubernetes` |
+| Images, clusters | `environment/containers`, `deployment/kubernetes` |
 
 ## Principles
 

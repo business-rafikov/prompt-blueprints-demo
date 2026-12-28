@@ -24,7 +24,7 @@
 | User interface (`main/ui`) | <yes/no> | |
 | Personal data (`security/privacy`, `data/data-protection`) | <yes/no> | <countries where the product is offered> |
 | Database or other storage (`data`) | <yes/no> | |
-| Containers (`main/containers`) | <yes/no> | |
+| Containers (`environment/containers`) | <yes/no> | |
 | Kubernetes (`deployment/kubernetes`) | <yes/no> | |
 | Own servers (`environment/operating-system`, `environment/infrastructure`) | <yes/no> | |
 | Cloud (`deployment/cloud`) | <yes/no> | |

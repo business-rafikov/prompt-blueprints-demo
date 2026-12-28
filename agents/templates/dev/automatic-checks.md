@@ -12,7 +12,7 @@
 | Pre-release, outdated or open versions | `main/build-logic` | <level> | <command> | <planned> |
 | Licences of dependencies | `business/legal`, *Licenses* | <level> | <command> | <planned> |
 | Vulnerabilities of dependencies | `security/security` | <level> | <command> | <planned> |
-| Container images and files | `main/containers` | <level> | <command> | <planned> |
+| Container images and files | `environment/containers` | <level> | <command> | <planned> |
 | Open ports, foreign packages | `environment/operating-system` | <level> | <command> | <planned> |
 | Format, types, static analysis | `coding/general-rules` | <level> | <command> | <planned> |
 | Shell scripts | `coding/shell` | <level> | <command> | <planned> |

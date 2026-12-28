@@ -219,7 +219,7 @@ With the real account, without the model: read a table directly, write, two stat
 - The model has no rights of its own. Every tool acts with the rights of the logged-in user, and code checks them at every call. User and customer number come from the session, never from the arguments of the model.
 - Actions with an effect need a confirmation outside the conversation, which shows the exact values. A "yes" written by the model or in a document does not count.
 - Results of tools are foreign text: limited in size, marked, without unnecessary data.
-- **Execution:** code, SQL and commands from a model run only in an isolated environment without network, secrets and foreign files, with limits for time and memory (`main/containers`), or are chosen from a fixed list. SQL: *Database queries by the model*.
+- **Execution:** code, SQL and commands from a model run only in an isolated environment without network, secrets and foreign files, with limits for time and memory (`environment/containers`), or are chosen from a fixed list. SQL: *Database queries by the model*.
 
 ### Tools from others (for example MCP)
 

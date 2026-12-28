@@ -50,7 +50,7 @@
 
 ## Build
 
-- One static file: `CGO_ENABLED=0 go build -trimpath`, version from the build information. Image: `main/containers` (distroless or `scratch`, with certificates and time zones).
+- One static file: `CGO_ENABLED=0 go build -trimpath`, version from the build information. Image: `environment/containers` (distroless or `scratch`, with certificates and time zones).
 - `go mod tidy -diff` and `go mod verify` in CI. Tools of the project stand in `go.mod` as `tool`.
 - Private modules: `GOPRIVATE`, so that names do not reach the public server.
 - In containers the number of threads follows the limit for processors by itself; set `GOMEMLIMIT` somewhat below the limit for memory.

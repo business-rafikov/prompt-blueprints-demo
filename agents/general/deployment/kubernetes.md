@@ -1,6 +1,6 @@
 # Kubernetes
 
-Rules for running containers in a cluster. The rules for images are in `main/containers`. **MUST:** follow the documentation on kubernetes.io for the installed version and the Pod Security Standards, profile *Restricted* (`main/standards`).
+Rules for running containers in a cluster. The rules for images are in `environment/containers`. **MUST:** follow the documentation on kubernetes.io for the installed version and the Pod Security Standards, profile *Restricted* (`main/standards`).
 
 ## Is it needed?
 

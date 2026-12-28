@@ -31,7 +31,7 @@ The only home of all rules for audits. An audit searches for problems in finishe
 |---|---|
 | Quality | Every changed file is read again: errors, special cases, coding rules, duplicates of ready solutions, deprecated features, missing tests, cost and limits. All checks run |
 | Standards | Requirements of the checklists in `main/standards` that the step touches; official guides of the languages and frameworks used |
-| Security | `security/security`, `security/privacy`, `main/containers`, `deployment/kubernetes`, `environment/operating-system`, `environment/infrastructure`, `main/ai`, `deployment/cloud` and `business/legal`, *Licenses*; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
+| Security | `security/security`, `security/privacy`, `environment/containers`, `deployment/kubernetes`, `environment/operating-system`, `environment/infrastructure`, `main/ai`, `deployment/cloud` and `business/legal`, *Licenses*; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
 | Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
 
 **The loop**

@@ -1,6 +1,6 @@
 # Operating system
 
-Rules for Ubuntu on servers, virtual machines and in containers. They apply to other Linux distributions in the same sense. Images: `main/containers`, *Base image*. Network: `environment/infrastructure`.
+Rules for Ubuntu on servers, virtual machines and in containers. They apply to other Linux distributions in the same sense. Images: `environment/containers`, *Base image*. Network: `environment/infrastructure`.
 
 ## Version
 
@@ -38,7 +38,7 @@ Use the first source that is sufficient:
 
 - **Nothing listens without need.** After every installation and in every security audit, list listening services (`ss -tulpn`), scan the ports from outside, also over IPv6, and compare both with the list in the project file. An unexpected service is stopped and removed.
 - Internal services (database, cache, queue, metrics, administration, `cups`, `avahi`, `rpcbind`) listen on `127.0.0.1`, a socket file or the internal network, and need a login there too.
-- **Firewall:** `ufw` is installed but switched off by default. Switch it on: refuse incoming by default, allow only the needed ports, limit outgoing connections of servers with sensitive data. Allow SSH first, so that nobody locks themselves out. Containers can bypass it: `main/containers`.
+- **Firewall:** `ufw` is installed but switched off by default. Switch it on: refuse incoming by default, allow only the needed ports, limit outgoing connections of servers with sensitive data. Allow SSH first, so that nobody locks themselves out. Containers can bypass it: `environment/containers`.
 - **SSH:** keys only (`PasswordAuthentication no`, `KbdInteractiveAuthentication no`, unless it is used for a second factor), `PermitRootLogin no`, named accounts, `AllowGroups`, reachable only through VPN or a jump host. Check with `sshd -T`, because files in `sshd_config.d/` can override each other.
 
 ## Hardening

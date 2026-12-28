@@ -39,6 +39,6 @@ The rules for all of them: `coding/general-rules`, *Frameworks and libraries*. A
 | shopspring/decimal | Exact decimals | Create from text, not from `float64` |
 | errgroup, `x/time/rate` | Groups of goroutines; limits | `SetLimit`; limits count only per instance |
 | **testify** | Checks in tests | `require` stops, `assert` continues. The standard package is enough for small projects |
-| testcontainers-go, go.uber.org/mock | Real services in tests; imitations | Works with Podman: `main/containers` |
+| testcontainers-go, go.uber.org/mock | Real services in tests; imitations | Works with Podman: `environment/containers` |
 
 **Not for new projects:** gorilla/mux (no new version since 2023, the standard library is sufficient), pkg/errors (unchanged since 2020), Logrus (only maintained), Wire (no longer maintained), golang/mock (replaced by `go.uber.org/mock`).

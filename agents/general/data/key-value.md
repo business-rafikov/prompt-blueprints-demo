@@ -98,7 +98,7 @@ Continuation of Redis 7.2.4 by its community. **MUST:** follow the [documentatio
 
 - TLS for every connection that leaves the machine, also between replicas and in the cluster (`tls-replication yes`, `tls-cluster yes`), and port 0 for unencrypted ones. Certificates are reloaded automatically if `tls-auto-reload-interval` is set (since 9.1).
 - `enable-debug-command`, `enable-module-command` and `enable-protected-configs` stay `no`. Administration has its own user.
-- Runs without `root`, in the container with a read-only file system except for the data folder (`main/containers`). Official image `valkey/valkey` with a fixed version.
+- Runs without `root`, in the container with a read-only file system except for the data folder (`environment/containers`). Official image `valkey/valkey` with a fixed version.
 - Password in the secret store (`security/security`), not in the command line. Data on the disk is not encrypted by Valkey: encrypt the volume. Snapshots contain everything and are protected like the main database.
 
 ### Observation
