@@ -27,7 +27,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 
 ## Rules
 
-- When the first code is written, propose at least items 1 to 5 to the user. New tools and services need approval.
+- When the first code is written, propose at least items 1 to 5 to the user. New tools and services need approval. Scanners listed in `dev/auditing`, *Manual scanners*, are not started automatically without it.
 - The project file lists every check, the rule it enforces, its level and its command. The rule itself stays in its topic, which names the check.
 - State which rules no program can check. They are checked by reading, in the end-of-task review and in audits (`dev/auditing`).
 - Checks for deprecated and abandoned dependencies run regularly, not only after changes, because a package can become outdated without a change of ours.

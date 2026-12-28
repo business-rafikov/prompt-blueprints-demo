@@ -32,3 +32,11 @@
 | # | Finding | Severity | Status |
 |---|---|---|---|
 | 1 | <licence, unapproved, unused, discontinued, cost, contract> | <critical, high, medium, low> | <status> |
+
+## Scans by the user
+
+These scans were **not** part of the audit. Only the user starts them (`dev/auditing`, *Manual scanners*).
+
+| Scanner | Finds in addition | Effect | Command and target | Last run |
+|---|---|---|---|---|
+| <name> | <what> | <local, looks only, attacks> | <command> | <date or "never"> |

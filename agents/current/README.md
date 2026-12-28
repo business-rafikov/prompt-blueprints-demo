@@ -21,4 +21,10 @@ The permanent entry point to the present state of the project, for people and ag
 | Documentation | Not yet | – | – | – | Before the first release |
 | External audit | Not yet | – | – | – | None planned |
 
+## Scans waiting for the user
+
+| Scanner | Recommended by audit, date | State |
+|---|---|---|
+| None yet | – | – |
+
 All earlier reports: `reports/`, created with the first report.

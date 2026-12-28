@@ -35,6 +35,14 @@ Sorted by benefit: what costs much to keep and little to remove comes first.
 
 - <part, and why>
 
+## Scans by the user
+
+These scans were **not** part of the audit. Only the user starts them (`dev/auditing`, *Manual scanners*).
+
+| Scanner | Finds in addition | Effect | Command and target | Last run |
+|---|---|---|---|---|
+| <name> | <what> | <local, looks only, attacks> | <command> | <date or "never"> |
+
 ## Decisions needed from the user
 
 - <question>
