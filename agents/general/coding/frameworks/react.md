@@ -57,4 +57,12 @@ The rules in `coding/javascript`, `coding/typescript` and `coding/html-css` appl
 
 ## Libraries
 
-Routing, data, state, forms, tests: `coding/libs/react`. Applications with a server: `coding/frameworks/next-js`. Mobile apps: `coding/frameworks/react-native`.
+Libraries made for React. Those for every JavaScript project: `coding/libs/javascript`. Applications with a server: `coding/frameworks/next-js`. Mobile apps: `coding/frameworks/react-native`.
+
+| Name | Used for | Standard to keep |
+|---|---|---|
+| React Router | Routing, applications | [Documentation](https://reactrouter.com/) of the chosen mode: loaders and actions for data |
+| TanStack Query | Data from a server | [Documentation](https://tanstack.com/query/latest): keys in one place, invalidation after changes; no copy into other state |
+| Zustand, Redux Toolkit | Shared state | Redux only with the Toolkit and its [style guide](https://redux.js.org/style-guide/) |
+| React Hook Form | Forms | Documentation, together with a validation schema |
+| Testing Library | Tests | [Guiding principles](https://testing-library.com/docs/guiding-principles): test what the user sees |

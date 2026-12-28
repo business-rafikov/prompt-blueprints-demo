@@ -50,4 +50,12 @@ Vue 2 (no support since the end of 2023), Vue CLI, Vuex, Vetur, mixins, filters,
 
 ## Libraries
 
-Routing, state, components, tests: `coding/libs/vue`. Applications with a server: `coding/frameworks/nuxt`.
+Libraries made for Vue. Those for every JavaScript project: `coding/libs/javascript`. Applications with a server: `coding/frameworks/nuxt`.
+
+| Name | Used for | Standard to keep |
+|---|---|---|
+| Vue Router | Routing | [Documentation](https://router.vuejs.org/): named routes, loaded when needed, guards only for convenience, rights on the server |
+| Pinia | Shared state | [Documentation](https://pinia.vuejs.org/), and the section *Reuse and state* |
+| VueUse | Ready composables | Before own ones for the browser's functions |
+| Vuetify, PrimeVue, Quasar, Element Plus | Components | One of them; adapted by its theme, not by overwriting its internal classes |
+| Vue Test Utils, Vitest | Tests | [Testing guide](https://vuejs.org/guide/scaling-up/testing.html) |

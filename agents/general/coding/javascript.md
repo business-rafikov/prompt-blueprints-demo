@@ -33,4 +33,4 @@
 ## Frameworks and libraries
 
 - **Frameworks:** browser: `coding/frameworks/react`, `coding/frameworks/next-js`, `coding/frameworks/vue`, `coding/frameworks/nuxt`, `coding/frameworks/angular`, `coding/frameworks/svelte`, `coding/frameworks/astro`; mobile: `coding/frameworks/react-native`; server: `coding/frameworks/express`, `coding/frameworks/fastify`, `coding/frameworks/nestjs`
-- **Libraries:** `coding/libs/javascript`, with React also `coding/libs/react`, with Vue also `coding/libs/vue`
+- **Libraries:** `coding/libs/javascript`; those made for React or Vue are in the file of the framework

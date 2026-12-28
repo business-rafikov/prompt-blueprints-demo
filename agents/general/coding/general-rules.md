@@ -26,10 +26,11 @@ Apply to every language and framework. Before writing code, read `coding/generat
 | Topic | Content |
 |---|---|
 | `coding/<language>` | The language itself, its security, build and checks. Its last section names the frameworks and libraries |
-| `coding/frameworks/<name>` | One framework per file. It determines the structure of the application |
-| `coding/libs/<language>` | The usual libraries of one language in one table; for `react` and `vue` those that belong to them |
+| `coding/frameworks/<name>` | One framework per file, with the libraries made only for it. A framework determines the structure of the application |
+| `coding/libs/<language>` | The usual libraries of one language that do not depend on a framework, in one table |
 
 - **Read** the language, then the framework used, then the libraries the task touches. Do not open files of other frameworks.
+- **Nothing is in both subfolders.** React and Vue count as frameworks here, although React calls itself a library.
 - A library that needs more than its row gets a file of its own, `coding/libs/<name>`, and the row links to it.
 
 ## Frameworks and libraries
