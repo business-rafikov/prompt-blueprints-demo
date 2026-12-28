@@ -10,7 +10,7 @@ Databases that store by column for evaluations over very many rows: reports, sta
 - **Doubled rows are normal** with repeated transfer. Every row has a unique identifier from the source, and evaluations are correct in spite of doubles.
 - A wide table with repeated names is right here; the rules against repetition from `data/sql` apply to the source. State which value applies after a change of name: the one at the time or the present one.
 - Figures that are shown have one definition in one place (view), with time zone, currency and handling of missing values. Regularly compare sums with the source.
-- **Personal data:** only pseudonyms and what is needed, because deletion of single rows is expensive. The way of deletion is tried before the first real data (`data/data-protection`).
+- **Personal data:** only pseudonyms and what is needed, because deletion of single rows is expensive. The way of deletion is tried before the first real data (`security/data-protection`).
 - Users and programs with free queries have an own account, only reading, with limits for time, memory and rows.
 
 ## ClickHouse

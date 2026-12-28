@@ -1,6 +1,6 @@
 # Containers
 
-- **Tool:** <Podman, rootless, version | Docker, with row in `workflow/approvals`>
+- **Tool:** <Podman, rootless, version | Docker, with row in `dev/approvals`>
 - **Compose program:** <name and version, or "none">
 - **Permanent services:** <systemd units (Quadlet), hosting platform, or "none">
 - **Tried with Podman on:** <operating systems, date>
@@ -13,5 +13,5 @@
 
 ## Exceptions
 
-| Container | Rule that is not met | Why | Row in `workflow/approvals` |
+| Container | Rule that is not met | Why | Row in `dev/approvals` |
 |---|---|---|---|

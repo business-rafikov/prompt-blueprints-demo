@@ -31,4 +31,4 @@ Date: <date> · Status: <waiting for approval | approved by, on date | finished>
 
 ## Answers
 
-<answers of the project owner with date>
+<answers of the user with date>

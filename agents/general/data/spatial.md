@@ -15,7 +15,7 @@ Places, shapes and distances on the earth or in a plan: geolocation, spatial dat
 
 ### Geolocation
 
-- **Position is sensitive personal data:** a few points identify a person, their home and habits (`data/data-protection`). Ask at the moment of use, prefer the approximate position, and store as coarsely and briefly as the purpose permits. Position in the background only with the user's decision.
+- **Position is sensitive personal data:** a few points identify a person, their home and habits (`security/data-protection`). Ask at the moment of use, prefer the approximate position, and store as coarsely and briefly as the purpose permits. Position in the background only with the user's decision.
 - **From the IP address** only the country is fairly reliable, the city often wrong; VPN and mobile networks mislead. Never as proof for rights, law or prices alone. Prefer a database on the own server to a request to a foreign service.
 - Position from the device can be forged. Where it matters (attendance, prices), check plausibility.
 - **Addresses to coordinates** (*geocoding*): a paid or limited service. Terms often forbid storing the results: check it. Store the original address, result, quality and source. Use the free public server of OpenStreetMap only within its rules.

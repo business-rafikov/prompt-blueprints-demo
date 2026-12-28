@@ -42,7 +42,7 @@ How to see that the running system is healthy, and who acts if not. Based on the
 
 - **AGPL and GPL** only as unmodified separate programs and after asking (`business/legal`, *Licenses*).
 - **Start small:** metrics, alarms, logs and the view from outside first. Traces as soon as a request passes several components. In a single cloud its own service is often sufficient (`deployment/cloud`).
-- A service of a foreign provider receives addresses, errors and often personal data: approval, contract and place of storage (`data/data-protection`), and a limit for costs (`business/financing`), because prices depend on the amount.
+- A service of a foreign provider receives addresses, errors and often personal data: approval, contract and place of storage (`security/data-protection`), and a limit for costs (`business/financing`), because prices depend on the amount.
 - Displays, alarms and settings of all tools are files in version control and are installed from there, not clicked together.
 - **The monitoring runs separately from what it watches,** and never stops the product: sending is asynchronous, with a limited buffer, and drops data when it is full.
 

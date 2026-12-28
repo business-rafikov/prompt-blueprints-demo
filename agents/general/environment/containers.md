@@ -7,7 +7,7 @@ Applies when the project, its tools or its tests run in containers. A container 
 **MUST:** run containers with **Podman, rootless** (as an ordinary user), wherever possible: development, tests, CI and production.
 
 - **Why:** Docker normally has a central service with the rights of `root`. Whoever can reach its socket, or belongs to the group `docker`, controls the whole host. Rootless Podman has no such service, and a process that breaks out of a container has only the rights of an ordinary user.
-- **Docker is used only when Podman cannot do the task:** a required platform or tool does not support it, or a documented attempt failed. This needs the user's approval, with the reason (`workflow/approvals`), and then the section *If Docker is necessary*. "Docker is already installed" or "the instructions use Docker" is not a reason.
+- **Docker is used only when Podman cannot do the task:** a required platform or tool does not support it, or a documented attempt failed. This needs the user's approval, with the reason (`dev/approvals`), and then the section *If Docker is necessary*. "Docker is already installed" or "the instructions use Docker" is not a reason.
 - If Podman is missing on the user's computer, propose installing it. If a temporary environment such as a cloud session offers only Docker, it may be used there for tests; say so in the report, because the result does not prove that the project works with Podman.
 - Files stay usable by both: standard Compose format and OCI images, no features of only one tool without need. Commands in the documents use `podman`.
 

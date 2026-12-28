@@ -10,7 +10,7 @@ This topic contains only what is special in a cloud. Always read with it:
 |---|---|
 | Networks, certificates, accounts of people, backups | `environment/infrastructure` |
 | Checks, build, delivery, way back, rights of the pipeline | `deployment/ci-cd` |
-| Permission to release, versions | `workflow/release` |
+| Permission to release, versions | `dev/release` |
 | Images and containers | `environment/containers`, `deployment/kubernetes` |
 | Secrets, web, APIs | `security/security` |
 | Alarms and goals for availability and speed | `deployment/monitoring` |
@@ -43,7 +43,7 @@ This topic contains only what is special in a cloud. Always read with it:
 
 ### Place of storage
 
-Some countries demand that personal data stays inside, or is first stored inside: levels and countries in `data/data-protection`, *Storage inside the country*. **MUST:** clarify this before choosing the provider, because it can exclude a provider completely.
+Some countries demand that personal data stays inside, or is first stored inside: levels and countries in `security/data-protection`, *Storage inside the country*. **MUST:** clarify this before choosing the provider, because it can exclude a provider completely.
 
 1. **Check the provider for each country:** Is there a region **in the country**, not only near it? Are all needed services available there? Who operates it, and under which law?
    - **Russia:** the large American providers have no region there. The main database needs a Russian provider or an own server.
@@ -67,7 +67,7 @@ Some countries demand that personal data stays inside, or is first stored inside
 
 - Only values without personal data are brought together centrally: totals, technical metrics, costs.
 - Moving a person from one cell to another is a prepared process: copy, check, switch, delete in the old one, record.
-- Trials with real data in a wrong region are a breach, also if they are deleted at once (`data/data-protection`, *Breach of protection*).
+- Trials with real data in a wrong region are a breach, also if they are deleted at once (`security/data-protection`, *Breach of protection*).
 
 ### Rights
 

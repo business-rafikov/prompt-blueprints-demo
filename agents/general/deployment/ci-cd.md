@@ -6,10 +6,21 @@ The automatic way from a change to the running system: checking (*continuous int
 |---|---|
 | Which checks exist, and at which level they run | `dev/automatic-checks`, `qa/qa` |
 | Build, versions, dependencies | `main/build-logic` |
-| Permission to release, version numbers, changelog | `workflow/release` |
+| Permission to release, version numbers, changelog | `dev/release` |
 | Highest costs | `business/financing` |
 | The three environments in a cloud | `deployment/cloud` |
 | Images, clusters | `environment/containers`, `deployment/kubernetes` |
+
+## Solo mode
+
+**In solo mode there is no CI** and no pipeline on a platform (`dev/repository-branches`, *Options: mode*). Instead:
+
+- The pre-commit hook and the quick check run before every commit or push; the full check runs before a release and after large tasks, with the same commands that a pipeline would use.
+- Dependencies are checked for new vulnerabilities at the start of a session, if the last check is older than a week.
+- **Delivery is one documented script,** started only after the user's approval, from a clean copy of the committed state. It follows *Steps for each environment*.
+- *Secrets*, *Artifacts*, *Delivery* and the approvals apply as far as the script does these things. Everything about workflows, runners and actions does not apply.
+
+The change to team mode is the moment to build the pipeline. All other sections describe team mode.
 
 ## Principles
 
@@ -24,7 +35,7 @@ The automatic way from a change to the running system: checking (*continuous int
 
 | Stage | When | Content | Aim |
 |---|---|---|---|
-| **1. Quick check** | Every change | Format, types, static analysis, unit tests, secrets, licences, project rules | Below 5 to 10 minutes |
+| **1. Quick check** | Every change | Format, types, static analysis, unit tests, secrets, licences, project rules | Time: `qa/qa` |
 | **2. Full check** | Before merging or releasing, by budget (`business/financing`) | Integration and contract tests with real databases, browser tests, vulnerabilities of dependencies and images | Below 30 minutes |
 | **3. Build** | After passed checks | Artifact or image from a clean copy, list of contents, signature | Once per commit |
 | **4. Development, testing** | Automatic, if the user has permitted it once | Deliver, migrate, test the main functions | Same steps as production |
@@ -98,7 +109,7 @@ The pipeline can read secrets and change production. **It is as valuable a targe
 2. Create a backup or restore point if the database is changed.
 3. Migrations run once, as a separate step, and are compatible with the previous version (`data/sql`).
 4. Start the new version beside the old one, wait until it is ready, then switch.
-5. Test the main functions automatically, including login and rights with a second user. In testing also a security scan of the running application.
+5. Test the main functions automatically, including login and rights with a second user. A security scan of the running application only if the user has approved it as a permanent check (*Permission and costs*).
 6. Observe, then remove the old version. Record version, commit, time, person and result.
 
 - A failure at any step stops the delivery and leaves a working system.
@@ -106,7 +117,7 @@ The pipeline can read secrets and change production. **It is as valuable a targe
 
 ### Delivery to production
 
-- **MUST:** the user approves exactly this version, at the platform through a protected environment. `workflow/release` states what must be fulfilled before.
+- **MUST:** the user approves exactly this version, at the platform through a protected environment. `dev/release` states what must be fulfilled before.
 - **In small steps:** first a small group or part of the requests, compared with goals (`deployment/monitoring`), then extended or taken back (*canary*). For small systems, switching between two installations is sufficient (*blue/green*).
 - **Automatic way back** if errors or response time exceed the limits. This must be switched on: in ECS, for example, the *deployment circuit breaker* is off by default.
 - The way back is one command, takes minutes, and is tried regularly. If the database prevents it, this is known **before** the delivery.
@@ -117,7 +128,7 @@ The pipeline can read secrets and change production. **It is as valuable a targe
 
 | Kind | Difference |
 |---|---|
-| **Mobile apps** | No quick way back: delivery in stages by percentage, switches on the server, lowest supported version. Signing keys and store accounts: `workflow/release` |
+| **Mobile apps** | No quick way back: delivery in stages by percentage, switches on the server, lowest supported version. Signing keys and store accounts: `dev/release` |
 | **Several services** | Each has its own pipeline. Contract tests before each delivery (`main/architecture`, *Rules for services*) |
 | **Cluster** | The desired state stands in git, and a program in the cluster applies it (GitOps). The pipeline then needs no access to the cluster |
 | **Infrastructure** | First show the plan, then approval, then apply exactly this plan (`environment/infrastructure`, *Described in files*) |
@@ -126,6 +137,7 @@ The pipeline can read secrets and change production. **It is as valuable a targe
 
 ## Permission and costs
 
+- **Every new check, scan or service in the pipeline needs the user's approval,** above all if it costs money, attacks a system (`dev/scanners`) or sends data to others. The request names the expected cost per month.
 - Workflows that cost money or publish something start only by hand. Exceptions: the usual checks within the chosen budget (`business/financing`), and delivery to development and testing that the user has permitted once.
 - Limits enforced by the platform: time per job, number of parallel jobs, spending limit. Expensive systems (macOS, large runners) only where necessary.
 - An agent may read results, repair the cause of a failure and propose changes of the pipeline. It does **not** start deliveries, approve, or read or change secrets.

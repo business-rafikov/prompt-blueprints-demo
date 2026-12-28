@@ -41,7 +41,7 @@ created → waiting for the customer → authorized → captured → paid out
 - **Disputes** (*chargeback*) have periods of a few days: alarm, collect proofs, stop delivery. Too many of them lead to losing the account.
 - **Testing of stolen cards** shows as many small attempts: limits by address, device, card and account, and a test against programs. Message to the customer: "The payment was refused", without the exact reason.
 - Strong authentication (3-D Secure) through the provider. Exceptions only by its rules, because liability changes.
-- Blocking a customer automatically: with review by a person (`data/data-protection`, *Rights of people*).
+- Blocking a customer automatically: with review by a person (`security/data-protection`, *Rights of people*).
 
 ## Subscriptions
 
@@ -68,7 +68,7 @@ created → waiting for the customer → authorized → captured → paid out
 | **Duties before the order** | Total price with taxes and shipping, main features, duration and cancellation, identity of the seller |
 | **Taxes and receipts** | Tax at the place of the customer for digital services in many countries. Invoice: `features/accounting` |
 | **App stores** | Digital contents in the app are normally sold through the payment of the store; exceptions differ by country and change often. Physical goods and services: own payment |
-| **Place of storage** | Data of payments often stays in the country: `data/data-protection`, *Storage inside the country* |
+| **Place of storage** | Data of payments often stays in the country: `security/data-protection`, *Storage inside the country* |
 | **Sanctions** | Check countries, banks and customers; the user decides |
 | **Forbidden goods** | Each provider has a list (gambling, medicines, adult contents and others): check before building |
 | **Crypto-assets** | `features/blockchain` |

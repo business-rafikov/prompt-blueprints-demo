@@ -17,5 +17,5 @@
 
 ## Exceptions from *Restricted*
 
-| Application | Exception | Reason | Row in `workflow/approvals` |
+| Application | Exception | Reason | Row in `dev/approvals` |
 |---|---|---|---|

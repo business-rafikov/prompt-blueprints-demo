@@ -55,7 +55,7 @@ Public identifiers (for example of a map or push service) may be included, if th
 **Browser**
 
 - Frameworks build in every value with a certain beginning: `VITE_`, `NEXT_PUBLIC_`, `NUXT_PUBLIC_`, `EXPO_PUBLIC_`. **NEVER** give a secret such a name, not even for a trial.
-- Built-in values are fixed when building. To test and publish the same artifact (`workflow/release`), load the values that differ when the page starts, for example from `/config.json` without a long cache, or let the server insert them. If they are built in nevertheless, each environment has its own build, and the project file says so.
+- Built-in values are fixed when building. To test and publish the same artifact (`dev/release`), load the values that differ when the page starts, for example from `/config.json` without a long cache, or let the server insert them. If they are built in nevertheless, each environment has its own build, and the project file says so.
 - After building for production, search the result for known secrets, internal addresses and names of test systems. This is an automatic check.
 
 ## Mobile apps

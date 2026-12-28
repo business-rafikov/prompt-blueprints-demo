@@ -5,7 +5,7 @@
 
 ## Place of storage
 
-| Country of the people | Level (`data/data-protection`, *Storage inside the country*) | Provider, region, account | Permitted copies | Approved by the user on |
+| Country of the people | Level (`security/data-protection`, *Storage inside the country*) | Provider, region, account | Permitted copies | Approved by the user on |
 |---|---|---|---|---|
 
 - **Pattern:** <one region | cells by region | first inside, copy outside>

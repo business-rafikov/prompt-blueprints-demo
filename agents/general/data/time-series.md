@@ -30,7 +30,7 @@ Many measured values with a time: sensors, prices, usage, technical metrics. Obs
 
 - Write in groups, with a buffer that survives a failure of the database, and with a limit for the buffer.
 - Every query has a time range and a highest number of points; the server chooses the fitting level of summary for the display.
-- Data of a person's devices (energy, movement, health) is personal: `data/data-protection`.
+- Data of a person's devices (energy, movement, health) is personal: `security/data-protection`.
 
 ## PostgreSQL, TimescaleDB
 

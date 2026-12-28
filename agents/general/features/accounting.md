@@ -51,7 +51,7 @@ Bookkeeping, invoices, taxes, and exports for tax advisers and authorities. Shar
 | Subject | What matters |
 |---|---|
 | **Duty to keep proper books** | Complete, correct, in time, ordered, unchangeable. Many countries demand a description of the procedure |
-| **Periods for keeping** | By document and country, 5 to 10 years as a rule, in China up to 30. Readable **and evaluable by machine** the whole time, also after a change of system. The period blocks deletion of personal data but permits no other use (`data/data-protection`, *Deletion*) |
+| **Periods for keeping** | By document and country, 5 to 10 years as a rule, in China up to 30. Readable **and evaluable by machine** the whole time, also after a change of system. The period blocks deletion of personal data but permits no other use (`security/data-protection`, *Deletion*) |
 | **Access of the authority** | Export of all data for an examination, with a description |
 | **Accounting standards** | National law, IFRS or US GAAP. Differences are separate books or entries, not changed originals |
 | **Cash registers** | Technical protection or certification in many countries; online payments can be included (`features/payment-gateways-integration`) |

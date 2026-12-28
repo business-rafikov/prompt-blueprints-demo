@@ -29,7 +29,7 @@ Direct connection to banks: reading accounts, initiating transfers, statements, 
 ## Reading accounts
 
 - **Consent** states accounts, extent, purpose and end. Show the end, renew in time (EU: new authentication at least every 180 days), withdraw in the product **and** at the bank.
-- Fetch only necessary accounts and periods. Purposes, recipients and texts of transactions reveal health, religion and party: treat them as special categories (`data/data-protection`).
+- Fetch only necessary accounts and periods. Purposes, recipients and texts of transactions reveal health, religion and party: treat them as special categories (`security/data-protection`).
 - **Recognize transactions again:** identifiers of the bank can be missing or change between "booked" and "pending". Use a key of account, date, amount, reference and position, with a rule for real equal transactions. Only booked ones count.
 - Check completeness: opening balance + transactions = closing balance for every statement. A difference stops the processing.
 - Date of booking and value date are different. Sign, currency and decimal places are explicit.
@@ -61,7 +61,7 @@ Direct connection to banks: reading accounts, initiating transfers, statements, 
 - Unchangeable log: who created, changed, approved what, with which data; own right to read.
 - Alarm on: failed connection by bank, expiring consent and certificate, returned payments, unusual amounts or times, missing statement.
 - Plan for failure of a bank or provider: second way, payment by hand, order of urgent payments.
-- Account numbers in lists shortened; complete ones only on demand and recorded (`features/personal-data`, *Work of employees*).
+- Account numbers in lists shortened; complete ones only on demand and recorded (`security/personal-data`, *Work of employees*).
 
 ## Legal aspects
 
@@ -70,7 +70,7 @@ Direct connection to banks: reading accounts, initiating transfers, statements, 
 | Subject | What matters |
 |---|---|
 | **Licence** | Reading accounts of others and initiating payments are regulated in many countries, also free of charge. Without an own licence only through a licensed provider, in a clearly defined role |
-| **Bank secrecy, data protection** | Bank data only for the agreed purpose; both laws apply. Place of storage: `data/data-protection`, *Storage inside the country* |
+| **Bank secrecy, data protection** | Bank data only for the agreed purpose; both laws apply. Place of storage: `security/data-protection`, *Storage inside the country* |
 | **Money laundering and sanctions** | Checking customers and recipients is the task of the obliged institution; clarify by contract. An agent does not decide about a hit. Whoever is reported is not told |
 | **Outsourcing** | Banks pass their duties on by contract: proofs of security, right to examine, reports of incidents, plan for leaving |
 | **Liability** | Unauthorized payments: often the bank or payment service pays first; own mistakes can lead to recourse. Clarify insurance |

@@ -1,6 +1,6 @@
 # Personal data
 
-Functions with which people see and control their data: account, profile, consent, export, deletion, and work of employees with the data of others. **The law, legal bases and storage are in `data/data-protection`, the technical basis in `security/privacy`, login in `security/security`.** Here is only how the functions behave. Shared rules: `features/general-rules`, *Regulated areas*.
+Functions with which people see and control their data: account, profile, consent, export, deletion, and work of employees with the data of others. **The law, legal bases and storage are in `security/data-protection`, the technical basis in `security/privacy`, login in `security/security`.** Here is only how the functions behave. Shared rules: `features/general-rules`, *Regulated areas*.
 
 ## Collecting
 
@@ -32,7 +32,7 @@ One place in the settings, reachable in at most three steps, in the language of 
 - **"Refuse" and "agree" stand on the same level,** with the same size and colour. Closing means refusing. No repeated asking after a refusal, except when something really changed.
 - One question per purpose, short text, details on demand. Consent is not hidden in the terms.
 - The product works fully without voluntary consent, except for the part it is about.
-- What happens technically: `data/data-protection`, *Consent*.
+- What happens technically: `security/data-protection`, *Consent*.
 
 ## Delete account
 
@@ -64,7 +64,7 @@ One place in the settings, reachable in at most three steps, in the language of 
 
 - Ask for the age neutrally, without showing which answer opens the door. No going back to change it.
 - Below the age limit of the country: consent of the parents with a real check, no advertising profile, no public profile, no contact with strangers, texts that children understand.
-- **Age check:** the mildest suitable way that delivers only "old enough: yes or no". Limits by country: `data/data-protection`, *Regions and countries*.
+- **Age check:** the mildest suitable way that delivers only "old enough: yes or no". Limits by country: `security/data-protection`, *Regions and countries*.
 
 ## Legal aspects
 
@@ -72,18 +72,18 @@ One place in the settings, reachable in at most three steps, in the language of 
 
 | Subject | What matters |
 |---|---|
-| **Data protection laws** | Which one applies, periods for answers, place of storage, breaches: `data/data-protection` |
+| **Data protection laws** | Which one applies, periods for answers, place of storage, breaches: `security/data-protection` |
 | **Deceiving design** | Forbidden for consent and cancellation in the EU (GDPR, Digital Services Act, consumer law), in several US states, India and South Korea |
 | **Biometric data** | Face, voice and fingerprint for recognition have strict laws of their own. Recognition **on the device** through the system (passkeys) is preferred, because nothing reaches the server |
 | **Employees and applicants** | Special rules, co-determination, limited value of consent, short periods for refused applicants |
 | **Automatic decisions** | Blocking, rating, prices: information, reason and review by a person |
 | **Identity check by law** | Banks, gambling and others must keep proofs: separate place, own period (`features/bank-api-integration`, `features/gambling`) |
 | **Requests of authorities** | Only through the responsible person; check legal basis and extent; hand over the minimum; record. **An agent never answers them** |
-| **Accessibility** | Settings, consent and deletion are operable by keyboard and screen reader (`main/ui`) |
+| **Accessibility** | Settings, consent and deletion are operable by keyboard and screen reader (`main/accessibility`) |
 
 ### Standard cases by region
 
-Only what changes **screens and functions**. Law, deadlines and storage: `data/data-protection`, *Regions and countries*.
+Only what changes **screens and functions**. Law, deadlines and storage: `security/data-protection`, *Regions and countries*.
 
 | Region | What the functions must additionally do |
 |---|---|
@@ -99,11 +99,11 @@ Only what changes **screens and functions**. Law, deadlines and storage: `data/d
 
 ### Upcoming changes
 
-Only in `data/data-protection`, *Upcoming changes*, among them duties of 2027 for India, California and others.
+Only in `security/data-protection`, *Upcoming changes*, among them duties of 2027 for India, California and others.
 
 ## Tests
 
-- A person with data everywhere: see, export, correct, delete, and nothing remains (`data/data-protection`, *Automatic checks*).
+- A person with data everywhere: see, export, correct, delete, and nothing remains (`security/data-protection`, *Automatic checks*).
 - A second person tries to reach export, links and pictures of the first.
 - Refusing in the consent dialog needs no more clicks than agreeing.
 - Employee without a reason, with too many accesses, after leaving.

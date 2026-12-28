@@ -8,7 +8,7 @@ Agents write plausible code quickly. Typical faults are known: invented packages
 - Always use a ready solution for: cryptography, login and sessions, dates and time zones, parsing of standard formats, escaping and sanitizing, validation, retries, queues, scheduling, caching, PDF, Microsoft Office formats (DOCX, XLSX, PPTX and the older DOC, XLS, PPT; `data/files`), graphics formats (JPEG, PNG, WebP, AVIF, SVG and others; `data/files`), audio and video formats (`business/legal`, *Media formats*), e-mail, search, migrations.
 - **Suitable** means: licence allowed (`business/legal`, *Licenses*), maintained (recent versions, answered security reports), widely used, not much larger than the need, and few dependencies of its own. State the choice in one or two sentences and get approval.
 - Do not add a library for a few lines that are easy to understand and test.
-- If own code is chosen although a ready solution exists, write the reason into `workflow/rejections`.
+- If own code is chosen although a ready solution exists, write the reason into `dev/rejections`.
 - Use the library as its documentation intends. Do not wrap, copy or rebuild parts of it without need.
 
 ## No deprecated features (MUST)

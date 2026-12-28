@@ -129,11 +129,7 @@ After this, compare with the measurement. If the aim was not reached, clarify wh
 
 ## Performance
 
-- State the expected size (users, records, files, requests) in the project file and design for it, not for more.
-- **Goals for the web:** Core Web Vitals in the good range for 75 % of visits: largest content within 2.5 s (LCP), reaction within 0.2 s (INP), layout shift at most 0.1 (CLS). A limit for the size of scripts is checked in CI.
-- Usual means, in this order: avoid work, better query or index, load only what is needed, work in parallel, cache with a rule for expiry, work in the background, more resources.
-- Measure before optimizing, and record the measurement that justifies an unusual solution.
-- **NEVER** load an unlimited amount of data into memory.
+- State the expected size (users, records, files, requests) in the project file and design for it, not for more. Goals, measuring and means: `main/performance`.
 
 ## Observability
 

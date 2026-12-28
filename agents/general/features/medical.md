@@ -29,7 +29,7 @@ Products with health data, or that support diagnosis, treatment, care or a healt
 
 ## Data and formats
 
-- **Special category of personal data:** `data/data-protection`. Security: ASVS level 3 (`qa/standards`).
+- **Special category of personal data:** `security/data-protection`. Security: ASVS level 3 (`qa/standards`).
 - Exchange with **HL7 FHIR** and the profiles of the country (usually R4; state the version), pictures with DICOM, older systems with HL7 v2. Use ready libraries and official checking tools.
 - Codes with system **and version**: ICD-10/ICD-11, SNOMED CT, LOINC, ATC. Check the licence: SNOMED CT depends on the membership of the country.
 - Records are corrected by addition: the former version, author and reason remain visible.
@@ -55,7 +55,7 @@ Products with health data, or that support diagnosis, treatment, care or a healt
 |---|---|
 | **Medical device** | Nearly every country registers or approves software for diagnosis and treatment. **An approval in one country is not valid in another,** at most it shortens the way |
 | **Responsible person in the country** | Often a local company or representative must hold the registration |
-| **Health data** | Special protection, medical secrecy also for providers, often storage in the country: `data/data-protection`, *Storage inside the country* |
+| **Health data** | Special protection, medical secrecy also for providers, often storage in the country: `security/data-protection`, *Storage inside the country* |
 | **Telemedicine, prescriptions** | Licence of the doctor in the country **of the patient**; certain medicines excluded; signature with special requirements |
 | **Advertising** | Promises of healing are forbidden or limited. Prescription medicines are not advertised to the public in most countries |
 | **App stores** | Additional proof and declaration for health apps |

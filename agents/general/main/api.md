@@ -57,7 +57,7 @@ Apply to all kinds.
 
 ### Data
 
-- Time in UTC by RFC 3339; a calendar date without time; duration with its unit in the name (`timeoutSeconds`). Money as amount **and** currency, the amount as text or whole number of the smallest unit, never as a floating point number.
+- Time as in `data/general-rules`, *Time*; duration with its unit in the name (`timeoutSeconds`). Money as amount **and** currency, the amount as text or whole number of the smallest unit, never as a floating point number.
 - Identifiers are text. Numbers above 2⁵³ too, because JavaScript rounds them.
 - Lists of values may grow: receivers treat an unknown value in a defined way.
 - Missing, `null` and empty are different. The contract says what each means.

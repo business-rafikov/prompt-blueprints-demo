@@ -3,7 +3,7 @@
 - **Product and version:** <name, version>
 - **Reason for it, result of the measurement:** <why the main database is not sufficient>
 
-- **Approved licence:** <name, link to `workflow/approvals`>
+- **Approved licence:** <name, link to `dev/approvals`>
 
 ## <index> (alias `<alias>`)
 

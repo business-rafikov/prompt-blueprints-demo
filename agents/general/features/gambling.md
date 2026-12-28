@@ -63,7 +63,7 @@ The user decides with a lawyer. In doubt treat it as gambling.
 - **Money laundering:** knowledge of the customer, origin of the money, sanctions lists, politically exposed persons, reports of suspicion. Whoever is reported is **not** told. The responsible person decides, not an agent.
 - **Advertising:** not to minors or excluded persons, no promise of income, required notices; responsibility for advertising partners as well.
 - **App stores:** real money only with a licence for each country, blocking of other places, age limit, free download, **no payment through the store**, own application at the store.
-- **Data:** gambling behaviour is sensitive and can reveal an illness. Automatic blocking of accounts: `data/data-protection`, *Rights of people*.
+- **Data:** gambling behaviour is sensitive and can reveal an illness. Automatic blocking of accounts: `security/data-protection`, *Rights of people*.
 - Taxes on stakes or prizes differ by country and can be due from the operator.
 
 ### Standard cases by region

@@ -68,7 +68,7 @@ The most frequent errors give no message but wrong numbers.
 
 - **NEVER** load models or data from foreign sources with `pickle`, `joblib`, `np.load(allow_pickle=True)` or `torch.load(weights_only=False)`: **loading runs foreign code.** Use safetensors, ONNX or skops, and with skops look through the list of untrusted types before accepting.
 - Models, datasets and pictures have licences and conditions, often "not commercial" (`business/legal`, *Licenses*).
-- **Personal data:** only for the stated purpose, pseudonymous where possible (`data/data-protection`). Notebooks, stored outputs, samples in error messages and trained models can contain it.
+- **Personal data:** only for the stated purpose, pseudonymous where possible (`security/data-protection`). Notebooks, stored outputs, samples in error messages and trained models can contain it.
 - Decisions about people: test for unequal treatment of groups (for example with Fairlearn), and the user decides whether the use is permitted (`main/ai`; AI Act).
 - Streamlit, Dash, Gradio, Jupyter and MLflow have no or only weak login of their own: **never open to the internet** without a login in front.
 

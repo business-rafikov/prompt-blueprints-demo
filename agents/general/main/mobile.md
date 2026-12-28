@@ -7,7 +7,7 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 | Environments, identifiers, values and keys in the app | `environment/environment`, *Mobile apps* |
 | Security (OWASP MASVS) | `qa/standards`, *Security checklists*; `security/security` |
 | Code | `coding/frameworks/android`, `coding/frameworks/react-native`, for other languages `coding/general-rules` |
-| Interface, accessibility | `main/ui` |
+| Interface, accessibility, speed | `main/ui`, `main/accessibility`, `main/performance` |
 | Audio, video, pictures | `business/legal`, *Media formats* |
 | Texts in many languages | `main/i18n-l10n`, `features/nlp` |
 

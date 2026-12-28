@@ -3,7 +3,7 @@
 How much money may be spent **during development** on:
 
 - **AI systems:** calls of paid models for tests, evaluation and trial runs of the product;
-- **CI:** GitHub Actions and similar environments, including computing time, storage, data transfer and other paid runners.
+- **CI:** GitHub Actions and similar environments, including computing time, storage, data transfer and other paid runners. In solo mode there is no CI, and what is said about it below does not apply.
 
 Not included are the product in operation (`main/ai`, *Costs and limits*) and the subscription of the agent that develops the product.
 
@@ -52,7 +52,7 @@ Not included are the product in operation (`main/ai`, *Costs and limits*) and th
 **Before spending**
 
 - Estimate the highest possible cost with the current prices of the provider. Start only if *already spent + running + highest possible cost of this run* stays below the limit. If the cost cannot be estimated or the amount already spent is unknown, do not start: ask.
-- A budget is not an approval. New paid services and tests with paid systems still need the user's request (`AGENTS.md`, section 3; `qa/qa`, *Tests*).
+- A budget is not an approval. New paid services and tests with paid systems still need the user's request (`AGENTS.md`, section 3; `qa/qa`, *Forbidden*).
 - Every run has a limit of its own that a program enforces: for AI the number of calls, tokens and repetitions; for CI the limits in `deployment/ci-cd`, *Permission and costs*.
 
 **While spending**
@@ -71,4 +71,4 @@ Not included are the product in operation (`main/ai`, *Costs and limits*) and th
 
 **Changing the budget**
 
-- Only the user changes to another budget, with a row in `workflow/approvals`. An agent may propose it with reasons and an estimate, but never assumes it.
+- Only the user changes to another budget, with a row in `dev/approvals`. An agent may propose it with reasons and an estimate, but never assumes it.

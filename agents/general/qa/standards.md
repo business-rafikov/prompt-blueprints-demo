@@ -5,7 +5,7 @@ Which external standards and official guides apply, and how they are followed. T
 ## Rules
 
 - **MUST:** follow the official standard, style guide and documentation of every language, framework, platform, protocol and tool used. Habit, blog articles and the memory of an agent do not replace them.
-- **MUST:** fulfil **every requirement that applies** in the checklists of the table *Security checklists*. A requirement may be left out only if it concerns something the product does not have, or with the user's approval (`workflow/approvals`). Both are recorded with the reason.
+- **MUST:** fulfil **every requirement that applies** in the checklists of the table *Security checklists*. A requirement may be left out only if it concerns something the product does not have, or with the user's approval (`dev/approvals`). Both are recorded with the reason.
 - Use the current stable edition. The editions named here were checked in December 2026; look for a newer one when a major step begins. Drafts and working versions are not binding.
 - Before writing code in an area, open the standard or official guide for it. If it cannot be reached, say so and do not claim conformity.
 - **Order of sources:** the normative standard (W3C, WHATWG, IETF, ISO), then the official documentation of the maker, then MDN and OWASP, then established books and guides. Articles and answers in forums are only hints.
@@ -42,7 +42,7 @@ Which external standards and official guides apply, and how they are followed. T
 - **Normative:** the [HTML](https://html.spec.whatwg.org/), DOM and Fetch standards of WHATWG, the CSS and other [Recommendations of the W3C](https://www.w3.org/TR/), and [ECMAScript](https://tc39.es/ecma262/). A W3C *Working Draft* is not a standard.
 - **[MDN](https://developer.mozilla.org/)** is the working reference. Features marked *deprecated* or *non-standard* are not used; *experimental* ones only as an improvement without which the page still works.
 - **Browser support:** use features that are [Baseline](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility) *widely available*. *Newly available* ones need a fallback. Baseline says nothing about screen readers and old devices: test these. Supported browsers: project file of `main/ui`.
-- **Accessibility:** [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA, for complete pages and in every layout; [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) for own components. WCAG 3 is a draft. In the EU, the European Accessibility Act with EN 301 549 can apply: the user decides.
+- **Accessibility:** WCAG 2.2 level AA and the rules for apps: `main/accessibility`.
 - **Security:** MDN's [practical implementation guides](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides), all marked as required, and the check of the public address with the HTTP Observatory.
 - **Languages and texts:** the [internationalization guides of the W3C](https://www.w3.org/International/).
 

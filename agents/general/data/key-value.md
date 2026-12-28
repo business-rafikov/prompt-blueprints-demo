@@ -5,7 +5,7 @@
 - For caches, sessions, locks, counters and queues. State for each whether losing it is acceptable. The main database stays the truth.
 - Every key follows a documented pattern, for example `app:area:id`. Every cache entry has an expiry time.
 - Say what makes a cache entry invalid. The system must work, perhaps more slowly, with an empty cache.
-- Never share a cached personal response between users. No personal data in the name of a key (`data/data-protection`).
+- Never share a cached personal response between users. No personal data in the name of a key (`security/data-protection`).
 
 ### Choice
 

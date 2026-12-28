@@ -39,7 +39,7 @@ The order is fixed, the most important comes first. No heading is left out; with
 - **Order:** first what is already causing damage, then the severity (`dev/auditing`, *Rules for all audits*), then the nearest date. Danger for people, money, personal data or the legal position comes before inconvenience.
 - Each entry says in plain words **what happens to the user or the business**, not only the technical cause, and who does what next. "Nobody" is written if nobody is responsible.
 - If there are more than 10, the number of the others is stated. Critical ones are **never** left out: if there are more than 10 of them, all are listed.
-- An entry disappears only when the solution was checked, or when the user accepted the risk (`workflow/approvals`). An accepted critical risk remains visible as "accepted".
+- An entry disappears only when the solution was checked, or when the user accepted the risk (`dev/approvals`). An accepted critical risk remains visible as "accepted".
 - **Weaknesses that are not fixed yet:** in a public repository only number, area and severity (`dev/auditing`, *Reports*).
 
 ### Honest marks

@@ -21,7 +21,7 @@ Queues and streams between programs: jobs in the background, events, transfer of
 
 - Fields: unique identifier, type, **version of the structure**, time of the event, source, `traceparent`, and the key that determines the order. A common format such as CloudEvents saves own inventions.
 - The structure is described (JSON Schema, Avro, Protobuf), lies in version control and is checked by sender and receiver. Changes only add; receivers ignore unknown fields. A breaking change is a new type or topic.
-- **Small:** identifiers instead of whole documents, large contents in `data/object-storage`. No secrets, and personal data only if unavoidable, because copies remain in logs and storage (`data/data-protection`).
+- **Small:** identifiers instead of whole documents, large contents in `data/object-storage`. No secrets, and personal data only if unavoidable, because copies remain in logs and storage (`security/data-protection`).
 - Name: event in the past (`order.paid`) or order to act (`invoice.create`), never mixed.
 
 ### Sending

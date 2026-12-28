@@ -1,6 +1,6 @@
 # Personal data
 
-Inventory: `security/privacy`. Law and deletion: `data/data-protection`.
+Inventory: `security/privacy`. Law and deletion: `security/data-protection`.
 
 - **Place of "My data" in the product:** <...>
 - **Waiting time before final deletion of an account:** <days>

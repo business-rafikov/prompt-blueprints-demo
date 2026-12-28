@@ -1,6 +1,6 @@
 # Planning
 
-**MUST:** before every large block of work, the agent creates a plan with confirmation questions and sends it **interactively** to the project owner. Work begins only after the owner has answered the questions and approved the plan.
+**MUST:** before every large block of work, the agent creates a plan with confirmation questions and sends it **interactively** to the user. Work begins only after the user has answered the questions and approved the plan.
 
 ## What is a large block of work
 
@@ -40,8 +40,7 @@ Before writing it, the agent reads the topics and code concerned. Only reading i
 
 - Send plan and questions directly in the conversation, with the question function of the agent's tool if it has one. A file alone is not sufficient.
 - Then **stop and wait.** Silence, a general "continue" from before the plan, or an answer to only some questions is not an approval. Ask again for what is open.
-- The project owner is named in `business/product`. If another person is in the conversation, that person obtains the owner's answers.
-- If the owner cannot be reached, for example in an automatic session, deliver the plan with the questions and end the work there.
+- If the user cannot be reached, for example in an automatic session, deliver the plan with the questions and end the work there.
 
 ## After the approval
 

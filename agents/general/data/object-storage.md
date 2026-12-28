@@ -32,7 +32,7 @@ Files and other large contents (pictures, documents, videos, backups, exports) u
 - **NEVER** public by default. Public access is blocked for the whole account, and exceptions are in the project file.
 - Rights by role and only for the needed prefix and action; the application has no right to change rules of the bucket.
 - Encryption at rest and TLS only. Versions for important data, so that overwriting and deleting can be undone; an unchangeable copy (*object lock*) for backups.
-- **Rules for the period** (*lifecycle*): delete expired files, **interrupted multipart uploads** (they cost money unseen), and old versions. Deleting by law must include versions and copies: `data/data-protection`.
+- **Rules for the period** (*lifecycle*): delete expired files, **interrupted multipart uploads** (they cost money unseen), and old versions. Deleting by law must include versions and copies: `security/data-protection`.
 - Costs arise from requests, outgoing data and early deletion in cheap classes, not only from the amount: state them before choosing a class. Many small files are combined.
 - Cross-origin rules (CORS) name exact origins and methods, never `*` with writing.
 

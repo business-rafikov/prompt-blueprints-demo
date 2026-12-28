@@ -34,7 +34,7 @@ For networks of pipes, cables, roads or devices, the graph describes what is con
 - The starting point is found by an index. Values are parameters, never joined into the text (injection exists in Cypher and Gremlin too). Kinds of nodes and edges from outside come only from a permitted list.
 - Remember visited nodes, so that circles do not lead to an endless loop.
 - **Rights along a path:** a permitted end does not make the steps between permitted. Check every node and edge that is shown.
-- Names in a graph of people are personal data, and connections are even more so (`data/data-protection`).
+- Names in a graph of people are personal data, and connections are even more so (`security/data-protection`).
 
 ## PostgreSQL
 

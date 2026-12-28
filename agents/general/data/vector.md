@@ -18,7 +18,7 @@ For a few thousand vectors, an exact comparison without an index is fast enough 
 - Beside each vector: identifier of the source, position of the part, name **and version of the model**, number of dimensions, hash of the content, language, and the fields needed for rights and filters.
 - **NEVER** compare vectors of different models or versions. Changing the model means: fill a second column or collection, compare the quality, switch, delete the old one.
 - Use the distance function the model was made for (usually cosine; for normalized vectors the inner product gives the same order and is faster). Index and query use the same one.
-- Changed sources are found by the hash and calculated again; deleted ones disappear from the index at once (`data/data-protection`: embeddings of personal texts are personal data).
+- Changed sources are found by the hash and calculated again; deleted ones disappear from the index at once (`security/data-protection`: embeddings of personal texts are personal data).
 
 ### Search
 

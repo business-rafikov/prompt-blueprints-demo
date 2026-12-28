@@ -1,7 +1,7 @@
 # <Content management system>
 
 - **Version, maintained until:** <version, date>
-- **Reason for choosing it, approval of the licence:** <link to `workflow/approvals`>
+- **Reason for choosing it, approval of the licence:** <link to `dev/approvals`>
 - **Installed and updated by:** <Composer, WP-CLI; command>
 
 ## Extensions

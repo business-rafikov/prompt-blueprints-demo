@@ -93,7 +93,7 @@ A new naming rule is applied to existing code in a separate `refactor` commit, n
 
 - Use the strictest type checking the language offers. Avoid types that switch checking off, such as `any` or `mixed`.
 - **NEVER** use binary floating point for money or exact quantities: decimal types or whole numbers of the smallest unit.
-- Store and calculate time in UTC and convert only for display. A calendar date is not a point in time.
+- Time: one way in the whole system, `data/general-rules`, *Time*.
 - Text is UTF-8 everywhere.
 - Handle an error where something useful can be done, otherwise pass it on with context. **NEVER** use an empty `catch`.
 - Avoid shared changeable state. Protect what must be shared against simultaneous access.

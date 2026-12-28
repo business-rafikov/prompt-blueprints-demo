@@ -58,7 +58,7 @@ Geographic information systems and products with maps as a main function: layers
 | **Rights to data** | Maps, databases, aerial pictures and addresses are protected. **Tracing from a foreign map is copying.** Every source has its licence in `business/legal`, *Licenses* |
 | **OpenStreetMap (ODbL)** | Name the source visibly. A changed or mixed **database** that is made public comes under the same licence: keep own data in separate layers, and ask before mixing |
 | **Commercial map services** | Conditions often forbid storing, tracing, own databases from results, use with other maps, and use in vehicles. Coordinates from geocoding are often included |
-| **Personal data** | Position, movement, plots with owners, house fronts and high-resolution pictures can be personal (`data/data-protection`; `data/spatial`, *Geolocation*) |
+| **Personal data** | Position, movement, plots with owners, house fronts and high-resolution pictures can be personal (`security/data-protection`; `data/spatial`, *Geolocation*) |
 | **Borders and names** | Several countries punish a different representation. **The user decides for each country** which one is shown; the program can do several. The agent does not choose it silently |
 | **Security** | Publishing exact data on military areas, energy, water and other critical infrastructure can be forbidden, even if it was collected legally |
 | **Surveying** | Official surveying and statements about plot borders are often reserved for licensed offices. Notice: "not suitable for legally binding determination of borders" |
@@ -69,7 +69,7 @@ Geographic information systems and products with maps as a main function: layers
 
 | Region | What matters |
 |---|---|
-| **USA** | Data of federal authorities is mostly free of copyright, that of states and counties not always. Exact position is sensitive data in many state laws; passing large amounts to certain countries is limited (`data/data-protection`, *Western hemisphere*). Surveyors have licences by state. Export control for some special software |
+| **USA** | Data of federal authorities is mostly free of copyright, that of states and counties not always. Exact position is sensitive data in many state laws; passing large amounts to certain countries is limited (`security/data-protection`, *Western hemisphere*). Surveyors have licences by state. Export control for some special software |
 | **EU** | Open data by INSPIRE and the list of *high-value datasets*, with the licence of each authority. Own protection of databases. Position by the GDPR, reading it from the device only with consent. Drones by common rules |
 | **India** | Guidelines since 2021: data more accurate than 1 m (horizontal) and 3 m (vertical) only by Indian companies and stored in the country, foreign ones use it through interfaces. Borders as shown by the Survey of India |
 | **China** | **Strictest case.** Surveying and publishing maps need a licence, usually with a Chinese partner; approval number on the map; shifted coordinates (GCJ-02) from licensed services are obligatory; storage in the country; own conversion back is forbidden. Collecting positions with an app can already count as surveying |

@@ -17,7 +17,7 @@
 | Format, types, static analysis | `coding/general-rules` | <level> | <command> | <planned> |
 | Shell scripts | `coding/shell` | <level> | <command> | <planned> |
 | Security of the running application | `qa/standards` | <level> | <command> | <planned> |
-| Accessibility | `main/ui` | <level> | <command> | <planned> |
+| Accessibility | `main/accessibility` | <level> | <command> | <planned> |
 | Tests | `qa/qa` | <level> | <command> | <planned> |
 | Deprecated features and packages | `coding/generated-code` | <level> | <command> | <planned> |
 | Changes of the general rules | `AGENTS.md` | <level> | <command> | <planned> |
@@ -26,5 +26,5 @@
 
 ## Approved exceptions
 
-| Check | Exception | Row in `workflow/approvals` |
+| Check | Exception | Row in `dev/approvals` |
 |---|---|---|

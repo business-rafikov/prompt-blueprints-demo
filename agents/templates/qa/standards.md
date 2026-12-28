@@ -11,5 +11,5 @@
 
 ## Exceptions
 
-| Requirement | Reason | Replacement | Row in `workflow/approvals` |
+| Requirement | Reason | Replacement | Row in `dev/approvals` |
 |---|---|---|---|

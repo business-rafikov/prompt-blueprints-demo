@@ -20,5 +20,5 @@
 
 ### Decided cases
 
-| Format, activity | Decision | Decided by, date | Row in `workflow/approvals` |
+| Format, activity | Decision | Decided by, date | Row in `dev/approvals` |
 |---|---|---|---|

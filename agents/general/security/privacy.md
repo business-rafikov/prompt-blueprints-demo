@@ -1,6 +1,14 @@
 # Privacy
 
-These are technical rules for every project, not legal advice. Which laws apply is decided by the user. What the laws of single countries demand, among them the GDPR: `data/data-protection`.
+These are technical rules for every project, not legal advice. Which laws apply is decided by the user. What the laws of single countries demand, among them the GDPR: `security/data-protection`.
+
+All rules on personal data are in this area:
+
+| Topic | Question |
+|---|---|
+| `security/privacy` | What applies in every project, also without knowing the country? |
+| `security/data-protection` | What do the laws demand, and how do databases and programs fulfil it? |
+| `security/personal-data` | What do users and employees see and do: account, consent, export, deletion? |
 
 ## Collecting
 

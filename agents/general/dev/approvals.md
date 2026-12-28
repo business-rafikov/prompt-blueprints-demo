@@ -4,5 +4,5 @@ Every individual approval the user has given for something the rules otherwise f
 
 - **Add** a row in the same task as the approval. **NEVER** add a row without the user's explicit approval.
 - **Change or withdraw** an approval only on the user's request: edit the row and say so in the *Scope* column with the date. Rows are not deleted while the approved item is in use.
-- **Not here:** rejected options (`workflow/rejections`), replaced general rules (`workflow/overrides`), and the reasons behind significant choices (`workflow/decisions`). Those may refer to a row but do not repeat it.
+- **Not here:** rejected options (`dev/rejections`), replaced general rules (`workflow/overrides`), and the reasons behind significant choices (`workflow/decisions`). Those may refer to a row but do not repeat it.
 - Approval of a plan covers the plan. It does not need a row unless it includes something from the list above.
