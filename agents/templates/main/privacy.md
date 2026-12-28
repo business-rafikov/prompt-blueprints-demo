@@ -4,6 +4,6 @@
 
 ## Data inventory
 
-| Data | Purpose | Stored in | Kept for | Deleted by | Sent to |
-|---|---|---|---|---|---|
-| <category> | <purpose> | <place> | <period> | <process> | <nobody, or third party> |
+| Data | Purpose | Legal basis | Stored in | Kept for | Deleted by | Sent to |
+|---|---|---|---|---|---|---|
+| <category> | <purpose> | <contract, legal obligation, legitimate interest, consent; decided by the user> | <place> | <period> | <process> | <nobody, or third party> |

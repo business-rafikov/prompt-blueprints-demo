@@ -22,7 +22,7 @@
 | Area | Applies | Note |
 |---|---|---|
 | User interface (`main/ui`) | <yes/no> | |
-| Personal data (`main/privacy`) | <yes/no> | |
+| Personal data (`main/privacy`, `data/data-protection`) | <yes/no> | <countries where the product is offered> |
 | Database or other storage (`data`) | <yes/no> | |
 | Containers (`main/containers`) | <yes/no> | |
 | Kubernetes (`deployment/kubernetes`) | <yes/no> | |

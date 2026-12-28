@@ -17,7 +17,7 @@ Apply to every kind of storage. A project with several databases uses one projec
 
 ## Life of the data
 
-- For each kind of data, state its lifecycle: who creates it, how long it is kept, what deletes it, whether it is in the backup. Personal data: `main/privacy`.
+- For each kind of data, state its lifecycle: who creates it, how long it is kept, what deletes it, whether it is in the backup. Personal data: `main/privacy`, `data/data-protection`.
 - Data that grows without limit (events, logs, history) has a plan from the start: division by time, summary, archive, deletion.
 - Deleted by mistake: important records are first marked, with a way to restore them and a date for the real deletion. Data that must be deleted by law is an exception.
 

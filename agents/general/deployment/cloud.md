@@ -39,7 +39,35 @@ This topic contains only what is special in a cloud. Always read with it:
 - **MUST:** production has a cloud account of its own, separate from development and testing (AWS Organizations; in other clouds a project or subscription). An account is the strongest border: a mistake or a stolen key in development cannot reach production.
 - The central management account contains no applications. Logs and backups are in separate accounts, which the application accounts cannot change or delete.
 - Limits for the whole organization (*service control policies*) forbid what nobody may do: switching off logging, leaving the permitted regions, making storage public, using the owner account (`root`).
-- Regions are chosen by the user, because of data protection, distance to users, price and available services.
+- Regions are chosen by the user, because of data protection (*Place of storage*), distance to users, price and available services.
+
+### Place of storage
+
+Some countries demand that personal data stays inside, or is first stored inside: levels and countries in `data/data-protection`, *Storage inside the country*. **MUST:** clarify this before choosing the provider, because it can exclude a provider completely.
+
+1. **Check the provider for each country:** Is there a region **in the country**, not only near it? Are all needed services available there? Who operates it, and under which law?
+   - **Russia:** the large American providers have no region there. The main database needs a Russian provider or an own server.
+   - **China:** regions of AWS and Azure in the mainland are run by Chinese companies, with separate accounts, contracts and rights. Public websites need a registration (ICP).
+   - "Sovereign" clouds in the EU reduce access from outside; whether this is needed is decided by the user.
+2. **Choose the architecture:**
+
+   | Pattern | When | How |
+   |---|---|---|
+   | **One region** | All countries permit it (level 4) | Region in the strictest country or group, for example in the EU |
+   | **Cells by region** | Levels 1 to 3 for one or more countries | Per region an account of its own with application, database, keys, backups and logs. The same code and version everywhere. A small directory without personal data leads each user to their cell |
+   | **First inside, copy outside** | Level 2, if the copy is really needed | The application writes to the database in the country first; only permitted fields are passed on afterwards |
+
+3. **Enforce the place, do not only configure it:**
+   - rules of the organization (*service control policies*) forbid all other regions for the accounts of a cell;
+   - copies between regions, snapshots, replicas and global tables only to permitted regions; keys (KMS) belong to one region;
+   - **watch hidden paths:** distribution network and its logs, global services, central logging, monitoring, e-mail, AI services that process in other regions (*cross-region inference*), support access of the provider;
+   - people and programs outside the country have no access to personal data, or only by the way the user has permitted.
+4. **Backups and failure:** the second copy lies in another data centre or another **permitted** region. If the country has only one region, the user decides between a second provider in the country and a higher risk.
+5. **Prove it:** a daily check lists the region of all storage, databases, snapshots, logs and keys, and compares it with the project file. A difference is an alarm.
+
+- Only values without personal data are brought together centrally: totals, technical metrics, costs.
+- Moving a person from one cell to another is a prepared process: copy, check, switch, delete in the old one, record.
+- Trials with real data in a wrong region are a breach, also if they are deleted at once (`data/data-protection`, *Breach of protection*).
 
 ### Rights
 
@@ -154,6 +182,7 @@ Starting values; after some weeks, replace them with values from the real use. "
 - [ ] Alarms reach a real person, and instructions exist.
 - [ ] Restoring and the way back were tried, with measured time.
 - [ ] All four levels of *Alerts against overuse of resources* are set up, and every alert has arrived in a trial.
+- [ ] Every place with personal data is in a permitted country, proven by the check in *Place of storage*.
 - [ ] The user has approved region, costs, data protection and time of the start.
 
 ### Deployment
@@ -171,7 +200,7 @@ Starting values; after some weeks, replace them with values from the real use. "
 
 - At least two data centres (*availability zones*) for applications, database and load balancer. A second region only if the permitted downtime requires it, because it is expensive and complicated.
 - Scaling has a lower and an upper limit. The database, foreign services and quotas can bear the upper one.
-- **Backups:** restoring to any point in time for databases, versions for storage, and an unchangeable copy in another account and, where data protection permits, another region.
+- **Backups:** restoring to any point in time for databases, versions for storage, and an unchangeable copy in another account and, where *Place of storage* permits, another region.
 - Protection against deletion is on for databases, storage and keys. A plan that deletes or replaces one of them stops until the user approves.
 - Protection against overload and attacks stands before the public entry (WAF, limits, Shield or comparable).
 - Emergency access: `main/infrastructure`, *Accounts and organization*. Every use causes an alarm.

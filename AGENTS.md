@@ -83,7 +83,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/qa` | Writing or running tests, checks before the end of a task |
 | `main/financing` | Before any test with a paid AI system and any paid use of CI during development: limits that are never exceeded |
 | `main/release` | Versions, changelog, deployment, rollback |
-| `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; alerts against overuse of resources and costs; creating or deleting cloud resources |
+| `deployment/cloud` | Deployment to AWS or a similar cloud, for development, testing and production; region and country of storage; alerts against overuse of resources and costs; creating or deleting cloud resources |
 | `deployment/kubernetes` | Clusters, manifests, Helm charts |
 | `deployment/monitoring` | Metrics, traces, logs, alarms, goals for availability and speed |
 | `features/general-rules` | The behaviour of one feature; describing a new or changed feature |
@@ -99,6 +99,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules` |
 | `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
 | `data/synthetic-datasets` | Test, sample and demo data |
+| `data/data-protection` | Personal data under the laws of the countries of use (GDPR, Russia, Asia, America and others): schema, consent, rights of people, deletion, place of storage, breaches, upcoming changes; always with `main/privacy` |
 | `dev/git` | Before any git command that changes something; content of `.gitignore` |
 | `dev/repository-branches` | Creating or choosing a branch |
 | `dev/planning` | Before every large block of work: plan and confirmation questions to the project owner |

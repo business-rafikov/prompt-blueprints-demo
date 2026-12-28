@@ -1,6 +1,6 @@
 # Privacy
 
-These are technical rules, not legal advice. Which laws apply is decided by the user.
+These are technical rules for every project, not legal advice. Which laws apply is decided by the user. What the laws of single countries demand, among them the GDPR: `data/data-protection`.
 
 ## Collecting
 

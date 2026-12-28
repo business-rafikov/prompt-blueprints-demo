@@ -3,6 +3,14 @@
 - **Provider and regions:** <name, regions, approved by the user on date>
 - **Described with:** <OpenTofu, Terraform or other; folder>
 
+## Place of storage
+
+| Country of the people | Level (`data/data-protection`, *Storage inside the country*) | Provider, region, account | Permitted copies | Approved by the user on |
+|---|---|---|---|---|
+
+- **Pattern:** <one region | cells by region | first inside, copy outside>
+- **Check of the real places:** <program, how often>
+
 ## Environments
 
 | | Development | Testing | Production |

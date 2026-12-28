@@ -69,7 +69,8 @@ First the user names countries, groups of users, business model and applicable l
 |---|---|
 | Licences | Does the list of `legal/licenses` match everything really delivered: libraries, images, fonts, pictures, data, AI models? Are conditions and notices fulfilled? Has a licence changed? |
 | Origin | Are the rights to all code, texts and pictures settled, also for contributions from outside and results of AI? |
-| Personal data | Does the inventory of `main/privacy` match the real tables, logs, backups and network connections? Are purpose, legal basis, retention and deletion stated, and does deletion work? |
+| Personal data | Does the inventory of `main/privacy` match the real tables, logs, backups and network connections? Are purpose, legal basis, retention and deletion stated, and does deletion work? Also the *Automatic checks* of `data/data-protection` |
+| Countries and changes | Does the list of countries match the real use? Which rows of *Regions and countries* and *Upcoming changes* in `data/data-protection` are outdated or due? |
 | Third parties | Is there a contract for processing data with every provider that receives personal data? In which countries is the data? |
 | Consent | Does anything unnecessary start before consent? Is refusing as easy as agreeing? Is consent recorded and can it be withdrawn? |
 | Legal texts | Are the privacy policy, terms of use, information about the provider and contact present, reachable, dated, and do they describe the real behaviour? In all languages offered? |

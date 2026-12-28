@@ -55,6 +55,7 @@ Rules for the network and the organization around the system: who can reach what
 ## Backups
 
 - 3 copies, on 2 kinds of storage, 1 of them elsewhere and unchangeable. The production account cannot delete them. They are encrypted, with the key kept elsewhere.
+- Backups lie only in countries permitted for the data (`data/data-protection`, *Storage inside the country*).
 - Restoring is tried automatically and regularly; what was never restored does not count as a backup.
 - Included are databases, files, git repositories, documents, configuration, released artifacts and, separately protected, keys.
 - State how much data may be lost (RPO) and how long restoring may take (RTO).
