@@ -55,7 +55,7 @@ Orders ──► interface Billing ──► local:  calls the module in the sam
 ```
 
 - The remote proxy contains everything the network needs, and the caller sees nothing of it: address, login, time limit, repetition, circuit breaker (*Failure*), conversion, tracing.
-- **The same contract tests** run against both implementations. The contract is written in a machine-readable form (*Public interfaces*).
+- **The same contract tests** run against both implementations. The contract is written in a machine-readable form (`main/api`, *Contract*).
 - A test mode lets the local proxy convert all data to JSON and back, add delay, and sometimes fail. It finds hidden dependencies before the separation.
 - The database account of each module reaches only its own schema. This proves the isolation.
 - Reports that need data of several modules read a copy that is filled by events or exports, not the foreign tables.
@@ -115,14 +115,9 @@ After this, compare with the measurement. If the aim was not reached, clarify wh
 - Ready solutions before own code, and no deprecated features: `coding/generated-code`.
 - **NEVER** implement own cryptography, password storage or session handling (`main/security`).
 
-## Public interfaces (API, events, file formats)
+## Interfaces
 
-- Describe them in a machine-readable form where one exists (OpenAPI, JSON Schema, Protocol Buffers).
-- A released interface stays compatible: add, do not rename or remove. A breaking change gets a new version and a transition period agreed with the user.
-- Validate every input at the boundary. Errors have a stable code, a clear message and the right status, without internal details; for HTTP in the format of RFC 9457.
-- HTTP methods and status codes as in RFC 9110: `GET` changes nothing, `PUT` and `DELETE` can be repeated. REST with JSON is the usual choice; gRPC between services or GraphQL needs a reason. Version in the address (`/v1/`).
-- Lists are always paged and have a maximum size.
-- Repeated requests: `data/transactions`, *Same request, one effect*.
+- Rules for all interfaces between components and to the outside (REST, RPC, GraphQL, webhooks, events, files): `main/api`.
 
 ## Failure
 

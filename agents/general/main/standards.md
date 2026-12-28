@@ -50,7 +50,7 @@ Which external standards and official guides apply, and how they are followed. T
 
 | Area | Standard |
 |---|---|
-| HTTP, caching | RFC 9110, RFC 9111 |
+| HTTP, caching | RFC 9110, RFC 9111; which rules apply to interfaces: `main/api` |
 | Errors of an API | RFC 9457 (`application/problem+json`) |
 | Description of an API | OpenAPI, JSON Schema, AsyncAPI for events |
 | Encrypted connections | RFC 9325, TLS 1.3 (1.2 permitted) |

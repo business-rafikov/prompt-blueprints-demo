@@ -29,7 +29,7 @@ created → waiting for the customer → authorized → captured → paid out
 - Order and payment are separate records: an order can have several attempts. **The order number is sent along** and appears at the provider.
 - Every creating, capturing and refunding request has an idempotency key.
 - **The page to which the customer returns proves nothing.** Only the signed message of the provider (*webhook*) or a query by our server counts. The customer can close the browser: delivery works anyway.
-- **Messages of the provider:** signature and processing as in `main/security`, *APIs*. They arrive twice, late and in the wrong order: query the present state at the provider, and allow only permitted transitions. Compare amount, currency, account and mode (test or real) with the order.
+- **Messages of the provider:** signature and processing as in `main/api`, *Webhooks*. They arrive twice, late and in the wrong order: query the present state at the provider, and allow only permitted transitions. Compare amount, currency, account and mode (test or real) with the order.
 - **Unclear result** (no answer): not "failed". Query with the same key; do not start a second payment.
 - A job asks for all payments that are open too long. **A daily comparison** of orders, payments at the provider, payouts and bookkeeping finds differences.
 - Authorizations expire after some days: capture in time or renew.

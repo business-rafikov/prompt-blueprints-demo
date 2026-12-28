@@ -66,7 +66,8 @@ Always read `main/product`. Read the other topics only when the task touches the
 | Topic | Read when working on |
 |---|---|
 | `main/product` | Any task: what the project is, for whom, what is out of scope, which areas apply |
-| `main/architecture` | Components, dependencies between them, technology choices, public interfaces, errors, growth, performance |
+| `main/architecture` | Components, dependencies between them, technology choices, errors, growth, performance |
+| `main/api` | Interfaces between components or systems: REST, RPC (gRPC, JSON-RPC), GraphQL, webhooks, events, live connections, files, versions of interfaces, using foreign ones |
 | `main/standards` | Any building or auditing: which official standards and checklists (OWASP, W3C, MDN, IETF, NIST) must be fulfilled |
 | `main/workflow` | The order of events between components, background work, behaviour on failure |
 | `main/build-logic` | Build, dependencies and versions, configuration |

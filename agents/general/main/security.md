@@ -77,10 +77,10 @@ Follow MDN and OWASP (`main/standards`, *Web*). Send on every response:
 
 ## APIs
 
+- How interfaces are built, with login of programs and webhooks: `main/api`.
 - OWASP API Security Top 10. The answer contains only fields the receiver needs and may see: never return whole database records.
 - Limits for size, page length, depth and cost of queries, also in GraphQL. Introspection and test tools are off in production if the API is not public.
 - A list of all APIs and versions exists; old ones are switched off.
-- **Webhooks:** check signature and time on the raw content, answer quickly, process later and only once (`data/transactions`).
 - Answers of foreign systems are untrusted input too.
 
 ## Operation
