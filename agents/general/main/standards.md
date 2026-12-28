@@ -22,7 +22,7 @@ Which external standards and official guides apply, and how they are followed. T
 | [OWASP Top 10](https://owasp.org/Top10/2025/) 2025 | The same | All ten risks are examined in every security audit |
 | [OWASP API Security Top 10](https://owasp.org/API-Security/) 2023 | Every API | All ten |
 | [OWASP MASVS](https://mas.owasp.org/) with MASTG | Mobile apps | All eight groups; protection against manipulation (RESILIENCE) only if the threat model needs it |
-| [OWASP Top 10 for LLM applications](https://genai.owasp.org/) 2026 | AI models in the product | All ten, together with `ai` |
+| [OWASP Top 10 for LLM applications](https://genai.owasp.org/) 2026 | AI models in the product | All ten, together with `main/ai` |
 | [OWASP Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/) | Build and delivery | All ten |
 | [OWASP Smart Contract Top 10](https://owasp.org/www-project-smart-contract-top-10/) 2026 | Smart contracts | All ten |
 | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) | How to fulfil the above | The sheet for the area is read before building it. Its *ASVS index* shows which sheet belongs to which requirement |

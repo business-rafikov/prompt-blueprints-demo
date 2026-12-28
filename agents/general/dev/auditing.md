@@ -30,7 +30,7 @@ The only home of all rules for audits. An audit searches for problems in finishe
 |---|---|
 | Quality | Every changed file is read again: errors, special cases, coding rules, duplicates of ready solutions, deprecated features, missing tests, cost and limits. All checks run |
 | Standards | Requirements of the checklists in `main/standards` that the step touches; official guides of the languages and frameworks used |
-| Security | `main/security`, `main/privacy`, `main/containers`, `main/kubernetes`, `main/operating-system`, `main/infrastructure`, `deployment/cloud` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
+| Security | `main/security`, `main/privacy`, `main/containers`, `main/kubernetes`, `main/operating-system`, `main/infrastructure`, `main/ai`, `deployment/cloud` and `legal/licenses`; vulnerabilities of dependencies; secrets, for the whole project also in the git history; hostile, very large, empty and interrupted input against the running system |
 | Documentation | Documents match the real behaviour, are complete, do not repeat or contradict each other, and all links work |
 
 **The loop**
@@ -74,7 +74,7 @@ First the user names countries, groups of users, business model and applicable l
 | Legal texts | Are the privacy policy, terms of use, information about the provider and contact present, reachable, dated, and do they describe the real behaviour? In all languages offered? |
 | Sales to consumers | Are total price, subscription, extension, withdrawal and cancellation shown clearly? No misleading design (`main/ui`, *Transactions*) |
 | Accessibility | Which obligations apply, and what does the last check show (`main/standards`, *Web*)? |
-| AI in the product | Which duties of information, documentation or human supervision apply? Is AI recognizable to users (`ai`, *Safety*)? |
+| AI in the product | Which duties of information, documentation or human supervision apply? Is AI recognizable to users (`main/ai`, *Security*)? |
 | Industry | Do special rules apply: payments, crypto-assets, health, children, employment, export of encryption? Are permits needed? |
 | Names | Has the name been checked for trademarks? Are foreign names and logos used correctly (`legal/licenses`)? |
 | App stores | Do the declarations about data, age and encryption match the app? |

@@ -74,6 +74,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `main/ui` | Anything the user sees or operates |
 | `main/data-visualization` | Charts, maps, graphs, canvas, WebGL, WebGPU, WebAssembly |
 | `main/blockchain` | Blockchain, tokens, smart contracts |
+| `main/ai` | Any exchange with an AI model **by the product**: formats (JSON, Markdown, text and others), checking of answers, prompt injection, rights of tools |
 | `main/qa` | Writing or running tests, checks before the end of a task |
 | `main/financing` | Before any test with a paid AI system and any paid use of CI during development: limits that are never exceeded |
 | `main/release` | Versions, changelog, deployment, rollback |
@@ -93,7 +94,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `dev/automatic-checks` | Hooks, CI and other programs that enforce rules; start of a session that changes files |
 | `dev/auditing` | After every major step; regular audits of security, law, components with licences and costs, data, stability, legacy and documentation; before the first release; writing any report on audits or progress |
 | `dev/skills` | Before proposing or creating a skill (not used at present) |
-| `ai/<section>` | AI models used **by the product**: providers, agents, prompts, cost, evaluation |
+| `ai/<section>` | AI models used **by the product**: providers, agents, prompts, retrieval, cost, evaluation; always with `main/ai` |
 | `i18n-l10n/<section>` | Texts, languages, formats of numbers and dates |
 | `legal/licenses` | Adding a library, tool, model, font, image or foreign code |
 | `overrides` | Any topic of an area that has a file there; before replacing a general rule |

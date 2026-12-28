@@ -1,4 +1,4 @@
-Rules for AI models used **by the product**, for example chat, search by meaning, extraction or agents. They do not concern the AI agents that develop the product. Each section corresponds to a file in `agents/current-project/ai/`.
+Rules for AI models used **by the product**, for example chat, search by meaning, extraction or agents. They do not concern the AI agents that develop the product. Always read `main/ai` with it: formats and security of the exchange with a model. Each section corresponds to a file in `agents/current-project/ai/`.
 
 Use AI only where ordinary code cannot do the task reliably. Arithmetic, dates, sorting, rights and exact lookups are done by code.
 
@@ -15,19 +15,14 @@ Use AI only where ordinary code cannot do the task reliably. Arithmetic, dates, 
 
 - Prompts and tool descriptions are files in the repository, separate from code, with one place for each.
 - A prompt states the task, the available data, the limits, the format of the answer, and what to do when information is missing.
-- Instructions and foreign data are clearly separated. Foreign text is marked as data.
 - Prompts are public: no secrets and no access rule in them.
-- Name forbidden formats explicitly. "Simple text" is understood differently by every model; "no headings, no code blocks" is not.
-- For results processed by code, use structured output and check it against a schema. Invalid output is rejected (`coding/general-rules`, *Broken results*).
-- **Text for people with a few machine-readable parts**, such as sources or an outcome, may instead contain simple marks in the text. This suits products that must also work with small or local models, which follow a schema badly, and it keeps a cut-off answer readable. Choose one way deliberately and give the reason in `main/strange-solutions`.
-- In both ways the format proves nothing: code checks the content, for example that a named source was really read.
+- Formats of input and output, separation of foreign text, checking of answers: `main/ai`.
 - Changes are justified by an evaluation, not by a single good example.
 
 # Agents and tools
 
 - Start with a single call, then a fixed sequence of calls. An agent that chooses its own steps only when the steps cannot be known in advance.
-- Tools are few, narrow and clearly described. The backend checks every argument and the rights of the **user** who asks.
-- Read-only by default. An action with an effect outside (sending, paying, deleting, changing records) needs a person who confirms exactly this action.
+- Tools are few, narrow and clearly described, and read-only by default. Rights, confirmation of actions, tools from others: `main/ai`, *Security*.
 - Limits in code: steps, time, tokens, size of tool results. Stop when the same call repeats.
 - **The last step:** when the steps or the money are nearly used up, tell the model that it must answer now, and also forbid tools by a setting of the provider, because a message alone can be ignored. Keep enough budget for this answer, so that a long search does not end without a result.
 - Record every run: question, calls, sources, tokens, cost, time, errors, within the rules of `main/privacy`.
@@ -46,14 +41,6 @@ For answers based on documents or records (RAG).
 - "Not found" is accepted only if a search has worked. A failed search is reported as a failure.
 - While documents are still being imported, the user sees that answers can be incomplete.
 - A new embedding model means calculating all embeddings again: a decision of the user.
-
-# Safety
-
-- **MUST:** OWASP Top 10 for LLM applications (`main/standards`, *Security checklists*).
-- Assume that a text can deceive the model (prompt injection), and that no filter recognizes every attempt. Limit what a deceived model could do.
-- **NEVER** combine access to private data, foreign text and a way to send data out in one agent without a confirming person or an equivalent barrier.
-- Treat model output as untrusted: escape it, never execute it, never load links or images from it automatically.
-- Users can recognize that they are dealing with AI and that answers may be wrong. Decisions with serious consequences for people are made by a person.
 
 # Costs and limits
 
