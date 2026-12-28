@@ -9,6 +9,7 @@
 |---|---|---|---|
 | Security | <every year> | <date> | <date> |
 | Legal | <every year> | <date> | <date> |
+| Bill of materials | <every quarter, every release> | <date> | <date> |
 | Data | <every year> | <date> | <date> |
 | Stability | <every year> | <date> | <date> |
 | Legacy | <every year> | <date> | <date> |

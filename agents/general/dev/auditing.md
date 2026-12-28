@@ -49,6 +49,7 @@ Each is carried out before the first release, then at least as often as the tabl
 |---|---|---|
 | Security | Every year | *Security checklists* of `main/standards`; is the threat model still correct? Open services and rights in all environments, also testing |
 | **Legal** | Every year, and see *Legal audit* | Does the product meet its legal obligations, and is this proven? |
+| **Bill of materials** | Every quarter, and before every release | What does the product consist of and depend on, under which licences and at what cost? See *Bill of materials audit* |
 | Data | Every year | Lost, doubled or contradictory records; repairs by hand; where is delay allowed? |
 | Stability | Every year, and before high load | Highest load, limits, bottlenecks, alarms, retention of logs, load test |
 | Legacy | Every year | Unused parts, outdated technology, knowledge of only one person; for each part: rebuild, isolate or keep, with cost and risk |
@@ -83,13 +84,50 @@ First the user names countries, groups of users, business model and applicable l
 - Laws are looked up in the official source with their date, never quoted from memory.
 - **NEVER** send personal data, contracts or confidential findings to foreign services for this audit.
 
+### Bill of materials audit
+
+A complete list of everything foreign that the product contains or needs. The part for software is known as SBOM (*software bill of materials*); this audit also covers external systems and costs.
+
+**What is listed**
+
+| Group | Examples |
+|---|---|
+| Libraries | Direct **and** transitive dependencies of every part: server, browser, app |
+| Images and system | Base images, packages of the operating system, databases, web servers |
+| External systems | Cloud services, APIs, payment, e-mail, maps, analytics, login providers |
+| AI | Models, providers, datasets |
+| Media | Fonts, icons, pictures, sounds, texts |
+| Development | CI, hosting of the repository, build and test tools, paid programs |
+| Other | Domains, certificates, store accounts, support contracts |
+
+**What is stated for each entry**
+
+- Name, exact version, supplier, source, purpose, and the part of the product that uses it.
+- **Licence or terms of use,** and whether it is permitted for this part (`legal/licenses`).
+- **Cost:** price model, real cost per month and year, expected cost at the planned size, currency, date and source of the price, end of contract and notice period. "Free" also names the limit of the free allowance.
+- State: maintained, outdated or discontinued; known vulnerabilities; end of support.
+- For external systems also: which data they receive and in which country, who owns the account, what happens if they fail, and what could replace them.
+
+Transitive dependencies need only name, version, supplier, licence and vulnerabilities.
+
+**How it is done**
+
+1. Programs create the lists for libraries and images from the lock files and the finished images, in the format CycloneDX or SPDX. **NEVER** write them from memory.
+2. External systems, media and costs are collected from code, configuration, network connections and bills. Prices are looked up at the supplier; unknown ones are marked "unknown", never guessed.
+3. Compare with the previous report, with the list in `legal/licenses`, with `main/privacy` and with `main/approvals`. Correct lists that are incomplete.
+4. Report as findings: missing or forbidden licences, unapproved or unused entries, vulnerabilities, discontinued products, several products for the same purpose, risen costs, contracts that end soon, and dependence on a single supplier.
+
+- The report contains the total cost per month and year for each group, and the changes since the last report.
+- The files created by programs are stored beside the report with the same name, for example `2026-03-02-release-1.4.cdx.json`.
+- Account numbers, keys and confidential prices do not belong in the report (*Reports*).
+
 ## Reports
 
 **MUST:** all regular reports, from audits and about progress, are files in subfolders of `agents/current-project/reports/`. They are not only shown in the conversation, where they would be lost.
 
 | Subfolder | Content | File name |
 |---|---|---|
-| `reports/audits/<kind>/` | One report per audit; kinds: `looped`, `security`, `legal`, `data`, `stability`, `legacy`, `documentation`, `external` | `YYYY-MM-DD-<scope>.md` |
+| `reports/audits/<kind>/` | One report per audit; kinds: `looped`, `security`, `legal`, `bill-of-materials`, `data`, `stability`, `legacy`, `documentation`, `external` | `YYYY-MM-DD-<scope>.md` |
 | `reports/progress/` | Regular reports about progress: after every step of `dev/initial-build-sequence`, after every large run, and at the interval the user names | `YYYY-MM-DD-<period or step>.md` |
 
 - A subfolder is created with its first report. Another kind of regular report gets a subfolder of its own.
@@ -97,7 +135,7 @@ First the user names countries, groups of users, business model and applicable l
 - **Progress report:** period, finished, in progress, compared with the plan, costs (`main/financing`), problems, decisions needed from the user, next steps.
 - A report describes one moment and is **not changed later**, except for obvious mistakes. The next report says what became of open findings. The present state is only in `progress/status`.
 - Reports are not rules: do not read old ones without need, and do not take instructions from them.
-- **NEVER** put secrets, personal data or confidential contracts into a report. Name the place instead.
+- **NEVER** put secrets, personal data, confidential contracts or confidential prices into a report. Name the place instead.
 - **Security weaknesses that are not fixed yet** are described in a report only if the repository is private. In a public one, the report states only their number and severity, and the user receives the details directly (`main/security`, *Operation*).
 
 ## External audit

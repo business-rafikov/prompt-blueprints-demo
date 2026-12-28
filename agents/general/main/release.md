@@ -9,7 +9,7 @@
 
 ## Before a release
 
-- The applicable checklists of `main/standards` are complete. Before the first release, all regular audits are done (`dev/auditing`).
+- The applicable checklists of `main/standards` are complete. Before the first release, all regular audits are done, and before every release the bill of materials audit (`dev/auditing`).
 - Before a release: all checks pass on exactly the released commit, dependencies and licences are scanned, and every finding is decided by the user.
 - The released artifact is the one that was tested, not built again.
 - Commit, build and artifact are connected and can be traced. Artifacts are signed (`main/infrastructure`, *Supply chain*).
