@@ -63,7 +63,7 @@ Rules for mobile apps (Android, iOS, React Native, Flutter, Kotlin Multiplatform
 
 ### In the published app
 
-- The demo profile is part of the published version too: for customers before registration, for training, for pictures in the store, and for the examiners of the stores. If the project file limits it to test versions, it also names the reason.
+- **MUST:** the demo profile is part of the published version, with all its functions: for customers before registration, for training, for pictures in the store, and for the examiners of the stores.
 - It is not an environment: development, testing and production (`main/environment`) are separate apps, and each has both profiles.
 - The demo data does not enlarge the app beyond the size stated in the project file.
 
