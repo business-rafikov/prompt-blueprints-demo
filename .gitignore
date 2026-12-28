@@ -1,1 +1,96 @@
-/.idea/
+# Local files, secrets and results of programs. Rules: agents/general/dev/git.md, "Files that git ignores"
+
+# Environment and local settings
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+local.properties
+keystore.properties
+signing.properties
+secrets.properties
+
+# Keys, certificates, signing
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.csr
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.gpg
+*.ppk
+*.mobileprovision
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# Access data of programs and cloud services
+.aws/
+.netrc
+.htpasswd
+auth.json
+credentials.json
+client_secret*.json
+*service-account*.json
+kubeconfig
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+
+# Development environments and editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.vs/
+*.suo
+*.user
+.fleet/
+.zed/
+.settings/
+.project
+.classpath
+nbproject/private/
+xcuserdata/
+*.sublime-workspace
+*.swp
+*~
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies, build results, caches
+node_modules/
+vendor/
+.venv/
+__pycache__/
+*.py[cod]
+.gradle/
+.kotlin/
+build/
+dist/
+coverage/
+.cache/
+
+# Data and traces of running programs
+*.log
+logs/
+tmp/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.bak
+*.hprof

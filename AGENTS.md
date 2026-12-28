@@ -96,7 +96,7 @@ Always read `main/product`. Read the other topics only when the task touches the
 | `data/<kind of storage>` | Schemas, queries, migrations, file formats; always with `data/general-rules` |
 | `data/transactions` | Money, bookings, stock, anything changed by several people or processes at once; repeated requests and events |
 | `data/synthetic-datasets` | Test, sample and demo data |
-| `dev/git` | Before any git command that changes something |
+| `dev/git` | Before any git command that changes something; content of `.gitignore` |
 | `dev/repository-branches` | Creating or choosing a branch |
 | `dev/planning` | Before every large block of work: plan and confirmation questions to the project owner |
 | `dev/local-deployment` | Installing, starting, commands of the project |

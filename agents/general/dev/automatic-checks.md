@@ -16,7 +16,7 @@ Put a check at the earliest level that can carry it, and repeat it in CI, becaus
 
 ## What to check first
 
-1. No secrets or key files in the repository.
+1. No secrets or key files in the repository. No tracked file that `.gitignore` excludes, and no `.gitignore` in subfolders (`dev/git`, *Files that git ignores*).
 2. No rewriting of the main branch's history; in team mode also no direct push to it.
 3. No dependency with a forbidden or unknown licence (`legal/licenses`).
 4. No known serious vulnerability in dependencies and container images; no forbidden settings in container files (`main/containers`).

@@ -31,12 +31,12 @@ Public identifiers (for example of a map or push service) may be included, if th
 |---|---|---|
 | `.env.example` | All keys with safe sample values and a comment | Yes |
 | `.env`, `.env.local`, `.env.*.local` | Own values of a developer | **NEVER** |
-| `.env.development`, `.env.testing`, `.env.production` | Only if the framework needs them, and then only public values | Yes, without secrets |
+| `.env.development`, `.env.testing`, `.env.production` | Only if the framework needs them, and then only public values | Yes, without secrets, each allowed by its own line in `.gitignore` |
 | `application.properties`, `application-<environment>.properties` | Settings without secrets | Yes |
 | `gradle.properties` in the project | Build settings without secrets | Yes |
 | `local.properties`, `keystore.properties`, `*.jks`, `*.keystore`, `*.p12`, `*.p8`, `*.mobileprovision` | Paths, passwords and keys of one computer | **NEVER** |
 
-- `.gitignore` excludes these files from the first commit; the pre-commit hook refuses them (`dev/automatic-checks`). They are also excluded from container images and from the public folder of the web server.
+- `.gitignore` excludes these files from the first commit (`dev/git`, *Files that git ignores*); the pre-commit hook refuses them (`dev/automatic-checks`). They are also excluded from container images and from the public folder of the web server.
 - Files with secrets are readable only by their owner (`0600`). Colleagues receive values through the password manager, not as a file by mail or messenger.
 - An agent does not read or display the values in these files; it checks only which keys exist.
 - **Order,** the later wins: default in the code, file of the environment, local file, real environment variable. Frameworks differ: check the documentation, and state the real order in the project file.

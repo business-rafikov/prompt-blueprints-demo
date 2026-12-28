@@ -35,6 +35,40 @@ The user controls the history. Who commits depends on the kind of session:
 - **`git rm --cached`** (untracks a file but keeps it on disk): never on the agent's own initiative. Propose it and run it only when the user explicitly instructs it for that file.
 - A file with uncommitted changes refuses `git rm`; verify that the content is preserved where it should be (e.g., copied to its new path) before `git rm -f`.
 
+## Files that git ignores
+
+**MUST:** the complete list is in **one place only: `.gitignore` in the root of the project.** It is not repeated in rule files, and there are no further `.gitignore` files in subfolders, because then nobody sees at a glance what is excluded. A file that a tool creates in a subfolder is moved into the list in the root.
+
+- It exists **before the first commit,** because a file that was committed once stays in the history. The blueprints bring a ready `.gitignore` with them. If the project already has one, add the missing lines.
+- It is divided into groups with a comment. Groups for technologies the project does not use may be removed; the first three always stay:
+
+| Group | Examples |
+|---|---|
+| Environment and local settings | `.env`, `local.properties` |
+| Keys, certificates, signing | `*.pem`, `*.p12`, `*.jks`, private SSH keys |
+| Access data of programs and cloud services | `credentials.json`, `*.tfstate` |
+| Development environments and editors | `.idea/`, `.vscode/` |
+| Operating system | `.DS_Store` |
+| Dependencies, build results, caches | `node_modules/`, `build/` |
+| Data and traces of running programs | `*.log`, `*.sqlite`, `*.dump` |
+
+**Rules**
+
+- **Everything that may contain secrets is excluded by default.** A harmless file that belongs in git is allowed by a line of its own after the group, with a reason: `!.env.testing` (public values only, `main/environment`), `!tests/fixtures/ca.crt` (a certificate made only for tests). **NEVER** allow a whole type again, such as `!*.pem`, and never a private key of a real system.
+- **Always in git:** `.gitignore` itself, `.env.example`, lock files, the build wrapper (`gradlew`, `gradle-wrapper.jar`), `gradle.properties` without secrets, database migrations, shared rules for formatting (`.editorconfig`).
+- **Settings of an editor** are not shared, because they contain paths and habits of one person. What everybody needs belongs in `.editorconfig` and in the build. If the team wants to share single files, write `.vscode/*` instead of `.vscode/` and then `!.vscode/extensions.json`: git cannot allow a file again whose folder is excluded.
+- Names such as `build/`, `vendor/`, `tmp/` or `logs/` apply at every level. If the source code has a folder of this name, exclude only the exact place: `/build/`.
+- Ignoring is no protection: the file still lies on the disk and can get into images, archives and backups. Container images need their own list (`main/containers`).
+- Personal habits of one developer belong in their global ignore file (`core.excludesFile`), not in the project.
+
+**Checking**
+
+- `git check-ignore -v <file>` shows which line excludes a file. `git ls-files -ci --exclude-standard` lists files that are tracked although they should be ignored; it must be empty, and an automatic check proves it (`dev/automatic-checks`).
+- **NEVER** use `git add -f` for an ignored file. If it really belongs in git, change `.gitignore`.
+- `.gitignore` has no effect on files already tracked: propose `git rm --cached` (*Deleting files*).
+- **A secret that was committed** counts as known to others, even if the commit is deleted: tell the user at once, who revokes and replaces it (`main/security`). Cleaning the history comes afterwards and only by the user.
+- A new tool, language or service brings its own local files: extend `.gitignore` in the same task.
+
 ## Cloud sessions in solo mode
 
 1. **Start:** if another branch is checked out, `git switch <main branch>`. Then `git fetch origin <main branch>` and `git merge --ff-only origin/<main branch>`. If this fails, ask.
